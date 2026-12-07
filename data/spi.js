@@ -913,7 +913,9 @@ Pro monitorování serverovny se používají digitální snímače teploty a vl
 Na vodič, kterým prochází proud v **magnetickém poli**, působí **síla** – tím větší, čím silnější je pole a čím větší proud vodičem teče. Motor má:
 - **Stator** – nepohyblivá část (magnety nebo vinutí)
 - **Rotor** – otáčející se část
-- Vzájemné působení magnetických polí vytváří **točivý moment**
+- Vzájemné působení magnetických polí vytváří **točivý moment** (síla, která otáčí – čím větší moment, tím těžší zátěž motor roztočí; jako síla na klíči při povolování šroubu)
+
+> **Analogie:** dva magnety se přitahují opačnými póly. Motor neustále „uhýbá“ cílovému postavení – jakmile se rotor přiblíží k pólu, který ho přitahuje, přepne se proud a cíl se posune dál. Rotor ho honí stále dokola jako osel mrkev na tyči.
 
 Jak to funguje krok za krokem (DC motor): proud prochází cívkou rotoru, cívka se stane elektromagnetem a její póly jsou přitahovány a odpuzovány póly magnetů statoru – rotor se pootočí. Aby se točil dál, musí se ve správnou chvíli **přepnout směr proudu** v cívce (to dělá komutátor nebo elektronika). U střídavých motorů tuto práci obstarává samotný střídavý proud, který vytváří **točivé magnetické pole**, a rotor ho „následuje“.
 
@@ -924,20 +926,20 @@ Motor a generátor jsou ve skutečnosti stejný stroj: když motor roztočíme z
 - **Napájení a výkonový měnič** (frekvenční měnič, H-můstek, servozesilovač)
 - **Řídicí jednotka** (PLC, mikrořadič) a **zpětná vazba** (enkodér, proud)
 - **Mechanický převod** (převodovka, řemen, šroub)
-- **Ochrany** – jistič, motorová ochrana (tepelné relé), stykač
+- **Ochrany** – jistič, motorová ochrana (tepelné relé – vypne, když motor dlouho odebírá příliš velký proud), **stykač** (silové relé, které spíná motor; ovládá se malým proudem z PLC nebo tlačítek)
 
 ## Stejnosměrné motory (DC)
 - **Kartáčový (s komutátorem)** – kartáče a komutátor přepínají proud v rotoru
-  - otáčky ~ **napětí**, moment ~ **proud**, směr = polarita napětí
+  - otáčky rostou s **napětím**, moment s **proudem**, směr se změní přepólováním napětí
   - snadné řízení, ale **opotřebení kartáčů**, jiskření, údržba
-  - buzení: permanentní magnety, cizí, sériové (velký záběrný moment – startéry), derivační
-- **BLDC (bezkartáčový)** – magnety na rotoru, vinutí na statoru, komutaci provádí **elektronika** podle polohy (Hallovy sondy)
+  - **buzení** = způsob, jak vzniká magnetické pole statoru: permanentní magnety, cizí (samostatný zdroj), sériové (vinutí statoru v sérii s rotorem – velký záběrný moment, startéry aut), derivační (paralelně – stálé otáčky)
+- **BLDC** (*Brushless DC*, bezkartáčový) – magnety na rotoru, vinutí na statoru, komutaci (přepínání proudu v cívkách) provádí **elektronika** podle polohy rotoru zjištěné Hallovými sondami
   - vysoká účinnost, dlouhá životnost, malá údržba
   - ventilátory PC, disky, drony, elektrokola, e-auta
 
 ### Řízení DC motoru
-- **PWM** (pulzně šířková modulace) – rychlé spínání napájení, střída určuje průměrné napětí → otáčky
-- **H-můstek** – 4 spínače, umožní **změnu směru** a brzdění (L298N, DRV8833)
+- **PWM** (pulzně šířková modulace) – napájení se rychle zapíná a vypíná (tisíckrát za sekundu); **střída** (poměr doby zapnutí k celé periodě) určuje průměrné napětí → otáčky. Motor díky setrvačnosti jednotlivé pulzy „necítí“.
+- **H-můstek** – 4 spínače zapojené do tvaru písmene H s motorem uprostřed; sepnutím jedné úhlopříčky teče proud motorem jedním směrem, druhé úhlopříčky opačným → **změna směru** a brzdění (L298N, DRV8833). Nikdy se nesmí sepnout oba spínače na jedné straně – vznikl by zkrat.
 
 ### Příklad – řízení motoru robota z Arduina
 Mikrořadič nedokáže motor napájet přímo (výstup dá jen desítky mA). Mezi něj a motor se zapojí **driver s H-můstkem**. Mikrořadič posílá dva signály: směr a PWM. Při střídě 25 % jede robot pomalu, při 100 % plnou rychlostí; prohozením směru couvá. Motory napájí samostatná baterie, mikrořadič má jen společnou zem.
@@ -945,31 +947,32 @@ Mikrořadič nedokáže motor napájet přímo (výstup dá jen desítky mA). Me
 ## Střídavé motory
 ### Asynchronní (indukční) motor
 - **Nejrozšířenější průmyslový motor** – jednoduchý, levný, spolehlivý, bez údržby
-- Trojfázové vinutí statoru vytváří **točivé magnetické pole**, to v rotoru **indukuje proud** → rotor se otáčí
+- Trojfázové vinutí statoru vytváří **točivé magnetické pole** (tři cívky napájené třemi posunutými fázemi – pole „obíhá“ dokola, aniž se cokoli mechanicky točí), to v rotoru **indukuje proud** (jako v transformátoru) → rotor se stane magnetem a otáčí se za polem
+- Rotor nemá žádné přívody ani kartáče – proto je motor tak jednoduchý a odolný
 - Rotor se otáčí **pomaleji** než pole – **skluz** (asi 2–6 %) – proto „asynchronní“. Kdyby se točil stejně rychle, pole by vůči němu stálo, neindukoval by se proud a nevznikl by moment.
-- Rotor nakrátko (**klec**) nebo kroužkový
+- Rotor nakrátko (**klec** – hliníkové nebo měděné tyče spojené na koncích kruhy, vypadá jako veverčí kolo) nebo kroužkový (vinutí vyvedené přes kroužky, dnes vzácné)
 - **Otáčky pole** závisí na frekvenci a počtu pólů motoru → při 50 Hz: 3000, 1500, 1000 ot/min; motor se štítkem 1450 ot/min je tedy čtyřpólový se skluzem
 - Jednofázový asynchronní motor potřebuje rozběhové opatření, nejčastěji **kondenzátor** (pračky, čerpadla); malé ventilátory mají **stíněný pól**
-- Problém: velký **záběrný proud** (5–8× jmenovitý)
+- Problém: velký **záběrný proud** (5–8× jmenovitý) – při rozběhu rotor stojí a chová se jako zkratovaný transformátor; **jmenovitý** = hodnota při běžném provozu podle štítku
 
 ### Synchronní motor
 - Rotor s **permanentními magnety** nebo buzený, otáčí se **přesně synchronně** s polem
-- **PMSM** – motory elektromobilů, servomotory, vysoká účinnost
+- **PMSM** (*Permanent Magnet Synchronous Motor*) – motory elektromobilů, servomotory, vysoká účinnost; principem je podobný BLDC, jen je napájen plynulým sinusovým průběhem
 - Generátory v elektrárnách (alternátory)
 
 ## Krokový motor
 ![Krokový motor: postupné spínání cívek otáčí rotorem po krocích](img/spi/07-krokovy.gif)
 : Uprostřed je ozubený rotor, kolem něj cívky statoru očíslované 1–4 (1 nahoře, 2 vpravo, 3 dole, 4 vlevo). Vždy je napájená jen určitá cívka (zeleně zvýrazněná), ta přitáhne nejbližší zub rotoru a rotor se pootočí o jeden krok. Postupným přepínáním cívek se rotor otáčí; počet kroků určuje přesnou polohu bez snímače.
 
-- Otáčí se po **krocích** (např. 200 kroků = 1,8° na krok, mikrokrokování až 1/256)
+- Otáčí se po **krocích** (např. 200 kroků na otáčku = 1,8° na krok; **mikrokrokování** – driver napájí dvě cívky současně různým proudem, takže rotor zastaví i mezi kroky, až v 1/256 kroku – jemnější a tišší chod)
 - Řízení pulzy z **driveru** (A4988, TMC2209) – počet pulzů = úhel, frekvence = rychlost
-- Přesné polohování **bez zpětné vazby** (otevřená smyčka); riziko **ztráty kroku** při přetížení
+- Přesné polohování **bez zpětné vazby** (otevřená smyčka – řídicí systém nekontroluje, kde motor skutečně je, jen počítá vyslané kroky); riziko **ztráty kroku** při přetížení – motor nestihne krok udělat, řízení o tom neví a poloha je od té chvíle posunutá (u 3D tiskárny posunuté vrstvy)
 - Velký moment v klidu (přídržný moment), malý při vysokých otáčkách
 - Použití: **3D tiskárny, CNC**, plottery, tiskárny, ventily
 
 ## Servomotor
 - Motor + **snímač polohy (enkodér)** + regulátor → **uzavřená smyčka**
-- Přesné řízení **polohy, rychlosti a momentu**, dynamický, nezaostává
+- Přesné řízení **polohy, rychlosti a momentu**, dynamický (rychle zrychlí i zastaví), díky zpětné vazbě nezaostává – regulátor stále porovnává požadovanou a skutečnou polohu a chybu hned opraví
 - **Modelářské servo** – úhel 0–180° řízený pulzem 1–2 ms (perioda 20 ms)
 - **Průmyslové servopohony** – roboty, CNC, balicí stroje
 
@@ -982,11 +985,11 @@ Mikrořadič nedokáže motor napájet přímo (výstup dá jen desítky mA). Me
 | Způsob | Princip | Vlastnosti |
 |---|---|---|
 | **Přímé připojení** | stykač na síť | jednoduché, velký záběrný proud – malé motory |
-| **Hvězda–trojúhelník** | rozběh na nižší napětí | asi třetinový záběrný proud |
+| **Hvězda–trojúhelník** | vinutí se při rozběhu zapojí do hvězdy (na každé cívce je nižší napětí), po rozběhu se přepne do trojúhelníku (plné napětí) | asi třetinový záběrný proud |
 | **Softstartér** | plynulé zvyšování napětí (tyristory) | měkký rozběh, ne regulace otáček |
-| **Frekvenční měnič** | mění **frekvenci i napětí** (usměrňovač → DC meziobvod → střídač s IGBT a PWM) | **plynulá regulace otáček**, úspora energie, ochrany, brzdění |
+| **Frekvenční měnič** | mění **frekvenci i napětí** (usměrňovač → DC meziobvod s kondenzátory → střídač s IGBT a PWM, který vyrobí nový střídavý proud libovolné frekvence) | **plynulá regulace otáček** (otáčky asynchronního motoru jsou dané frekvencí), úspora energie, ochrany, brzdění |
 
-Reverzace trojfázového motoru – **prohozením dvou fází**.
+Reverzace (změna směru otáčení) trojfázového motoru – **prohozením dvou fází**; pole pak obíhá opačným směrem.
 
 ## Srovnání motorů
 | Motor | Řízení otáček | Přesnost polohy | Údržba | Použití |
@@ -1015,7 +1018,7 @@ Reverzace trojfázového motoru – **prohozením dvou fází**.
 - **Současnost** – **frekvenční měniče** pro úsporu energie, BLDC v domácnosti a drony, synchronní motory v elektromobilech.
 
 ## Parametry motoru (štítek)
-Jmenovitý výkon (kW), napětí, proud, **otáčky**, **moment** (N·m), účinnost (třída **IE3/IE4**), účiník cos φ, krytí IP, zapojení Y/Δ. Výkon roste s momentem i otáčkami.
+Jmenovitý výkon (kW, mechanický výkon na hřídeli), napětí, proud, **otáčky**, **moment** (N·m), **účinnost** (kolik z odebrané elektřiny se změní na pohyb, zbytek je teplo; třída **IE3/IE4**), účiník cos φ, krytí IP, zapojení Y/Δ (hvězda/trojúhelník). Výkon roste s momentem i otáčkami – motor s převodovkou má na výstupu nižší otáčky, ale vyšší moment.
 
 ## Pohony v IT a v praxi
 - **PC**: ventilátory (BLDC řízené PWM signálem ze základní desky – 4pinový konektor), HDD (BLDC pro plotny, lineární „voice coil“ pro hlavičky), optické mechaniky (krokový motor posuvu).
@@ -1027,7 +1030,7 @@ Jmenovitý výkon (kW), napětí, proud, **otáčky**, **moment** (N·m), účin
 - **Motorový jistič / nadproudové relé** – chrání motor před přetížením a zkratem.
 - **Ochrana proti výpadku fáze** – trojfázový motor běžící na dvě fáze se rychle přehřeje.
 - **Termistor nebo teplotní spínač ve vinutí** – vypne motor při přehřátí.
-- **Nouzové zastavení (STOP kategorie 0, 1)** a bezpečné vypnutí momentu (**STO**) u měničů.
+- **Nouzové zastavení (STOP kategorie 0** – okamžité odpojení energie, motor dobíhá volně; **kategorie 1** – nejprve řízené zabrzdění, pak odpojení) a bezpečné vypnutí momentu (**STO**, *Safe Torque Off* – měnič přestane motor napájet a ten nemůže vyvinout sílu) u měničů.
 - **Kryty a blokování** pohyblivých částí, aby obsluha nesáhla do běžícího stroje.
 
 ## Energetická účinnost
@@ -1040,6 +1043,10 @@ Elektromotory spotřebují zhruba **dvě třetiny elektrické energie v průmysl
       body: `
 > **Shrnutí:** **Mikrořadič (MCU)** je jednočipový počítač – v jednom pouzdře obsahuje **procesor, paměť programu (Flash), RAM a periferie** (vstupy/výstupy, časovače, A/D převodník, komunikační rozhraní). Je určen pro **řízení zařízení** (vestavěné systémy): pračky, auta, IoT, hračky. Programuje se v **C/C++**, MicroPythonu nebo assembleru.
 
+> **Analogie:** mikroprocesor je jako motor auta – výkonný, ale sám nikam nedojede, potřebuje kola, nádrž a karoserii (paměť, disk, čipset). Mikrořadič je jako koloběžka – všechno v jednom kuse, slabší, ale levná, úsporná a hned připravená k jízdě.
+
+**Vestavěný (embedded) systém** = počítač zabudovaný do zařízení, který plní jednu konkrétní úlohu a uživatel ho často ani nevidí.
+
 ## Mikroprocesor vs. mikrořadič
 | | **Mikroprocesor (CPU)** | **Mikrořadič (MCU)** |
 |---|---|---|
@@ -1048,36 +1055,38 @@ Elektromotory spotřebují zhruba **dvě třetiny elektrické energie v průmysl
 | Výkon | vysoký (GHz) | nízký až střední (MHz) |
 | Spotřeba | vysoká (W) | velmi nízká (mW, µA ve spánku) |
 | Cena | vyšší | nízká (desítky Kč) |
-| OS | plnohodnotný (Windows, Linux) | žádný nebo **RTOS** |
+| OS | plnohodnotný (Windows, Linux) | žádný nebo **RTOS** (*Real-Time OS* – malý operační systém, který zaručí reakci úloh v přesně daném čase, např. FreeRTOS) |
 | Použití | PC, servery | vestavěné (embedded) systémy |
 
 ### Kde mikrořadiče najdeme
 V běžné domácnosti jich jsou desítky až stovky: v pračce, mikrovlnce, dálkovém ovladači, klávesnici, myši, nabíječce, routeru, televizi, kotli, chytrých žárovkách. Moderní auto jich má **50 až 100**. Jsou tak všudypřítomné, protože jsou **levné, malé, úsporné** a jeden čip zvládne celé řízení zařízení.
 
 ## Architektura
-- **Harvardská** – oddělená paměť a sběrnice pro **program a data** → současný přístup, typické pro MCU (AVR, PIC)
+- **Architektura** popisuje, jak je procesor propojen s pamětí.
+- **Harvardská** – oddělená paměť a sběrnice pro **program a data** → procesor může současně číst instrukci i data, je rychlejší; typické pro MCU (AVR, PIC)
 - **Von Neumannova** – společná paměť pro program i data (klasické PC; ARM Cortex-M3/M4/M7 jsou modifikované harvardské, Cortex-M0/M0+ von Neumannovy)
-- **RISC** – malá sada jednoduchých instrukcí, většina za 1 takt (AVR, ARM, RISC-V)
-- **CISC** – složité instrukce (x86, 8051)
-- Šířka: **8bitové** (AVR, PIC, 8051), **16bitové** (MSP430), **32bitové** (ARM Cortex-M, ESP32, RISC-V)
+- **Instrukční sada** = seznam příkazů, kterým procesor rozumí (sečti, přesuň, skoč…).
+- **RISC** (*Reduced Instruction Set Computer*) – malá sada jednoduchých instrukcí, většina za 1 takt (AVR, ARM, RISC-V)
+- **CISC** (*Complex Instruction Set Computer*) – složité instrukce, jedna udělá více práce, ale trvá déle (x86, 8051)
+- Šířka (kolik bitů zpracuje najednou): **8bitové** (AVR, PIC, 8051), **16bitové** (MSP430), **32bitové** (ARM Cortex-M, ESP32, RISC-V)
 
 ## Vnitřní bloky mikrořadiče
 
 | Blok | Funkce |
 |---|---|
-| **CPU (jádro)** | ALU, registry, řadič, čítač instrukcí (PC), ukazatel zásobníku (SP) |
-| **Flash** | paměť programu (jednotky kB až MB), nevolatilní |
-| **SRAM** | proměnné, zásobník |
+| **CPU (jádro)** | **ALU** (počítá), registry (nejrychlejší malé paměti přímo v jádře), řadič (řídí provádění instrukcí), čítač instrukcí (PC – adresa další instrukce), ukazatel zásobníku (SP) |
+| **Flash** | paměť programu (jednotky kB až MB), nevolatilní (obsah zůstane i bez napájení) |
+| **SRAM** | proměnné, **zásobník** (paměť pro návratové adresy a lokální proměnné funkcí); po vypnutí se smaže |
 | **EEPROM** | trvalé uložení dat (nastavení) |
-| **Oscilátor a hodiny** | interní RC nebo externí **krystal**, PLL násobička |
-| **GPIO** | univerzální digitální vstupy/výstupy, pull-up rezistory |
+| **Oscilátor a hodiny** | „srdce“, které udává takt; interní RC (levný, méně přesný) nebo externí **krystal** (přesný), **PLL** násobička frekvence (z 8 MHz krystalu vyrobí např. 168 MHz) |
+| **GPIO** (*General Purpose Input/Output*) | univerzální digitální vstupy/výstupy, pull-up rezistory |
 | **Časovače / čítače** | měření času, **PWM**, počítání impulzů – SPI 9 |
 | **A/D převodník** | měření analogového napětí (10–12 bitů) |
 | D/A převodník, komparátor | analogový výstup, porovnání |
 | **Řadič přerušení** | reakce na události – SPI 9 |
 | **Watchdog** | reset při zaseknutí programu |
 | **Komunikace** | UART, SPI, I²C, CAN, USB, Ethernet, Wi-Fi/BT |
-| Napájení a reset | BOD (hlídání poklesu napětí), režimy spánku |
+| Napájení a reset | **BOD** (*Brown-Out Detection* – při poklesu napětí MCU raději resetuje, než by počítal nesmysly), režimy spánku |
 
 ### Co se děje po zapnutí
 1. Obvod **resetu** počká, až se ustálí napájení a oscilátor.
@@ -1096,11 +1105,11 @@ Program zůstává ve Flash i bez napájení, proto zařízení funguje hned po 
 ## Komunikační rozhraní
 | Rozhraní | Vodiče | Typ | Použití |
 |---|---|---|---|
-| **UART** | TX, RX (+ GND) | asynchronní, bod–bod | sériová linka do PC, GPS, moduly (přes převodník RS-232/RS-485) |
-| **SPI** | MOSI, MISO, SCK, CS | synchronní, master–slave, rychlé | displeje, SD karty, paměti |
+| **UART** | TX, RX (+ GND) | asynchronní (bez společných hodin, obě strany se dohodnou na rychlosti, např. 9600 b/s), bod–bod | sériová linka do PC, GPS, moduly (přes převodník RS-232/RS-485) |
+| **SPI** | MOSI, MISO, SCK, CS | synchronní (master posílá hodinový signál SCK), master–slave (řídicí a podřízené zařízení; CS vybere, se kterým se mluví), rychlé | displeje, SD karty, paměti |
 | **I²C** | SDA, SCL | synchronní, sběrnice s adresami | senzory, RTC, EEPROM, malé displeje |
 | **1-Wire** | 1 datový | sběrnice | teploměr DS18B20 |
-| **CAN** | CAN-H, CAN-L | diferenciální sběrnice | automobily, průmysl |
+| **CAN** | CAN-H, CAN-L | diferenciální sběrnice (informace je v rozdílu napětí dvou vodičů, rušení zasáhne oba stejně a vyruší se) | automobily, průmysl |
 | **USB** | D+, D− | – | připojení k PC |
 
 ## Rodiny mikrořadičů
@@ -1119,7 +1128,7 @@ Program zůstává ve Flash i bez napájení, proto zařízení funguje hned po 
 ## Programování a vývoj
 - Jazyky: **C/C++** (nejčastěji), assembler, **MicroPython**, Rust, vizuální (Scratch, Blockly)
 - Prostředí: **Arduino IDE**, PlatformIO (VS Code), STM32CubeIDE, MPLAB X
-- Nahrání programu: **programátor** (ISP, JTAG, **SWD**) nebo **bootloader** přes USB/UART
+- Nahrání programu: **programátor** (ISP, JTAG, **SWD** – ladicí a programovací rozhraní přímo do čipu) nebo **bootloader** (malý program trvale uložený v MCU, který po resetu umí přijmout nový program přes USB/UART – tak funguje Arduino)
 - Ladění: debugger (krokování, breakpointy), sériový výpis, logický analyzátor, osciloskop
 
 ### Struktura programu
@@ -1134,10 +1143,12 @@ void loop() {             // nekonečná smyčka
   delay(500);
 }
 ~~~
-Bez Arduina: funkce **main()** s inicializací a nekonečnou smyčkou **while(1)**, práce přímo s **registry** periferií.
+Program bliká LED na pinu 13: v **setup()** nastaví pin jako výstup, v **loop()** ho střídavě zapíná a vypíná po půl sekundě.
+
+Bez Arduina: funkce **main()** s inicializací a nekonečnou smyčkou **while(1)**, práce přímo s **registry** periferií (speciální paměťová místa, jejichž bity ovládají hardware – zapsáním 1 do určitého bitu se rozsvítí LED).
 
 ### Příklad projektu – meteostanice
-ESP32 čte každou minutu teplotu, vlhkost a tlak ze **snímače BME280 přes I²C**, výsledky zobrazí na malém **OLED displeji** a přes **Wi-Fi** je pošle protokolem MQTT na server, kde se kreslí grafy. Mezi měřeními mikrořadič přejde do **hlubokého spánku** a probudí ho časovač – na baterii tak vydrží měsíce.
+ESP32 čte každou minutu teplotu, vlhkost a tlak ze **snímače BME280 přes I²C**, výsledky zobrazí na malém **OLED displeji** a přes **Wi-Fi** je pošle protokolem **MQTT** (lehký protokol pro IoT, SPI 11) na server, kde se kreslí grafy. Mezi měřeními mikrořadič přejde do **hlubokého spánku** a probudí ho časovač – na baterii tak vydrží měsíce.
 
 ## Srovnání komunikačních rozhraní
 | Rozhraní | Vodiče | Rychlost | Počet zařízení | Typické použití |
@@ -1184,7 +1195,7 @@ Domácí spotřebiče, **automobily** (desítky MCU – ABS, motor, okna), **IoT
 - **Watchdog** – při zaseknutí programu mikrořadič sám restartuje.
 
 ## Bezpečnost firmwaru
-Připojená zařízení potřebují **zabezpečené aktualizace (OTA)** s podpisem firmwaru, **secure boot**, zákaz ladicího rozhraní ve výrobě a šifrování uložených klíčů – jinak je útočník může přeprogramovat nebo z nich vyčíst hesla k Wi-Fi.
+**Firmware** = program trvale uložený v zařízení. Připojená zařízení potřebují **zabezpečené aktualizace (OTA** – *Over The Air*, přes síť) s podpisem firmwaru, **secure boot** (čip spustí jen firmware podepsaný výrobcem), zákaz ladicího rozhraní ve výrobě a šifrování uložených klíčů – jinak je útočník může přeprogramovat nebo z nich vyčíst hesla k Wi-Fi.
 `
     },
     {
@@ -1199,7 +1210,9 @@ Připojená zařízení potřebují **zabezpečené aktualizace (OTA)** s podpis
 - A řídicí systém musí reagovat **okamžitě** na důležité události (nouzové tlačítko, příchozí data, pulz z enkodéru) – na to slouží přerušení.
 
 ## Časovače v PLC (IEC 61131-3)
-Každý časovač má vstup **IN**, přednastavený čas **PT**, výstup **Q** a uplynulý čas **ET**.
+Každý časovač má vstup **IN** (spouští ho), přednastavený čas **PT** (*Preset Time*, např. T#5s), výstup **Q** a uplynulý čas **ET** (*Elapsed Time*).
+
+> **Analogie:** TON je jako tlačítko na mikrovlnce, které je potřeba držet 3 sekundy, aby se něco stalo – pustí-li se dřív, nic se nestane. TOF je světlo na chodbě, které po vypnutí ještě chvíli svítí. TP je zvonek s pevnou délkou zvonění bez ohledu na to, jak dlouho se drží tlačítko.
 
 | Blok | Název | Chování |
 |---|---|---|
@@ -1217,10 +1230,10 @@ TP   ‾‾‾‾‾‾|__________________   (pulz 3 s)
 ~~~
 
 ### Použití
-- **TON** – rozběh dopravníku se zpožděním, filtrace zákmitů, hlídání doby
+- **TON** – rozběh dopravníku se zpožděním, filtrace zákmitů (signál se bere vážně, až když trvá určitou dobu), hlídání doby
 - **TOF** – doběh ventilátoru po vypnutí, světlo na schodišti
 - **TP** – impulz pro ovládání, zvonek, dávkování
-- Blikač – dva TON za sebou, systémové takty (clock memory)
+- Blikač – dva TON za sebou (první odměří dobu svitu, druhý dobu tmy a resetuje první), nebo systémové takty PLC (clock memory – bity, které se samy přepínají např. 1× za sekundu)
 
 ## Čítače v PLC
 | Blok | Funkce | Vstupy / výstupy |
@@ -1229,7 +1242,7 @@ TP   ‾‾‾‾‾‾|__________________   (pulz 3 s)
 | **CTD** | čítač dolů | CD, LD (načtení PV) → Q = 1 při CV ≤ 0 |
 | **CTUD** | obousměrný | CU, CD, R, LD → QU, QD |
 
-- Čítá **náběžné hrany** vstupu, **CV** = aktuální hodnota
+- Čítá **náběžné hrany** vstupu (okamžik změny z 0 na 1 – dlouhé držení se počítá jen jednou), **CV** (*Current Value*) = aktuální hodnota, **PV** (*Preset Value*) = cílová hodnota
 - Použití: počet výrobků v krabici, počet cyklů stroje, parkoviště (příjezd/odjezd)
 - **Rychlé čítače (HSC)** – hardwarové, pro kHz pulzy z enkodéru (běžný vstup by je v cyklu PLC nestihl)
 
@@ -1237,14 +1250,14 @@ TP   ‾‾‾‾‾‾|__________________   (pulz 3 s)
 Optický snímač dává pulz za každý výrobek. **CTU** s předvolbou PV = 12 je počítá; když dosáhne 12, výstup Q spustí **TP** s pulzem 2 s pro přesun krabice, a zároveň čítač vynuluje. Druhý čítač počítá plné krabice za směnu a zobrazuje je na HMI. Když snímač 10 s nezaznamená výrobek (hlídá **TON**), linka hlásí poruchu „chybí materiál“.
 
 ## Časovače a čítače v mikrořadiči
-Hardwarový **časovač/čítač** je registr, který se automaticky zvyšuje.
-- **Zdroj hodin**: interní takt přes **předděličku (prescaler)** → režim časovač; externí pin → režim čítač
+Hardwarový **časovač/čítač** je registr, který se automaticky zvyšuje – nezávisle na tom, co právě dělá program. Když počítá takty hodin, měří čas (časovač); když počítá impulzy z pinu, počítá události (čítač).
+- **Zdroj hodin**: interní takt přes **předděličku (prescaler** – „zpomalovač“, který propustí jen každý N-tý takt) → režim časovač; externí pin → režim čítač
 - **Přetečení (overflow)** – při dosažení maxima (8bit = 255, 16bit = 65 535) → nastaví příznak / vyvolá přerušení
-- **Režim CTC (Compare)** – porovnání s registrem → periodické přerušení s přesnou frekvencí
+- **Režim CTC** (*Clear Timer on Compare*) – když časovač dosáhne hodnoty v porovnávacím registru, vynuluje se a vyvolá přerušení → periodické přerušení s přesnou frekvencí
 - **PWM režim** – výstupní pin se přepíná podle porovnávacího registru (střída)
 - **Input capture** – zachytí hodnotu časovače při hraně vstupu → měření periody, frekvence
 - **Watchdog** – časovač, který resetuje MCU, pokud jej program včas „nenakrmí“
-- **RTC** – hodiny reálného času (32 768 Hz krystal)
+- **RTC** – hodiny reálného času (krystal 32 768 Hz = 2¹⁵, takže 15× dělením dvěma vznikne přesně 1 impulz za sekundu)
 
 ### Nastavení periody časovače
 Časovač počítá takty procesoru zpomalené **předděličkou** – např. procesor 16 MHz s předděličkou 64 posune časovač každé 4 µs, takže 1 ms odpovídá 250 tikům. Nastavením předděličky a porovnávací hodnoty se získá libovolná perioda přerušení. V Arduinu to za nás dělá funkce **millis()**, která běží na hardwarovém časovači.
@@ -1267,15 +1280,15 @@ Funkce **delay()** zastaví celý program – mikrořadič během čekání ned�
 ![Průběh obsluhy přerušení](img/spi/09-preruseni.png)
 : Diagram ukazuje tři zdroje přerušení (Interrupt Process – from three potential sources): **Hardware** – zařízení pošle žádost IRQ, **Processor** – výjimka nebo trap ve vlastním procesoru (např. dělení nulou), **Software** – program provede instrukci přerušení. Pak je postup vždy stejný: procesor zastaví aktuální vlákno (halts), uloží jeho stav (saves state), spustí obsluhu přerušení (interrupt handler) a nakonec se vrátí k přerušenému programu (resumes).
 
-**Přerušení** je signál, který zastaví běžný program, aby procesor obsloužil důležitou událost.
+**Přerušení** je signál, který zastaví běžný program, aby procesor obsloužil důležitou událost. **ISR** (*Interrupt Service Routine*, obsluha přerušení) je krátká funkce, která se pro danou událost spustí.
 
 ### Průběh obsluhy přerušení
 1. Vznik události → nastaví se **příznak (flag)**
 2. Procesor dokončí aktuální instrukci
 3. Uloží **návratovou adresu (PC)** a stav (registry) na **zásobník**
-4. Podle **vektoru přerušení** skočí na **ISR** (Interrupt Service Routine)
+4. Podle **vektoru přerušení** (tabulka v paměti, kde je pro každý zdroj přerušení uložena adresa jeho obsluhy) skočí na **ISR**
 5. Vykoná obsluhu, vynuluje příznak
-6. Obnoví stav a pokračuje v hlavním programu (instrukce RETI)
+6. Obnoví stav a pokračuje v hlavním programu (instrukce RETI – *return from interrupt*)
 
 ### Zdroje přerušení
 | Typ | Příklady |
@@ -1289,17 +1302,18 @@ Funkce **delay()** zastaví celý program – mikrořadič během čekání ned�
 
 ### Pojmy
 - **Maskování** – povolení/zakázání přerušení (globálně i jednotlivě)
-- **Priorita** a **vnořování** – důležitější přerušení může přerušit méně důležité (řadič **NVIC** u ARM)
-- **NMI** – nemaskovatelné přerušení (kritické chyby)
+- **Priorita** a **vnořování** – důležitější přerušení může přerušit méně důležité (řadič **NVIC** – *Nested Vectored Interrupt Controller* u ARM)
+- **NMI** (*Non-Maskable Interrupt*) – nemaskovatelné přerušení, které nelze zakázat (kritické chyby, výpadek napájení)
 - **Latence** – doba od události po začátek obsluhy
 - **Polling (dotazování)** – alternativa: program opakovaně kontroluje stav → plýtvá výkonem, pomalejší reakce
 
 ### Zásady psaní ISR
 - Co **nejkratší** – jen nastavit příznak / uložit data, zpracovat v hlavní smyčce
 - Bez **delay()**, výpisů a dlouhých výpočtů
-- Sdílené proměnné označit **volatile**
-- Pozor na **atomicitu** přístupu k vícebajtovým proměnným
+- Sdílené proměnné označit **volatile** – překladač je pak pokaždé skutečně čte z paměti; jinak by si hodnotu mohl „zapamatovat“ a změnu z ISR by hlavní program neviděl
+- Pozor na **atomicitu** přístupu k vícebajtovým proměnným – 8bitový procesor čte 16bitové číslo ve dvou krocích; když mezi nimi přijde přerušení a číslo změní, hlavní program přečte nesmysl. Řeší se krátkým zákazem přerušení během čtení.
 
+Ukázka: při stisku tlačítka na pinu 2 (sestupná hrana – FALLING, protože tlačítko s pull-up rezistorem stiskem přivede pin na 0) ISR jen nastaví příznak; vlastní zpracování proběhne v hlavní smyčce.
 ~~~cpp
 volatile bool stisk = false;
 void isr() { stisk = true; }
@@ -1315,6 +1329,7 @@ void loop() {
 Přirovnání: student píše úkol (hlavní program). Zazvoní telefon (přerušení) – založí si stránku (uloží stav), vyřídí hovor (obsluha) a pokračuje přesně tam, kde skončil. Bez přerušení by musel každou chvíli kontrolovat, jestli telefon nezvoní (polling).
 
 ## Přerušení v PLC
+- U Siemens se program dělí na **organizační bloky (OB)** – každý se spouští při jiné události.
 - **Cyklická přerušení** (Siemens OB30–38) – program běží v pevné periodě (regulace)
 - **Hardwarová (procesní) přerušení** (OB40) – reakce na hranu vstupu mimo cyklus
 - **Časová přerušení** (OB10) – v daný čas; **zpožděná** (OB20)
@@ -1362,6 +1377,17 @@ Přirovnání: student píše úkol (hlavní program). Zazvoní telefon (přeru�
 - Mezi řídicí a silovou částí proto stojí **zesilovací a spínací prvky** a často i **galvanické oddělení**, aby porucha nebo rušení v silové části nezničily řídicí elektroniku.
 - Typický řetězec: **mikrořadič → tranzistor → relé → stykač → motor 400 V**.
 
+> **Analogie:** Výstup mikrořadiče je jako prst, který zmáčkne vypínač. Prst sám dveře garáže nezvedne, ale zmáčkne tlačítko, které zapne silný motor. Budič (tranzistor, relé) je takové „tlačítko“ mezi slabým signálem a silnou zátěží.
+
+### Základní pojmy
+- **Akční člen** – zařízení, které podle příkazu něco fyzicky dělá: motor, ventil, topné těleso, žárovka, siréna.
+- **Budič (driver)** – obvod, který slabým signálem řídí velký proud nebo napětí.
+- **Galvanické oddělení** – řídicí a silová část nejsou spojeny vodičem, signál se přenáší světlem (optočlen), magneticky (transformátor, cívka relé) nebo mechanicky. Přepětí ze silové části se tak nedostane do řídicí elektroniky.
+- **Stykač** – velké relé pro spínání motorů a silových obvodů (desítky až stovky ampérů, třífázově).
+- **Optočlen** – v jednom pouzdře LED a fototranzistor; LED svítí, fototranzistor sepne, ale elektricky spolu nejsou propojené.
+- **Triak** – polovodičový spínač pro střídavý proud; vede v obou směrech a sám se vypne při průchodu proudu nulou.
+- **SSR (Solid State Relay, polovodičové relé)** – „relé bez pohyblivých částí“: optočlen + triak (nebo MOSFET), spíná tiše a bez opotřebení.
+
 ## Digitální výstupy PLC
 | Typ | Princip | Spínané napětí | Rychlost | Životnost | Použití |
 |---|---|---|---|---|---|
@@ -1370,8 +1396,9 @@ Přirovnání: student píše úkol (hlavní program). Zazvoní telefon (přeru�
 | **Triakový** | triak (polovodič) | **jen AC** | střední | neomezená | střídavé zátěže, topení |
 
 - Reléové výstupy jsou **galvanicky odděleny** kontaktem; tranzistorové **optočlenem**
+- Reléový výstup je vlastně „vypínač ovládaný programem“ – je mu jedno, jaké napětí spíná, proto je nejuniverzálnější. Mechanický kontakt se ale každým sepnutím trochu opálí, a proto se nehodí pro časté spínání.
 - Tranzistorové výstupy **PNP (sourcing)** – spínají +24 V k zátěži; **NPN (sinking)** – spínají zátěž k 0 V
-- Indukční zátěž (cívky) → **ochranná dioda**, varistor nebo RC člen proti napěťovým špičkám
+- Indukční zátěž (cívky) → **ochranná dioda**, varistor nebo RC člen proti napěťovým špičkám. Cívka se brání změně proudu – při rozepnutí vytvoří krátkou špičku o napětí i stovek voltů, která by zničila tranzistor nebo opalovala kontakty. Dioda tuto energii „nechá doběhnout“ v cívce.
 - Pro větší výkony výstup PLC spíná **stykač** nebo **polovodičové relé (SSR)**
 
 ### Jak vybrat typ výstupu – příklady
@@ -1381,7 +1408,10 @@ Přirovnání: student píše úkol (hlavní program). Zazvoní telefon (přeru�
 - Signálka 24 V DC, elektromagnetický ventil 24 V DC → **tranzistorový** výstup.
 
 ## Analogové výstupy PLC
+- Analogový výstup nedává jen 0/1, ale **plynulou hodnotu** – např. „otevři ventil na 37 %“.
 - Unifikované signály **0–10 V**, **4–20 mA** (proudová smyčka – odolná vůči rušení a délce vedení)
+- Proč **4** mA a ne 0: hodnota 0 mA znamená přerušený vodič nebo poruchu, takže systém pozná rozdíl mezi „minimem“ (4 mA) a „kabel je přerušený“ (0 mA). Proud je v celé smyčce stejný, takže odpor dlouhého vedení signál nezkreslí.
+- **D/A převodník** (digitálně-analogový) převádí číslo z programu na napětí nebo proud; rozlišení udává, na kolik kroků se rozsah dělí (12 bitů = 4096 kroků).
 - Rozlišení D/A převodníku typicky 12–16 bitů (hodnota v PLC např. 0–27 648 u Siemens)
 - Ovládání: **frekvenční měniče** (žádané otáčky), proporcionální ventily, regulační klapky, ukazatele
 
@@ -1392,7 +1422,8 @@ Přirovnání: student píše úkol (hlavní program). Zazvoní telefon (přeru�
   - **Push-pull** – aktivně tlačí do 1 i 0 (standard)
   - **Open-drain / open-collector** – umí jen stáhnout k 0, log. 1 dává **pull-up rezistor** (I²C, sdílené linky, jiné napětí)
   - Vysoká impedance (vstup) – třetí stav
-- LED: rezistor **R = (U − U_LED) / I** → (5 − 2) / 0,01 = **300 Ω** (volíme 330 Ω)
+- **Pull-up rezistor** je odpor připojený z linky na napájení – když nikdo linku nestahuje k zemi, drží ji v log. 1. Díky open-drain může na jedné lince být víc zařízení a žádné se nepoškodí, když jedno dává 0 a jiné 1.
+- LED: rezistor **R = (U − U_LED) / I** → (5 − 2) / 0,01 = **300 Ω** (volíme 330 Ω). Bez rezistoru by LED odebírala tolik proudu, kolik by pin dovolil, a zničila by sebe i výstup.
 
 ## Spínání větších zátěží z mikrořadiče
 | Budič | Zátěž | Poznámka |
@@ -1419,6 +1450,11 @@ Přirovnání: student píše úkol (hlavní program). Zazvoní telefon (přeru�
  GND ────┴─────────
 ~~~
 
+Význam schématu: Zátěž (např. motorek 12 V) je trvale připojena na +12 V. MOSFET funguje jako vypínač mezi zátěží a zemí. Když mikrořadič dá na **gate (G)** log. 1, MOSFET sepne a proud teče z +12 V přes zátěž, **drain (D)** a **source (S)** do země. Rezistor R omezuje proud do gate, dioda paralelně se zátěží zachytí napěťovou špičku při vypnutí. Mikrořadič i zdroj 12 V musí mít **společnou zem**. **Logic-level** MOSFET je takový, který plně sepne už při 3,3–5 V na gate.
+
+- **H-můstek** – čtyři spínače zapojené do písmene H kolem motoru; podle toho, která dvojice sepne, teče proud motorem jedním nebo druhým směrem → motor se točí dopředu nebo dozadu.
+- **Posuvný registr** – data se do něj pošlou po bitech po jednom vodiči a on je pak vystaví na 8 výstupů najednou; tak lze třemi piny ovládat desítky LED.
+
 ## PWM (pulzně šířková modulace)
 ![PWM se střídou 50 %, 75 % a 25 %](img/spi/10-pwm.png)
 : Tři obdélníkové signály se stejnou periodou, ale různou **střídou** (duty cycle). Nahoře 50 % – polovinu periody je signál zapnutý (on), polovinu vypnutý (off). Uprostřed 75 % – zapnuto tři čtvrtiny periody, LED by svítila jasněji, motor by se točil rychleji. Dole 25 % – zapnuto jen čtvrtinu periody. Průměrné napětí odpovídá střídě, např. 25 % z 5 V = 1,25 V.
@@ -1434,9 +1470,11 @@ analogWrite(9, 64);   // Arduino: PWM se střídou 64/255 ≈ 25 %
 
 Proč to funguje: LED bliká tak rychle, že oko vnímá jen průměrný jas; motor má setrvačnost, takže reaguje na průměrné napětí. Na tranzistoru, který jen spíná, vzniká málo tepla – proto je PWM **mnohem úspornější** než regulace odporem, kde se přebytečná energie mění v teplo.
 
+> **Analogie:** PWM je jako rychlé zapínání a vypínání vypínače světla. Kdyby to šlo stokrát za sekundu a světlo by bylo zapnuté jen čtvrtinu času, oko by vidělo tlumené světlo se čtvrtinovým jasem.
+
 ## Analogový výstup mikrořadiče
 - **D/A převodník** (ESP32, STM32) – skutečné napětí (rozlišení 8–12 bit)
-- **PWM + RC filtr (dolní propust)** – levná náhrada D/A
+- **PWM + RC filtr (dolní propust)** – levná náhrada D/A; rezistor a kondenzátor „vyhladí“ obdélníkový signál na téměř stálé napětí odpovídající střídě
 - Externí DAC přes I²C/SPI (MCP4725)
 
 ## Další typy výstupů
@@ -1464,7 +1502,7 @@ Proč to funguje: LED bliká tak rychle, že oko vnímá jen průměrný jas; mo
 - **Nulová (zhášecí) dioda** u cívek relé, ventilů a motorů
 - Pojistky, omezení proudu, ochrana proti zkratu (u tranzistorových výstupů PLC elektronická)
 - **Galvanické oddělení** (optočlen, relé) mezi řídicí a silovou částí
-- Pull-down rezistor na gate MOSFETu – definovaný stav po startu MCU
+- Pull-down rezistor na gate MOSFETu – definovaný stav po startu MCU (během startu je pin ve vysoké impedanci a „plave“ – bez rezistoru by zátěž mohla nahodile sepnout)
 
 ## Příklad – chytré ovládání zavlažování
 ESP32 podle vlhkosti půdy zapíná **čerpadlo 12 V** přes **logic-level MOSFET** (s nulovou diodou) a **ventil 230 V** přes **reléový modul** s optočlenem. Stav ukazuje **OLED displej** a RGB LED řízená **PWM**. Řídicí elektronika (3,3 V) je od síťové části oddělena relé, takže porucha ventilu nemůže zničit mikrořadič.
@@ -1485,6 +1523,15 @@ ESP32 podle vlhkosti půdy zapíná **čerpadlo 12 V** přes **logic-level MOSFE
       title: "IoT a IIOT",
       body: `
 > **Shrnutí:** **IoT (Internet of Things, internet věcí)** je síť fyzických zařízení se senzory a akčními členy, která komunikují přes internet a sbírají nebo vyměňují data. **IIoT (Industrial IoT)** je jeho průmyslová podoba – propojuje stroje, PLC a senzory s cloudem a analytikou (Průmysl 4.0). Klíčové jsou **úsporné bezdrátové technologie**, lehké protokoly (**MQTT**) a hlavně **bezpečnost**.
+
+> **Analogie:** IoT funguje jako nervová soustava: senzory jsou smysly, síť jsou nervy, cloud je mozek, který vyhodnocuje a rozhoduje, a akční členy jsou svaly, které příkaz vykonají.
+
+### Základní pojmy
+- **Senzor (čidlo)** – měří veličinu (teplotu, vlhkost, pohyb) a převádí ji na data.
+- **Akční člen** – podle příkazu něco provede (relé sepne topení, ventil se otevře).
+- **Brána (gateway)** – „tlumočník“ mezi místní sítí zařízení (Zigbee, Bluetooth, Modbus) a internetem; zprávy přeloží do jiného protokolu.
+- **Cloud** – servery poskytovatele na internetu, kam se data ukládají a kde běží aplikace.
+- **Průmysl 4.0** – čtvrtá průmyslová revoluce: stroje jsou propojené, sbírají data a výroba se podle nich sama optimalizuje.
 
 ## Architektura IoT – vrstvy
 | Vrstva | Úkol | Příklady |
@@ -1529,6 +1576,10 @@ ESP32 podle vlhkosti půdy zapíná **čerpadlo 12 V** přes **logic-level MOSFE
 
 **LPWAN** (Low Power Wide Area Network) – velký dosah a roky provozu z baterie za cenu malého objemu dat.
 
+- **Mesh (síť typu oka)** – zařízení si předávají zprávy navzájem, takže síť sahá dál, než by dosáhlo jedno rádio, a výpadek jednoho uzlu nevadí – zpráva najde jinou cestu.
+- **Matter** – společný standard Apple, Google, Amazon a dalších, aby zařízení různých výrobců fungovala spolu bez ohledu na aplikaci.
+- **NB-IoT / LTE-M** – využívají běžnou mobilní síť operátora, zařízení má SIM kartu; není potřeba stavět vlastní bránu.
+
 ### Jak vybrat technologii
 - Senzor na baterii, posílá pár bajtů za hodinu, je daleko (pole, vodoměr ve sklepě) → **LoRaWAN** nebo **NB-IoT**.
 - Zařízení v bytě napájené ze sítě, potřebuje přenášet video → **Wi-Fi**.
@@ -1555,7 +1606,15 @@ Platí kompromis: **čím větší dosah a menší spotřeba, tím méně dat**.
 - **Broker** přijímá zprávy a rozesílá je odběratelům; odesílatel a příjemce se neznají
 - **Topic** – hierarchie oddělená lomítkem, zástupné znaky **+** (jedna úroveň) a **#** (vše pod)
 - **QoS 0** – nejvýše jednou, **QoS 1** – alespoň jednou, **QoS 2** – právě jednou
-- **Retained** zpráva, **Last Will** (oznámení výpadku zařízení)
+- **Retained** zpráva – broker si pamatuje poslední hodnotu tématu a pošle ji každému novému odběrateli hned po přihlášení (aplikace tak hned vidí aktuální teplotu, nemusí čekat na další měření)
+- **Last Will** (poslední vůle) – zpráva, kterou zařízení předem uloží na brokeru; když se nečekaně odpojí (výpadek proudu, Wi-Fi), broker ji sám rozešle, např. „zařízení offline“
+
+> **Analogie:** MQTT broker funguje jako nástěnka nebo časopisecké předplatné. Senzor „vyvěsí“ zprávu pod určitým nadpisem (topic) a kdo si daný nadpis „předplatil“, dostane ji. Senzor nemusí vědět, kdo zprávu čte, a čtenáři nemusí znát senzor.
+
+- **QoS (Quality of Service)** volí kompromis mezi spolehlivostí a režií: QoS 0 se hodí pro časté měření (jedna ztracená hodnota nevadí), QoS 1–2 pro příkazy a alarmy.
+- Příklad topicu: \`dum/obyvak/teplota\`; odběr \`dum/+/teplota\` dostane teploty ze všech místností, \`dum/#\` úplně vše z domu.
+- **REST/HTTP** proti MQTT: u HTTP se klient musí sám ptát („je něco nového?“), u MQTT mu broker zprávu pošle sám, jakmile vznikne – šetří to přenos i baterii.
+- **OPC UA** – průmyslový standard, který kromě hodnoty přenáší i její význam (jednotku, popis, strukturu stroje) a má zabudované šifrování a ověřování.
 
 ### Edge, fog a cloud
 - **Edge (okraj)** – data se zpracovávají přímo v zařízení nebo bráně u senzoru; rychlá reakce, funguje i bez internetu, šetří přenos.
@@ -1578,11 +1637,13 @@ Platí kompromis: **čím větší dosah a menší spotřeba, tím méně dat**.
 | Bezpečnost | soukromí uživatele | kritická infrastruktura |
 
 ## IIoT a Průmysl 4.0
-- Propojení **OT** (provozní technologie – PLC, SCADA) a **IT**
+- Propojení **OT** (provozní technologie – PLC, SCADA) a **IT** (kancelářské systémy, databáze, ERP). Dříve byly tyto světy oddělené; dnes data ze strojů putují do plánování výroby a zpět.
+- **SCADA** – nadřazený systém pro sledování a ovládání technologie z velína (vizualizace, alarmy, historie)
 - **Prediktivní údržba** – analýza vibrací a teploty předpoví poruchu dříve, než nastane
-- **Digitální dvojče** – virtuální model stroje nebo linky v reálném čase
+- **Digitální dvojče** – virtuální model stroje nebo linky v reálném čase; na něm lze vyzkoušet změnu nastavení nebo simulovat poruchu dřív, než se sáhne na skutečný stroj
 - **Big data, AI, strojové učení** – optimalizace výroby
-- **Monitorování energií**, sledování výroby (OEE), sledovatelnost výrobků
+- **Monitorování energií**, sledování výroby (**OEE** – celková efektivita zařízení: kolik času stroj skutečně vyráběl, jak rychle a kolik bylo dobrých kusů), sledovatelnost výrobků
+- Příklad prediktivní údržby: senzor vibrací na ložisku čerpadla posílá data; když se začne měnit „otisk“ vibrací, systém naplánuje výměnu ložiska na víkend, místo aby čerpadlo nečekaně selhalo uprostřed výroby.
 - Průmyslové brány převádějí Modbus/PROFINET na MQTT/OPC UA do cloudu
 
 ## Příklady využití
@@ -1612,13 +1673,15 @@ Platí kompromis: **čím větší dosah a menší spotřeba, tím méně dat**.
 
 ## Bezpečnost IoT
 - **Rizika**: výchozí hesla, neaktualizovaný firmware, nešifrovaná komunikace, zneužití zařízení do **botnetů** (Mirai → DDoS)
+  - **Botnet** – síť napadených zařízení, která útočník ovládá na dálku. Malware **Mirai** (2016) zkoušel výchozí hesla typu admin/admin na kamerách a routerech a statisíce z nich pak najednou zahltily servery (**DDoS** – distribuované odepření služby), takže na čas nefungovaly velké weby.
+  - IoT zařízení jsou zranitelná, protože bývají levná, výrobce je dlouho neaktualizuje, běží nepřetržitě a uživatel na ně „zapomene“.
 - **Opatření**:
   - změna výchozích hesel, unikátní přihlašovací údaje zařízení
   - **šifrování (TLS)**, certifikáty, autentizace na brokeru
   - **aktualizace firmwaru (OTA)**, secure boot
   - **segmentace sítě** – IoT do samostatné VLAN, oddělení OT a IT
   - minimalizace otevřených portů a služeb
-- Legislativa: **Cyber Resilience Act (EU)**, NIS2, norma **IEC 62443** pro průmysl
+- Legislativa: **Cyber Resilience Act (EU)** – výrobci musí dodávat bezpečnostní aktualizace a nesmí prodávat zařízení se známými zranitelnostmi; **NIS2** – povinnosti kybernetické bezpečnosti pro důležité firmy a instituce; norma **IEC 62443** pro průmysl
 - **Soukromí** – IoT sbírá osobní data (GDPR)
 
 ## Síťové aspekty IoT
