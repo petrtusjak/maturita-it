@@ -40,7 +40,7 @@ Základní pojmy:
 - **Přenosové médium** – kabel, optické vlákno nebo vzduch (rádiové vlny)
 - **Protokol** – dohodnutá pravidla komunikace (formát zpráv, pořadí, reakce na chyby)
 - **Šířka pásma (bandwidth)** – maximální přenosová rychlost spoje v **b/s** (bitech za sekundu)
-- **Propustnost (throughput)** – skutečně dosažená rychlost, je vždy nižší než šířka pásma
+- **Propustnost (throughput)** – skutečně dosažená rychlost, nejvýše rovna šířce pásma, v praxi kvůli režii a ztrátám nižší
 - **Latence** – zpoždění, doba průchodu dat sítí (ms)
 
 ## Druhy sítí podle rozlohy
@@ -137,7 +137,7 @@ U multimode se paprsky po různých drahách dostanou k cíli v různém čase (
 - **Mikrovlnné spoje** – point-to-point mezi budovami nebo vysílači, nutná **přímá viditelnost**
 - **Satelitní spoje** – geostacionární (velká latence – jedním směrem ~250 ms, tam a zpět ~600 ms) a nízkoorbitální (Starlink, latence desítky ms)
 - **Infračervené (IrDA)** a optické bezdrátové spoje (laser mezi budovami)
-- Výhody: mobilita, rychlé nasazení bez kabeláže. Nevýhody: **sdílené médium** (half-duplex, kolize), rušení, útlum zdmi, nižší rychlost a nutnost šifrování.
+- Výhody: mobilita, rychlé nasazení bez kabeláže. Nevýhody: **sdílené médium** (half-duplex, kolizím se předchází metodou CSMA/CA), rušení, útlum zdmi, nižší rychlost a nutnost šifrování.
 
 ### Srovnání médií
 | | Kroucená dvojlinka | Optika | Bezdrát (Wi-Fi) |
@@ -257,7 +257,7 @@ Fyzická:    1011001110…                                    → bity
 Každá vrstva komunikuje **logicky se stejnou vrstvou** u protějšku (peer-to-peer komunikace vrstev) a **fyzicky jen se sousední vrstvou** na stejném zařízení.
 
 Cestou přes síť se mění jen část hlaviček:
-- **switch** čte jen MAC hlavičku (L2) a rámec nemění
+- **switch** čte jen MAC hlavičku (L2) a data rámce nemění (výjimkou je přidání/odebrání tagu 802.1Q, po kterém přepočítá FCS)
 - **router** rámec rozbalí, podle cílové **IP adresy** vybere cestu, sníží **TTL** a paket zabalí do **nového rámce** s novými MAC adresami
 - **IP adresy** a **porty** zůstávají od zdroje k cíli stejné (pokud do toho nevstoupí NAT)
 
@@ -320,7 +320,7 @@ Při hledání závady se postupuje po vrstvách (zdola nahoru nebo shora dolů)
 - Rozsahy portů (spravuje organizace **IANA**):
   - **0–1023** – well-known (dobře známé, systémové služby, na Linuxu je může otevřít jen root)
   - **1024–49151** – registrované (aplikace, např. 3306 MySQL, 3389 RDP)
-  - **49152–65535** – dynamické/privátní – klient si je náhodně volí jako **zdrojový port**
+  - **49152–65535** – dynamické/privátní – klient si je náhodně volí jako **zdrojový port** (doporučení IANA; skutečný rozsah určuje OS, např. Linux 32768–60999)
 
 Příklad: prohlížeč na PC 192.168.1.20 otevře spojení ze zdrojového portu 51544 na server 93.184.216.34:443. Odpověď serveru přijde zpět na port 51544, a tím systém pozná, které záložce prohlížeče patří. Díky tomu může mít jedno PC současně mnoho spojení na stejný server.
 
@@ -329,7 +329,7 @@ TCP služby navazují spojení (3-way handshake) a ručí za doručení; UDP slu
 ## Přehled standardních služeb
 | Služba | Port | Protokol | K čemu slouží |
 |---|---|---|---|
-| **FTP** | 20 (data), 21 (řízení) | TCP | přenos souborů, nešifrovaný |
+| **FTP** | 21 (řízení), 20 (data – jen aktivní režim) | TCP | přenos souborů, nešifrovaný |
 | **SSH / SFTP / SCP** | 22 | TCP | šifrovaná vzdálená správa a přenos souborů |
 | **Telnet** | 23 | TCP | vzdálená konzole, **nešifrovaný** – nepoužívat |
 | **SMTP** | 25 (587 submission, 465 SMTPS) | TCP | odesílání a přenos pošty |
@@ -389,7 +389,7 @@ Cesta e-mailu: klient → (SMTP 587) → server odesílatele → DNS dotaz na MX
 - **VNC** – grafický přístup napříč OS (port 5900)
 
 ### Přenos souborů
-- **FTP** – dva kanály (řídicí 21, datový 20), **aktivní režim** (server se připojuje ke klientovi, problém s NAT) a **pasivní režim** (klient se připojuje na port, který server určí). Nešifrovaný.
+- **FTP** – dva kanály – řídicí (port 21) a datový; **aktivní režim** (server se připojuje ke klientovi ze zdrojového portu 20, problém s NAT) a **pasivní režim** (klient se připojuje na náhodný vysoký port, který server určí). Nešifrovaný.
 - **FTPS** – FTP + TLS; **SFTP** – přenos přes SSH (jiný protokol než FTP!)
 - **TFTP** – bez ověřování a adresářů, jen poslat nebo přijmout soubor; zálohy konfigurací a firmware síťových prvků, bootování po síti (PXE)
 - **SMB** – sdílené složky a tiskárny Windows, na Linuxu **Samba**; **NFS** – sdílení na Unix/Linux (port 2049)
@@ -466,7 +466,7 @@ Pro komunikaci jsou potřeba všechny: jméno přeloží **DNS** na IP adresu, I
 **ARP** (Address Resolution Protocol) zjistí MAC adresu k známé IP adrese v lokální síti:
 1. PC zkontroluje **ARP tabulku** (cache). Když záznam nemá, pošle **broadcast** „Kdo má 192.168.1.1? Ať se ozve 192.168.1.20.“
 2. Všichni v segmentu dotaz přijmou, odpoví jen vlastník – **unicastem** se svou MAC
-3. Výsledek se uloží do **ARP tabulky** na několik minut (příkaz **arp -a**)
+3. Výsledek se uloží do **ARP tabulky** na dobu danou systémem – Windows a Linux řádově desítky sekund, Cisco router 4 hodiny (příkaz **arp -a**)
 
 Pokud je cíl v jiné síti, PC hledá MAC **výchozí brány**, ne cílového počítače. ARP nemá žádné ověření, proto je zranitelný útokem **ARP spoofing** (útočník se vydává za bránu). V IPv6 ARP nahrazuje **NDP** (Neighbor Discovery, zprávy ICMPv6).
 
@@ -497,7 +497,7 @@ Postup: zjistím, v kterém oktetu končí síťová část (/26 → 4. oktet), 
 ### Třídy (historické) a speciální rozsahy
 | Třída | 1. oktet | Výchozí maska |
 |---|---|---|
-| A | 1–126 | /8 |
+| A | 1–126 (formálně 0–127, 0 a 127 rezervované) | /8 |
 | B | 128–191 | /16 |
 | C | 192–223 | /24 |
 | D | 224–239 | multicast |
@@ -511,7 +511,7 @@ Třídy se dnes nepoužívají (nahradil je CIDR), ale pojmy „síť třídy C�
 - **100.64.0.0/10** – CGNAT (sdílené adresy poskytovatele)
 - **0.0.0.0** – „tento počítač / jakákoli adresa“, 0.0.0.0/0 = výchozí trasa
 
-Typy komunikace: **unicast, broadcast, multicast** (IPv6 navíc **anycast**, nemá broadcast).
+Typy komunikace: **unicast, broadcast, multicast** (IPv6 má navíc **anycast** definovaný jako typ adresy – v IPv4 se anycast řeší přes BGP, např. 8.8.8.8 – a nemá broadcast).
 
 ### IPv6 stručně
 **128 bitů**, zápis 8 skupin hexadecimálních číslic oddělených dvojtečkou (2001:0db8:0000:0000:0000:0000:0000:0010 → **2001:db8::10**). Typická podsíť je **/64**. Adres je tolik, že NAT není potřeba. Podrobně viz otázka IPv4 vs. IPv6.
@@ -549,7 +549,7 @@ Typy komunikace: **unicast, broadcast, multicast** (IPv6 navíc **anycast**, nem
 
 ## Techniky využití omezeného počtu IPv4
 ![NAT: překlad privátních adres na veřejnou adresu routeru](img/pss/04-nat.jpg)
-: Tři počítače s privátními adresami 192.168.100.x jsou za routerem s NAT, který má veřejnou adresu 145.12.131.7. **Krok 1 (Step 1):** počítač 192.168.100.3 pošle požadavek z portu 3855 na webový server (port 80). **Krok 2:** router si do tabulky NAT (NAT Translation Table) zapíše dvojici privátní adresa:port ↔ veřejná adresa:port. **Krok 3:** paket odchází do internetu už s veřejnou adresou 145.12.131.7 a portem 6282. Odpověď se podle tabulky vrátí správnému počítači.
+: Tři počítače s privátními adresami 192.168.100.x jsou za routerem s NAT, který má veřejnou adresu 145.12.131.7. **Krok 1 (Step 1):** počítač 192.168.100.3 pošle požadavek z portu 3855 na webový server (port 80). **Krok 2:** router si do tabulky NAT (NAT Translation Table) zapíše dvojici privátní adresa:port ↔ veřejná adresa:port. **Krok 3:** paket odchází do internetu už s veřejnou adresou 145.12.131.7 a portem 6282. Odpověď se podle tabulky vrátí správnému počítači. (Brána 192.168.1.1 uvedená v obrázku je chyba – brána musí být ve stejné podsíti jako počítače, např. 192.168.100.1.)
 
 Adres IPv4 je 2^32 ≈ **4,3 miliardy** a část z nich je rezervovaná. Regionální registry (**RIPE NCC** pro Evropu) volné adresy postupně vyčerpaly (APNIC 2011, RIPE NCC poslední blok /8 v roce 2012 a úplně v roce 2019, ARIN 2015), dnes se adresy jen přeprodávají. Řešení:
 
@@ -638,7 +638,7 @@ Na plášti je natištěn typ (U/UTP, F/UTP, S/FTP), kategorie, výrobce a tří
 | Subsystém | Popis | Médium |
 |---|---|---|
 | **Vstupní prostor (EF)** | místo vstupu kabelů poskytovatele do budovy | optika, metalika |
-| **Hlavní rozvaděč (MC / BD)** | serverovna, centrální bod budovy | – |
+| **Hlavní rozvaděč (ISO BD, v TIA MC; kampusový ISO CD)** | serverovna, centrální bod budovy | – |
 | **Páteřní (vertikální) kabeláž** | propojení hlavního a patrových rozvaděčů, mezi budovami | **optika**, Cat6a |
 | **Patrový rozvaděč (FD, v TIA HC / TR)** | rozvaděč na patře, switche a patch panely | – |
 | **Horizontální kabeláž** | od patch panelu k zásuvce, **max. 90 m** | UTP/FTP Cat6/6a |
@@ -675,7 +675,7 @@ Zdrojem je **PoE switch** nebo **PoE injektor**. Switch nejprve ověří, zda za
 ## Zapojení RJ-45
 
 ![Konektor RJ-45 (8P8C) s osmi kontakty](img/pss/05-rj45.png)
-: Detail konektoru zezadu proti světlu: je vidět osm pozlacených kontaktů očíslovaných 1–8. Na každý kontakt jde jeden vodič ze čtyř kroucených párů. Pořadí barev určuje norma T568A nebo T568B. Při pohledu na kontakty se západkou dole je pin 1 vlevo.
+: Šikmý pohled na stranu konektoru s kontakty: je vidět osm pozlacených kontaktů očíslovaných 1–8. Na každý kontakt jde jeden vodič ze čtyř kroucených párů. Pořadí barev určuje norma T568A nebo T568B. Při pohledu na kontakty se západkou dole je pin 1 vlevo.
 
 | Pin | **T568A** | **T568B** |
 |---|---|---|
@@ -689,7 +689,7 @@ Zdrojem je **PoE switch** nebo **PoE injektor**. Switch nejprve ověří, zda za
 | 8 | hnědý | hnědý |
 
 - **Přímý kabel** – na obou koncích stejná norma (B–B), PC ↔ switch
-- **Křížený kabel** – A na jednom konci, B na druhém, dříve PC ↔ PC nebo switch ↔ switch. Dnes díky **Auto-MDI/MDIX** zbytečný.
+- **Křížený kabel** – A na jednom konci, B na druhém (kříží páry 2 a 3, stačí pro 10/100 Mb/s; gigabitový křížený kabel kříží všechny 4 páry), dříve PC ↔ PC nebo switch ↔ switch. Dnes díky **Auto-MDI/MDIX** zbytečný.
 - Při 100 Mb/s se používají páry 1-2 a 3-6, při **1 Gb/s a víc všechny 4 páry**
 
 ### Krimpování kabelu
@@ -762,7 +762,7 @@ Jiné přístupy: **shora dolů** (top-down – začnu u aplikace), **rozděl a 
 > **Shrnutí:** **IEEE 802.15** je skupina standardů pro osobní bezdrátové sítě (WPAN) s krátkým dosahem – patří sem **Bluetooth** (802.15.1) a **ZigBee** (802.15.4). **Celulární sítě** (GSM a nástupci 3G, 4G, 5G) pokrývají území buňkami se základnovými stanicemi a umožňují mobilní hlasovou i datovou komunikaci.
 
 ## Bezdrátový přenos – základní pojmy
-- **Frekvenční pásmo** – rozsah frekvencí, ve kterém technologie vysílá. **Bezlicenční pásma ISM** (2,4 GHz, 5 GHz) smí používat kdokoli při dodržení výkonových limitů. **Licencovaná pásma** (mobilní sítě) přiděluje v ČR **ČTÚ** v aukcích, operátor za ně platí a má je jen pro sebe.
+- **Frekvenční pásmo** – rozsah frekvencí, ve kterém technologie vysílá. **Bezlicenční pásma** (ISM 2,4 GHz a 5,8 GHz, pásmo 5 GHz pro Wi-Fi/RLAN) smí používat kdokoli při dodržení výkonových limitů. **Licencovaná pásma** (mobilní sítě) přiděluje v ČR **ČTÚ** v aukcích, operátor za ně platí a má je jen pro sebe.
 - **Vyšší frekvence** = větší kapacita (rychlost), ale **menší dosah** a horší průchod zdmi. Nižší frekvence = lepší pokrytí, nižší rychlost.
 - **Modulace** – způsob, jak se data „otisknou“ do rádiové vlny (změna amplitudy, frekvence nebo fáze). Lepší signál dovolí složitější modulaci a vyšší rychlost.
 - **Přístupové metody** – jak se o médium dělí více uživatelů: **FDMA** (každý jiná frekvence), **TDMA** (každý jiný časový úsek), **CDMA** (každý jiný kód), **OFDMA** (každý jiné dílčí nosné ve více časových úsecích).
@@ -807,7 +807,7 @@ Společné rysy WPAN: **krátký dosah** (jednotky až desítky metrů), **nízk
 ### Jak probíhá spojení
 1. **Vyhledávání (inquiry)** – zařízení v režimu viditelnosti odpoví na dotaz a sdělí svou adresu a jméno.
 2. **Párování (pairing)** – zařízení se navzájem ověří a vymění si **dlouhodobý klíč**. Dnes metodou **Secure Simple Pairing** – porovnání čísla na displejích, zadání PINu, nebo „Just Works“ (sluchátka bez displeje, nejméně bezpečné).
-3. **Připojení (bonding)** – spárovaná zařízení se příště spojí automaticky a komunikace je **šifrovaná**.
+3. **Připojení** – zařízení navážou spojení, komunikace je **šifrovaná**. Pokud si při párování klíče uložila (**bonding**), příště se spojí automaticky bez nového párování.
 
 ### Klasický Bluetooth vs. BLE
 | | **Bluetooth Classic (BR/EDR)** | **Bluetooth Low Energy (BLE)** |
@@ -865,7 +865,7 @@ Proč buňky: rádiové spektrum je omezené. Kdyby celou zemi pokrýval jeden s
 - **VLR** – registr návštěvníků (kdo je právě v oblasti ústředny)
 - **AuC** – autentizační centrum; **EIR** – registr IMEI (kradené telefony)
 
-- Telefon a síť se **vzájemně ověřují** pomocí klíče Ki uloženého na SIM a v AuC – klíč nikdy neopouští SIM kartu. Rádiový přenos je **šifrován** (algoritmy A5), dnes už slabé.
+- Síť **ověřuje SIM** pomocí klíče Ki uloženého na SIM a v AuC (algoritmy A3/A8) – klíč nikdy neopouští SIM kartu. V GSM je ověření **jen jednostranné** – telefon síť neověřuje; vzájemné ověření (AKA) přineslo až UMTS (3G). Rádiový přenos je **šifrován** (algoritmy A5), dnes už slabé.
 - **Hovor**: řeč se v telefonu digitalizuje a **komprimuje kodekem** (asi 13 kb/s), přenáší se v přiděleném časovém slotu.
 - **SMS** se přenášejí signalizačním kanálem, proto často projdou i tam, kde neprojde hovor (při extrémní zátěži, např. o Silvestru, se ale také zpožďují).
 - Dnes se v ČR síť 3G už vypnula, 2G zůstává kvůli starším telefonům a strojům (M2M – výtahy, alarmy).
@@ -889,7 +889,7 @@ Proč buňky: rádiové spektrum je omezené. Kdyby celou zemi pokrýval jeden s
 
 ### LTE (4G) – co přinesla
 - Celá síť je **paketová (IP)** – hovory jdou jako data (**VoLTE**), dříve se hovor přepínal do 2G/3G.
-- Modulace **OFDMA**, technologie **MIMO** (více antén), **agregace nosných** (sloučení více pásem pro vyšší rychlost).
+- Modulace **OFDM** (QPSK, 16/64/256-QAM), přístup **OFDMA** v downlinku a **SC-FDMA** v uplinku, technologie **MIMO** (více antén), **agregace nosných** (sloučení více pásem pro vyšší rychlost).
 - Zjednodušená architektura: základnová stanice **eNodeB** a jádro sítě **EPC**.
 
 ## Srovnání
@@ -1043,7 +1043,7 @@ Proč ne CSMA/CD jako v Ethernetu: rádio při vysílání „přehluší“ sam
 - S rozvojem internetu, mobilních telefonů a IoT adresy došly: organizace **IANA** rozdala poslední bloky v roce **2011**, evropský registr **RIPE NCC** v roce **2019**.
 - Dočasným řešením byl **NAT** a CIDR, trvalým řešením je **IPv6** (standard z roku **1998**, aktualizovaný RFC 8200 z roku 2017).
 - Verze 5 existovala jako experimentální protokol pro streamování, proto po IPv4 následuje IPv6.
-- Dnes přes IPv6 chodí zhruba **40–45 %** provozu do Googlu, mobilní sítě a velké služby (Google, Facebook, Netflix) IPv6 běžně používají.
+- Dnes přes IPv6 chodí zhruba **45–50 %** provozu do Googlu, mobilní sítě a velké služby (Google, Facebook, Netflix) IPv6 běžně používají.
 
 ## Hlavní rozdíly
 | Vlastnost | **IPv4** | **IPv6** |
@@ -1257,7 +1257,7 @@ Klient                          Server
   | <----------- ACK ------------ |
 ~~~
 
-- Před použitím adresy může klient ověřit, že ji nikdo nemá (**gratuitous ARP**); server zase ping
+- Před použitím adresy může klient ověřit, že ji nikdo nemá (**ARP probe** – dotaz se zdrojovou IP 0.0.0.0; po převzetí adresy ji oznámí **gratuitous ARP**); server zase ping
 - Pokud je adresa obsazená, klient pošle **DHCPDECLINE**
 
 ### Další zprávy
@@ -1343,7 +1343,7 @@ Konfigurace klienta (rozhraní routeru jako DHCP klient): **ip address dhcp**.
 ## Bezpečnost DHCP
 | Útok | Popis | Ochrana |
 |---|---|---|
-| **DHCP starvation** | útočník vyčerpá pool falešnými MAC adresami | **port security**, omezení rychlosti |
+| **DHCP starvation** | útočník vyčerpá pool falešnými MAC adresami | **DHCP snooping** s omezením rychlosti a ověřením MAC (verify mac-address), port security |
 | **Rogue DHCP server** | podvržený server rozdává falešnou bránu/DNS (MITM) | **DHCP snooping** (trusted porty jen k serveru) |
 
 ## Diagnostika
@@ -1377,7 +1377,7 @@ Každé IPv6 rozhraní si po zapnutí **samo** vytvoří **link-local adresu fe8
 
 ## Zprávy ICMPv6 (NDP)
 - **RS (Router Solicitation)** – klient na ff02::2 (všechny routery): „Jsou tu routery?“
-- **RA (Router Advertisement)** – router na ff02::1 (všechny uzly), periodicky (podle RFC 4861 náhodně 200–600 s, Cisco výchozí 200 s) nebo jako odpověď na RS
+- **RA (Router Advertisement)** – router na ff02::1 (všechny uzly), periodicky (podle RFC 4861 náhodně asi 198–600 s, Cisco výchozí 200 s) nebo jako odpověď na RS
   - obsahuje **prefix** a jeho délku, **výchozí bránu** (zdrojová link-local adresa), MTU, hop limit
   - a **příznaky** určující metodu konfigurace
 
@@ -1412,7 +1412,7 @@ Každé IPv6 rozhraní si po zapnutí **samo** vytvoří **link-local adresu fe8
 2. Pošle **RS**, router odpoví **RA** s prefixem (např. 2001:db8:acad:1::/64)
 3. Klient doplní **64bitové ID rozhraní**:
    - **EUI-64** – z MAC adresy: rozdělí ji na půlky, vloží **FFFE** a invertuje 7. bit (U/L bit)
-   - **náhodné ID** (privacy extensions, RFC 4941/7217) – kvůli soukromí, dnes výchozí ve Windows, Androidu i macOS
+   - **náhodné ID** (privacy extensions, RFC 8981, dříve 4941; stabilní ID RFC 7217) – kvůli soukromí, dnes výchozí ve Windows, Androidu i macOS
 4. Ověří jedinečnost pomocí **DAD** (Neighbor Solicitation na vlastní adresu)
 5. Výchozí brána = link-local adresa routeru
 
@@ -1445,7 +1445,7 @@ Každá adresa vytvořená automaticky prochází stavy, které jsou vidět nap�
 
 ### Stálá a dočasná adresa – soukromí
 - Adresa vytvořená přes **EUI-64** obsahuje MAC adresu, takže zařízení by šlo **sledovat** napříč sítěmi (doma, ve škole, v kavárně má stále stejné ID rozhraní).
-- Proto systémy vytvářejí **stálou** adresu se stabilním, ale neprozrazujícím ID (RFC 7217 – odvozeno z prefixu a tajného klíče) pro příchozí spojení a k ní **dočasnou** náhodnou adresu (RFC 4941) pro odchozí spojení do internetu.
+- Proto systémy vytvářejí **stálou** adresu se stabilním, ale neprozrazujícím ID (RFC 7217 – odvozeno z prefixu a tajného klíče) pro příchozí spojení a k ní **dočasnou** náhodnou adresu (RFC 8981, dříve RFC 4941) pro odchozí spojení do internetu.
 - Dočasná adresa se pravidelně obměňuje, staré přecházejí do stavu deprecated.
 - Pro správce to znamená, že jedno zařízení má **několik adres** současně a bez stateful DHCPv6 nebo sběru tabulek sousedů ze switchů se špatně dohledává.
 
@@ -1625,8 +1625,12 @@ Záznamy obsahují: **cílovou síť a prefix**, **next hop** nebo výstupní ro
 Router# show ip route
 C    192.168.1.0/24 is directly connected, GigabitEthernet0/0
 L    192.168.1.1/32 is directly connected, GigabitEthernet0/0
+C    172.16.0.0/30 is directly connected, GigabitEthernet0/2
+L    172.16.0.1/32 is directly connected, GigabitEthernet0/2
+C    203.0.113.0/30 is directly connected, GigabitEthernet0/1
+L    203.0.113.2/32 is directly connected, GigabitEthernet0/1
 S    10.0.0.0/8 [1/0] via 172.16.0.2
-O    10.1.2.0/24 [110/20] via 172.16.0.2, GigabitEthernet0/1
+O    10.1.2.0/24 [110/20] via 172.16.0.2, GigabitEthernet0/2
 S*   0.0.0.0/0 [1/0] via 203.0.113.1
 ~~~
 - **C** – connected (přímo připojená), **L** – local (adresa rozhraní), **S** – statická, **O** – OSPF, **D** – EIGRP, **R** – RIP, \`S*\` – výchozí trasa (gateway of last resort)
@@ -1766,7 +1770,7 @@ Proč je poslední míle problém: páteř je sdílena miliony zákazníků, tak
 | Technologie | Médium | Typická rychlost (down/up) | Poznámka |
 |---|---|---|---|
 | **ADSL2+** | telefonní dvojlinka | do 24 / 1 Mb/s | asymetrická, klesá se vzdáleností |
-| **VDSL2** | telefonní dvojlinka | do 100 / 40 Mb/s (s vectoringem až 250) | krátké vzdálenosti od ústředny / skříně |
+| **VDSL2** | telefonní dvojlinka | do 100 / 40 Mb/s (profil 17a s vectoringem ~100, supervectoring 35b až 250–300) | krátké vzdálenosti od ústředny / skříně |
 | **Kabelová TV (DOCSIS 3.0/3.1)** | koaxiál (HFC) | stovky Mb/s až 1 Gb/s | sdílené médium v segmentu |
 | **FTTH (GPON / XGS-PON)** | optika až do domu | 1 Gb/s – 10 Gb/s | nejlepší kvalita a latence |
 | **Wi-Fi / mikrovlnné spoje** | rádio 5 / 10 / 60 GHz | desítky až stovky Mb/s | rychlá výstavba, nutná přímá viditelnost |
@@ -1980,7 +1984,7 @@ Metoda přístupu ke **sdílenému** médiu u původního Ethernetu (koax, huby)
 
 > Minimální velikost rámce **64 B** zaručuje, že vysílající zjistí kolizi ještě během vysílání. Při full-duplexu se CSMA/CD **nepoužívá**.
 
-Jak kolize vznikne: dvě stanice na koncích kabelu zjistí, že médium je volné, a začnou vysílat současně. Signály se na kabelu sečtou a na médiu se objeví vyšší napětí než u běžného vysílání – podle toho stanice kolizi poznají. Čím víc stanic ve sdílené síti, tím víc kolizí a tím nižší skutečná propustnost; při velkém zatížení se síť může téměř zastavit.
+Jak kolize vznikne: dvě stanice na koncích kabelu zjistí, že médium je volné, a začnou vysílat současně. Na koaxiálním kabelu se signály sečtou a objeví se vyšší napětí než u běžného vysílání; u kroucené dvojlinky (10BASE-T s hubem) stanice kolizi pozná tak, že během vlastního vysílání současně přijímá. Čím víc stanic ve sdílené síti, tím víc kolizí a tím nižší skutečná propustnost; při velkém zatížení se síť může téměř zastavit.
 
 ## CSMA/CA (Collision Avoidance)
 Používá **Wi-Fi (802.11)** – rádio nedokáže při vysílání poslouchat a kolizi nezjistí, proto se kolizím **předchází**:
@@ -2070,7 +2074,7 @@ Proč hub nahradil switch – příklad: na 8portovém hubu 100 Mb/s si všech 8
 
 ## Switch (přepínač)
 ![Switche a patch panely v 19" rozvaděči](img/pss/14-switche.jpg)
-: Typické zapojení v racku: nahoře a mezi switchi jsou **patch panely**, do kterých je zezadu napevno zakončená kabeláž z místností. Krátké šedé patch kabely vedou z patch panelu do portů switchů. Organizéry po stranách drží kabely v pořádku. Díky tomu se zařízení dá přepojit bez zásahu do pevné kabeláže.
+: Typické zapojení v racku: nahoře jsou tři **patch panely**, do kterých je zezadu napevno zakončená kabeláž z místností. Mezi switchi je kabelový organizér. Šedé patch kabely vedou z patch panelu do portů switchů, delší kabely jsou stočené do smyček. Úplně dole je router Cisco řady 800. Díky tomu se zařízení dá přepojit bez zásahu do pevné kabeláže.
 
 - Pracuje s **MAC adresami** – vede **tabulku MAC adres (CAM)**: MAC ↔ port ↔ VLAN
 - **Učení** podle zdrojové MAC, **předávání** podle cílové MAC; neznámá cílová MAC nebo broadcast → **flooding** na všechny porty ve VLAN
@@ -2415,7 +2419,7 @@ Typický provoz mezi zónami:
 | internet → DMZ | jen konkrétní služby (443 na webserver, 25 na mail) |
 | internet → LAN | **zakázáno** (kromě odpovědí na spojení zevnitř) |
 | DMZ → LAN | zakázáno, výjimky jen pro nutné služby (např. databáze) |
-| LAN → DMZ | správa serverů jen z management sítě |
+| LAN → DMZ | jen potřebné služby (web, mail); správa serverů (SSH/RDP) jen z management sítě |
 | hosté → LAN | zakázáno, jen internet |
 
 Když útočník ovládne server v DMZ, firewall mu stále brání v přístupu do vnitřní sítě.
@@ -2501,7 +2505,8 @@ ufw enable
 | **Wireshark / tcpdump** | zachycení a rozbor paketů (SYN bez odpovědi = filtrováno) |
 | **Logy firewallu** | které pravidlo paket zahodilo |
 | **show access-lists** | počty shod jednotlivých pravidel ACL (Cisco) |
-| **packet-tracer** (ASA), **diag sniffer** (Fortinet) | simulace průchodu paketu pravidly |
+| **packet-tracer** (ASA), **diagnose debug flow** / Policy Lookup (Fortinet) | simulace a sledování průchodu paketu pravidly |
+| **diagnose sniffer packet** (Fortinet), tcpdump | zachytávání paketů |
 
 ### Jak číst výsledek skenování nmap
 ~~~text
@@ -2512,8 +2517,8 @@ PORT     STATE     SERVICE
 3389/tcp filtered  ms-wbt-server
 ~~~
 - **open** – služba naslouchá a firewall ji propouští (odpověď SYN/ACK).
-- **closed** – firewall paket propustil, ale na portu nic neběží (odpověď RST).
-- **filtered** – nepřišla žádná odpověď, paket **zahodil firewall**.
+- **closed** – přišla odpověď RST: na portu nic neběží (nebo RST poslal firewall s akcí reject).
+- **filtered** – nepřišla žádná odpověď nebo přišlo ICMP unreachable, paket **zahodil/odmítl firewall**.
 
 Skenovat se smí jen vlastní síť nebo síť, kde k tomu máme **písemné povolení** – skenování cizích systémů může být trestné.
 
@@ -2556,7 +2561,7 @@ Podle služby, kterou poskytují: **souborový, doménový řadič (Active Direc
 
 ## Provedení serverů
 ![Rackové servery v datovém centru](img/pss/17-rack.jpg)
-: Otevřený 19" rozvaděč se šesti rackovými servery nad sebou, každý zabírá 1–2U. Nahoře je patch panel. Na předních panelech jsou šachty pro disky vyměnitelné za chodu (hot-swap) a stavové LED. Vzadu bývají dva zdroje a síťové porty.
+: Otevřený 19" rozvaděč se šesti rackovými servery nad sebou, jde o Dell PowerEdge 2850, každý zabírá 2U. Nahoře je aktivní prvek s LED (nejspíš KVM přepínač). Šachty pro disky vyměnitelné za chodu (hot-swap) jsou schované za perforovaným čelním krytem. Vzadu bývají dva zdroje a síťové porty.
 
 - **Tower** – samostatně stojící, malé firmy, tichý
 - **Rack** – do 19" rozvaděče, výška **1U, 2U, 4U**; nejběžnější
@@ -3045,7 +3050,7 @@ STP navrhla **Radia Perlman** v roce **1985** ve firmě DEC. Úkolem bylo, aby m
 
 ## Algoritmus STP – krok za krokem
 1. **Volba root bridge** – vyhrává switch s **nejnižším Bridge ID** (nejnižší priorita, při shodě nejnižší MAC). Všechny jeho porty jsou designated.
-2. **Root porty** – každý ostatní switch zvolí **jeden port s nejnižší cenou cesty k rootu** (při shodě nejnižší BID souseda, pak nejnižší port ID)
+2. **Root porty** – každý ostatní switch zvolí **jeden port s nejnižší cenou cesty k rootu** (při shodě nejnižší BID souseda, pak nejnižší port ID souseda – odesílatele BPDU)
 3. **Designated porty** – na každém segmentu jeden port, který má nejnižší cenu k rootu a předává provoz do segmentu
 4. **Zbývající porty** se **zablokují** (alternate / blocking)
 
@@ -3110,13 +3115,13 @@ U klasického STP s jednou instancí by jedna z linek stála nevyužitá.
 - **Loop Guard**, **BPDU Filter**, **UplinkFast / BackboneFast** (Cisco, starší)
 
 ### Jak BPDU fungují
-Root bridge každé 2 s posílá BPDU, ostatní switche je přeposílají dál s připočtenou cenou své linky. Když BPDU přestanou chodit (po **max age 20 s**) nebo přijde **TCN** (Topology Change Notification), switche přepočítají strom a zkrátí dobu uchování MAC adres v tabulce, aby se rychle naučily nové cesty.
+Root bridge každé 2 s posílá BPDU, ostatní switche je přeposílají dál s připočtenou cenou své linky. Když BPDU přestanou chodit (po **max age 20 s**) switche přepočítají strom. Když přijde **TCN** (Topology Change Notification), strom se nepřepočítává – switche jen zkrátí dobu uchování MAC adres v tabulce (na 15 s), aby se rychle naučily nové cesty.
 
 ## Konfigurace (Cisco)
 ~~~cisco
 spanning-tree mode rapid-pvst
 spanning-tree vlan 1,10,20 root primary
-spanning-tree vlan 1,10,20 priority 4096
+! nebo místo root primary ručně: spanning-tree vlan 1,10,20 priority 4096
 !
 interface range f0/1 - 20
  spanning-tree portfast
@@ -3567,7 +3572,7 @@ DHCP snooping zahodí nabídky z untrusted portů a omezí počet DHCP zpráv za
 ![ARP spoofing: útočník podvrhne svou MAC adresu místo brány](img/pss/23-arp.svg)
 : Horní část (Routing under normal operation) ukazuje běžný stav: uživatel v LAN posílá data přes switch rovnou na bránu (LAN Gateway) a do internetu. Dolní část (Routing subject to ARP cache poisoning) ukazuje útok: útočník (Malicious User) rozeslal podvržené odpovědi ARP, takže uživatel i brána posílají provoz jemu. Útočník data přečte a pošle dál – vzniká útok **man-in-the-middle**.
 
-Kontroluje ARP zprávy na nedůvěryhodných portech podle tabulky **DHCP snooping** – ARP odpověď s nesouhlasící dvojicí IP–MAC zahodí. Brání **ARP spoofingu** a MITM.
+Kontroluje ARP zprávy na nedůvěryhodných portech podle tabulky **DHCP snooping** – ARP zprávu (požadavek i odpověď) s nesouhlasící dvojicí IP–MAC zahodí. Brání **ARP spoofingu** a MITM.
 ~~~cisco
 ip arp inspection vlan 10,20
 ip arp inspection validate src-mac dst-mac ip
@@ -3579,7 +3584,7 @@ interface g0/1
 Útočník (IP 10.0.0.66, MAC AA) posílá oběti opakovaně ARP odpovědi „IP 10.0.0.1 (brána) má MAC AA“ a bráně „IP oběti má MAC AA“. Obě strany si přepíší ARP tabulku a posílají provoz útočníkovi, který ho čte a přeposílá dál – oběť nic nepozná. DAI porovná ARP odpověď s tabulkou DHCP snoopingu: IP 10.0.0.1 k MAC AA nepatří → zpráva se zahodí a zaloguje.
 
 ## IP Source Guard
-Na portu povolí jen provoz se **zdrojovou IP (a MAC)**, kterou zařízení dostalo z DHCP → brání podvržení adresy.
+Na portu povolí jen provoz se **zdrojovou IP**, kterou zařízení dostalo z DHCP → brání podvržení adresy. Kontrola i **MAC** vyžaduje \`ip verify source port-security\` (se zapnutým port-security).
 ~~~cisco
 interface f0/1
  ip verify source
@@ -3624,7 +3629,7 @@ interface range f0/1 - 24
  storm-control multicast level 10.00
  storm-control action trap
 ~~~
-Když broadcasty překročí 5 % kapacity portu, switch nadbytečné zahodí a pošle upozornění. Omezí to dopad smyčky nebo zavirovaného počítače na zbytek sítě.
+Když broadcasty překročí 5 % kapacity portu, switch zahazuje veškerý broadcast na portu až do konce měřicího intervalu (1 s) a pošle upozornění. Omezí to dopad smyčky nebo zavirovaného počítače na zbytek sítě.
 
 ## Na co si dát při nasazení pozor
 - **DAI a IP Source Guard závisí na DHCP snoopingu** – zařízení se **statickou adresou** (servery, tiskárny) v tabulce vazeb nejsou, a proto by jejich provoz byl zablokován. Řešení: statické vazby (\`ip source binding\`) nebo **ARP ACL**.
@@ -3701,7 +3706,7 @@ Při výběru se zohledňuje i **cena licencí a podpory**, jednotný výrobce (
 | 99 | MANAGEMENT | 10.10.99.0/27 | .1 | 30 | switche, AP, iDRAC |
 | 999 | NATIVE / BLACKHOLE | – | – | – | nepoužívané porty |
 
-- Brána = první adresa sítě, statické adresy (servery, tiskárny) mimo DHCP pool nebo jako rezervace
+- Brána = první použitelná adresa sítě (.1), statické adresy (servery, tiskárny) mimo DHCP pool nebo jako rezervace
 - **DHCP** na routeru/serveru, pro každou VLAN vlastní pool (relay přes **ip helper-address**)
 - Podsítě dle **VLSM**, plán rozšiřitelný a **zdokumentovaný**
 - Pojmenování zařízení (SW-UCEBNA-1) a portů
@@ -3817,7 +3822,7 @@ Konkrétní ceny se mění, u maturity je podstatné umět zdůvodnit, **na čem
 
 ## Triáda CIA
 ![Triáda CIA: důvěrnost, integrita a dostupnost](img/pss/25-cia.svg)
-: Uprostřed je chráněná **informace** (Information). Kolem ní trojúhelník **CIA**: Confidentiality = důvěrnost, Integrity = integrita, Availability = dostupnost. Další kruh ukazuje, kde informace žije: Hardware, Software, Communication (komunikace). Vnější kruhy jsou vrstvy ochrany: **fyzická** (Physical security), **personální** (Personal security) a **organizační** (Organizational security).
+: Uprostřed je chráněná **informace** (Information). Kolem ní trojúhelník **CIA**: Confidentiality = důvěrnost, Integrity = integrita, Availability = dostupnost. Další kruh ukazuje, kde informace žije: Hardware, Software, Communication (komunikace). Vnější kruhy jsou vrstvy ochrany: **fyzická** (Physical security), **personální** (Personnel security; v obrázku chybně „Personal“) a **organizační** (Organizational security).
 
 | Pilíř | Význam | Prostředky |
 |---|---|---|

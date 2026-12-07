@@ -234,7 +234,7 @@ R = (Uzdroje − ULED) / ILED. Např. 5 V, červená LED 2 V, 20 mA → R = 3 / 
 ## Transil (TVS dioda)
 - **Transient Voltage Suppressor** – speciální lavinová dioda pro **ochranu proti přepětí**
 - Zapojuje se **paralelně** k chráněnému obvodu (v závěrném směru)
-- Při překročení napětí se během **pikosekund** otevře a přepětí svede, krátkodobě zvládne velký špičkový výkon
+- Při překročení napětí se velmi rychle (katalogově **< 1 ns**) otevře a přepětí svede, krátkodobě zvládne velký špičkový výkon
 - **Jednosměrný** (DC obvody) a **obousměrný** (AC, datové linky)
 - Použití: ochrana vstupů proti **ESD** (USB, Ethernet), napájení, automotive, průmysl
 - Srovnání ochran: **varistor** (pomalejší, větší energie, síť 230 V), **bleskojistka** (výboj v plynu), transil (nejrychlejší)
@@ -256,7 +256,7 @@ R = (Uzdroje − ULED) / ILED. Např. 5 V, červená LED 2 V, 20 mA → R = 3 / 
 ## Srovnání ochran proti přepětí
 | Ochrana | Rychlost | Energie | Typické použití | Nevýhoda |
 |---|---|---|---|---|
-| **Transil (TVS)** | pikosekundy | malá až střední | datové linky, USB, Ethernet, napájení elektroniky | nesvede velký výboj blesku |
+| **Transil (TVS)** | < 1 ns | malá až střední | datové linky, USB, Ethernet, napájení elektroniky | nesvede velký výboj blesku |
 | **Varistor** | nanosekundy | velká | přepěťové ochrany v zásuvkových lištách, zdroje 230 V | stárne, po velkých přepětích degraduje |
 | **Bleskojistka (plynová)** | mikrosekundy | velmi velká | vstupy telefonních a datových vedení, antény | pomalá, po zapálení drží výboj |
 | **Zenerova dioda** | rychlá | malá | stabilizace a omezení napětí na signálu | malý výkon |
@@ -657,7 +657,7 @@ Na lince je tlačítko START, STOP a nouzové zastavení. Program v příčkové
 
 ## Hierarchie řízení – automatizační pyramida
 ![Automatizační pyramida](img/spi/05-pyramida.svg)
-: Pyramida řízení ve firmě, odspodu: **Sensor/Actuator IO** – snímače a akční členy, **Control PLC** – řízení strojů, **SCADA** – vizualizace a dispečink, **MES** – řízení výroby, **ERP** – podnikový systém (objednávky, sklad, účetnictví). Čárkovaná čára dělí **OT** (provozní technologie, dole) a **IT** (informační technologie, nahoře). Dole je rychlá reakce v milisekundách a hodně dat, nahoře zpracování souhrnných dat pro rozhodování.
+: Pyramida řízení ve firmě, odspodu: **Sensor/Actuator IO** – snímače a akční členy, **Control PLC** – řízení strojů, **SCADA** – vizualizace a dispečink, **MES** – řízení výroby, **ERP** – podnikový systém (objednávky, sklad, účetnictví). Čárkovaná čára má dělit **OT** (provozní technologie, dole) a **IT** (informační technologie, nahoře). V obrázku je nakreslená pod SCADA, ale podle modelu Purdue/ISA-95 patří SCADA (úroveň 2) do OT – hranice je mezi SCADA a MES. Dole je rychlá reakce v milisekundách a hodně dat, nahoře zpracování souhrnných dat pro rozhodování.
 
 | Úroveň | Název | Systémy |
 |---|---|---|
@@ -700,8 +700,8 @@ Na lince je tlačítko START, STOP a nouzové zastavení. Program v příčkové
 |---|---|---|
 | **Siemens** | S7-1200, S7-1500, LOGO! | TIA Portal |
 | **Rockwell (Allen-Bradley)** | ControlLogix, CompactLogix | Studio 5000 |
-| **Schneider Electric** | Modicon M221, M580 | EcoStruxure Machine Expert |
-| **Omron, Mitsubishi** | CP/NX, FX/iQ | CX-Programmer, GX Works |
+| **Schneider Electric** | Modicon M221, M580 | EcoStruxure Machine Expert – Basic (M221), Control Expert (M580) |
+| **Omron, Mitsubishi** | CP/NX, FX/iQ | CX-Programmer (CP), Sysmac Studio (NX), GX Works |
 | **Tecomat (Teco Kolín)** | Foxtrot | Mosaic (český výrobce) |
 | **Open-source / soft PLC** | CODESYS na průmyslovém PC | CODESYS |
 
@@ -905,7 +905,7 @@ Mikrořadič nedokáže motor napájet přímo (výstup dá jen desítky mA). Me
 
 ## Krokový motor
 ![Krokový motor: postupné spínání cívek otáčí rotorem po krocích](img/spi/07-krokovy.gif)
-: Uprostřed je ozubený rotor, kolem něj cívky statoru. Číslo nahoře udává aktuální krok. Vždy je napájená jen určitá cívka (zvýrazněná), ta přitáhne nejbližší zub rotoru a rotor se pootočí o jeden krok. Postupným přepínáním cívek se rotor otáčí; počet kroků určuje přesnou polohu bez snímače.
+: Uprostřed je ozubený rotor, kolem něj cívky statoru očíslované 1–4 (1 nahoře, 2 vpravo, 3 dole, 4 vlevo). Vždy je napájená jen určitá cívka (zeleně zvýrazněná), ta přitáhne nejbližší zub rotoru a rotor se pootočí o jeden krok. Postupným přepínáním cívek se rotor otáčí; počet kroků určuje přesnou polohu bez snímače.
 
 - Otáčí se po **krocích** (např. 200 kroků = 1,8° na krok, mikrokrokování až 1/256)
 - Řízení pulzy z **driveru** (A4988, TMC2209) – počet pulzů = úhel, frekvence = rychlost
@@ -1312,7 +1312,7 @@ Přirovnání: student píše úkol (hlavní program). Zazvoní telefon (přeru�
 | Typ | Princip | Spínané napětí | Rychlost | Životnost | Použití |
 |---|---|---|---|---|---|
 | **Reléový** | mechanický kontakt | **AC i DC** (230 V AC, 24 V DC), až jednotky A | pomalý (ms) | omezená (opotřebení kontaktů, 10⁵–10⁶ sepnutí) | stykače, univerzální spínání |
-| **Tranzistorový** | polovodičový tranzistor (MOSFET) | **jen DC** (24 V), 0,5–2 A | **velmi rychlý** (kHz) | prakticky neomezená | ventily, signálky, **pulzy pro krokové motory, PWM** |
+| **Tranzistorový** | polovodičový tranzistor (MOSFET) | **jen DC** (24 V), typicky 0,5 A | **velmi rychlý** (kHz) | prakticky neomezená | ventily, signálky, **pulzy pro krokové motory, PWM** |
 | **Triakový** | triak (polovodič) | **jen AC** | střední | neomezená | střídavé zátěže, topení |
 
 - Reléové výstupy jsou **galvanicky odděleny** kontaktem; tranzistorové **optočlenem**
@@ -1372,7 +1372,7 @@ Přirovnání: student píše úkol (hlavní program). Zazvoní telefon (přeru�
 - Digitální výstup se rychle zapíná a vypíná, **střída (duty cycle)** = poměr doby zapnutí k periodě
 - **Střední hodnota napětí** = U · střída → 5 V při 25 % = 1,25 V
 - Použití: **jas LED**, **otáčky DC motoru**, ovládání **serva** (pulz 1–2 ms), zvuk, spínané zdroje
-- Parametry: **frekvence** (LED > 100 Hz kvůli blikání, motory 1–20 kHz kvůli pískání) a **rozlišení** (8 bit = 0–255)
+- Parametry: **frekvence** (LED > 100 Hz kvůli blikání, motory ≥ 20 kHz, nad hranicí slyšitelnosti, aby nepískaly) a **rozlišení** (8 bit = 0–255)
 
 ~~~cpp
 analogWrite(9, 64);   // Arduino: PWM se střídou 64/255 ≈ 25 %
@@ -1395,7 +1395,7 @@ Proč to funguje: LED bliká tak rychle, že oko vnímá jen průměrný jas; mo
 | Vlastnost | Reléový | Tranzistorový | Triakový |
 |---|---|---|---|
 | Spínané napětí | AC i DC | jen DC (typicky 24 V) | jen AC |
-| Proud | až jednotky A | stovky mA | stovky mA až 1 A |
+| Proud | až jednotky A | typicky 0,5 A | stovky mA až 1 A |
 | Rychlost spínání | pomalá (jednotky Hz) | velmi rychlá (kHz, PWM) | střední (podle sítě 50 Hz) |
 | Životnost | omezená (opotřebení kontaktů) | prakticky neomezená | prakticky neomezená |
 | Galvanické oddělení | ano (kontakt) | optočlen | optotriak |
@@ -1593,7 +1593,19 @@ Platí kompromis: **čím větší dosah a menší spotřeba, tím méně dat**.
 
 ## Regulační obvod
 ![Regulační smyčka se zpětnou vazbou](img/spi/12-smycka.svg)
-: **Reference** je žádaná hodnota (např. 21 °C). Od ní se odečte **naměřená hodnota** (Measured output) ze **snímače** (Sensor) a vznikne **regulační odchylka** (Measured error). **Regulátor** (Controller) podle odchylky nastaví akční veličinu (System input) pro **soustavu** (System), třeba topení. Výstup soustavy (System output) snímač znovu měří – proto zpětná vazba.
+: Smyčka na příkladu vytápění: termostat porovná nastavenou teplotu se změřenou, podle rozdílu řídí topení a teploměr výsledek znovu měří – měřená hodnota se vrací zpět na začátek (**zpětná vazba**), proto je smyčka **uzavřená**.
+
+| V obrázku | Český pojem | Co to je (vytápění) |
+|---|---|---|
+| **Reference** | **žádaná hodnota w** | co chceme – 21 °C nastavených na termostatu |
+| **+ / −** (kroužek) | **porovnávací člen** | odečte naměřenou hodnotu od žádané |
+| **Measured error** | **regulační odchylka e** | o kolik se skutečnost liší od přání (chci 21 °C, je 19 °C → e = 2 °C) |
+| **Controller** | **regulátor** | podle odchylky rozhodne, jak silně zasáhnout (termostat, PLC) |
+| **System input** | **akční veličina u** | zásah regulátoru – výkon kotle, otevření ventilu |
+| **System** | **regulovaná soustava** | to, co řídíme – místnost s topením |
+| **System output** | **regulovaná veličina y** | skutečná teplota v místnosti |
+| **Sensor** | **snímač** | teploměr, který teplotu měří |
+| **Measured output** | **naměřená hodnota** | údaj ze snímače, který jde zpět do porovnávacího členu |
 
 ~~~text
  w ──►(+)── e ──►[REGULÁTOR]── u ──►[AKČNÍ ČLEN]──►[REGULOVANÁ SOUSTAVA]──┬──► y
@@ -1601,35 +1613,54 @@ Platí kompromis: **čím větší dosah a menší spotřeba, tím méně dat**.
        └────────────────────[SNÍMAČ (měřicí člen)]◄──────────────────────┘
 ~~~
 
-| Značka | Veličina | Příklad (vytápění) |
-|---|---|---|
-| **w** | **žádaná hodnota** (setpoint) | 21 °C |
-| **y** | **regulovaná veličina** (skutečná) | teplota v místnosti |
-| **e = w − y** | **regulační odchylka** | 21 − 19 = 2 °C |
-| **u** | **akční veličina** | výkon kotle, poloha ventilu |
-| **z** | **porucha** | otevřené okno, venkovní teplota |
+| Značka | Veličina | Co znamená | Příklad (vytápění) |
+|---|---|---|---|
+| **w** | **žádaná hodnota** (setpoint) | hodnota, které chceme dosáhnout | 21 °C nastavených na termostatu |
+| **y** | **regulovaná veličina** | skutečná hodnota, kterou regulujeme a měříme | teplota v místnosti |
+| **e = w − y** | **regulační odchylka** | rozdíl mezi přáním a skutečností; regulátor se ji snaží srazit na nulu | 21 − 19 = 2 °C (je zima, topit) |
+| **u** | **akční veličina** | výstup regulátoru – jak silně zasahuje do soustavy | výkon kotle, otevření ventilu |
+| **z** | **porucha** | vnější vliv, který regulovanou veličinu mění bez našeho přání | otevřené okno, mráz venku |
 
-- **Záporná zpětná vazba** – odečítá se → stabilizuje (regulace)
-- **Kladná zpětná vazba** – přičítá se → zesiluje, rozkmitá (oscilátory, hystereze)
+### Bloky smyčky
+- **Regulátor** – „mozek“: z odchylky vypočítá zásah (termostat, PLC, mikrořadič).
+- **Akční člen** – „ruka“: zásah fyzicky provede (ventil, stykač topení, motor, frekvenční měnič).
+- **Regulovaná soustava** – řízený objekt nebo proces (místnost, nádrž, motor, auto).
+- **Snímač (měřicí člen)** – „oko“: měří regulovanou veličinu (teploměr Pt100, tlakoměr, enkodér).
+
+### Zpětná vazba
+- **Záporná zpětná vazba** – naměřená hodnota se od žádané **odečítá**. Když je teplo moc, regulátor ubere, když málo, přidá → systém se **uklidňuje**. Na ní je založena každá regulace.
+- **Kladná zpětná vazba** – výstup se k vstupu **přičítá**, takže se změna sama zesiluje („pískání“ mikrofonu u reproduktoru). V regulaci je nežádoucí; záměrně se používá v **oscilátorech** (generátory kmitů) a v **klopných obvodech s hysterezí**.
 
 ## Regulované soustavy
-- **Statická (s vyrovnáním)** – po změně vstupu se ustálí na nové hodnotě (ohřev místnosti)
-- **Astatická (bez vyrovnání)** – výstup roste stále (hladina v nádrži bez odtoku, poloha motoru)
-- **Dopravní zpoždění** – reakce přichází až po čase (dopravník, dlouhé potrubí) → obtížná regulace
-- Popis: **přechodová charakteristika** (odezva na skok), časová konstanta, zesílení
+**Soustava** je to, co regulujeme. Podle chování po změně vstupu je dělíme:
+- **Statická (s vyrovnáním)** – po změně vstupu se sama ustálí na nové hodnotě. Pustím topení na stálý výkon → místnost se ohřeje, ale jen na určitou teplotu, protože teplo zároveň uniká ven.
+- **Astatická (bez vyrovnání)** – při trvalém vstupu výstup **roste pořád**, sama se neustálí. Napouštím nádrž bez odtoku → hladina stoupá, dokud nepřeteče; motor se točí → poloha se mění bez konce.
+- **Dopravní zpoždění** – soustava zareaguje až **po nějaké době**, protože změna musí „dojet“ (teplá voda dlouhým potrubím, materiál po dopravníku). Regulátor mezitím nevidí účinek svého zásahu, a proto se taková soustava reguluje obtížně.
+
+Jak se soustava popisuje:
+- **Přechodová charakteristika** – graf, jak výstup reaguje na **skokovou změnu vstupu** (např. topení náhle zapnu naplno). Z ní se vyčtou další parametry.
+- **Zesílení (K)** – o kolik se nakonec změní výstup, když změním vstup o jednotku (kotel o 1 kW víc → místnost o 2 °C teplejší).
+- **Časová konstanta (T)** – jak rychle soustava reaguje; za dobu T výstup urazí asi **63 %** cesty k nové ustálené hodnotě. Velká T = pomalá soustava (velká místnost), malá T = rychlá (malý motor).
 
 ## Nespojité regulátory
-- **Dvoupolohový** – zapnuto/vypnuto (termostat žehličky, lednice, bojler)
-  - **Hystereze** – zapne při 20,5 °C, vypne při 21,5 °C → méně častého spínání
-  - Regulovaná veličina vždy **kmitá** kolem žádané hodnoty
-- **Třípolohový** – topení / vypnuto / chlazení, motor vpřed / stop / vzad
+Nespojitý regulátor nemá plynulý výstup, umí jen několik pevných stavů.
+- **Dvoupolohový** – jen **zapnuto / vypnuto** (termostat žehličky, lednice, bojler).
+  - **Hystereze** = rozdíl mezi bodem zapnutí a vypnutí. Termostat nastavený na 21 °C zapne topení při 20,5 °C a vypne až při 21,5 °C. Bez hystereze by kolem 21 °C cvakal stále dokola a relé by se rychle opotřebilo.
+  - Teplota proto nikdy nestojí přesně na 21 °C, ale stále **kolísá** mezi 20,5 a 21,5 °C – to je u dvoupolohové regulace normální.
+- **Třípolohový** – tři stavy: topení / vypnuto / chlazení, nebo motor vpřed / stop / vzad.
 
 ## Spojité regulátory
-| Složka | Zásah | Vlastnosti |
-|---|---|---|
-| **P (proporcionální)** | úměrný velikosti odchylky | rychlá reakce, úměrná odchylce; **trvalá odchylka** u statických soustav; velké K_P → kmitání |
-| **I (integrační)** | u ~ součet odchylky v čase | **odstraní trvalou odchylku**; pomalejší, zvyšuje sklon ke kmitání, **wind-up** |
-| **D (derivační)** | u ~ rychlost změny odchylky | „předvídá“, tlumí překmity, zrychluje; citlivý na šum, **nikdy samostatně** |
+Spojitý regulátor mění akční veličinu **plynule** (ventil otevře na 37 %, kotel jede na 60 %). Skládá se ze tří složek, každá reaguje na něco jiného:
+
+| Složka | Na co reaguje | Jednoduše | Vlastnosti |
+|---|---|---|---|
+| **P (proporcionální)** | **současná** velikost odchylky | „čím větší chyba, tím silnější zásah“ (u = K_P · e) | rychlá reakce; u statických soustav zůstane **trvalá odchylka**; příliš velké zesílení K_P → kmitání |
+| **I (integrační)** | **minulost** – součet odchylek v čase | „chyba trvá dlouho, tak přidávám dál“ | **odstraní trvalou odchylku**; je pomalejší a zvyšuje sklon ke kmitání; hrozí **wind-up** |
+| **D (derivační)** | **budoucnost** – jak rychle se odchylka mění | „blížím se k cíli rychle, tak už brzdím“ | tlumí překmity a zrychluje ustálení; zesiluje šum snímače, proto se **nikdy nepoužívá samostatně** |
+
+- **Zesílení (K_P, K_I, K_D)** – konstanty regulátoru, které určují, jak silně jednotlivé složky zasahují. Jejich nastavení se říká **seřízení regulátoru**.
+- **Trvalá (ustálená) regulační odchylka** – rozdíl, který zůstane i po uklidnění. Samotný P regulátor potřebuje nějakou odchylku, aby vůbec dával nenulový zásah (při e = 0 by topení vypnul), proto se na žádanou hodnotu nikdy úplně nedostane.
+- **Wind-up** – když je akční člen už na maximu (ventil otevřený naplno) a odchylka trvá, I složka dál „nasčítává“ obrovskou hodnotu. Až se odchylka otočí, trvá dlouho, než se to „odčítá“ → velký překmit. Řeší se **anti-wind-up** (zastavení integrace na mezi).
 
 ### Kombinace
 | Regulátor | Použití |
@@ -1654,11 +1685,12 @@ e_minule = e;
 - **D**: když rychlost rychle roste, regulátor plyn předem ubere, aby auto nepřejelo na 95 km/h (tlumí překmit).
 
 ## Kvalita regulace – přechodový děj
-Hodnotí se odezva regulované veličiny na skokovou změnu žádané hodnoty:
-- **Doba regulace** – za jak dlouho se ustálí (v pásmu ±2–5 %)
-- **Překmit** – o kolik přesáhne žádanou hodnotu (%)
-- **Trvalá regulační odchylka** – rozdíl po ustálení
-- **Doba náběhu**, počet kmitů
+**Přechodový děj** je to, co se děje mezi změnou (např. přenastavení termostatu) a novým ustáleným stavem. Kvalitu regulace hodnotíme podle něj:
+- **Doba náběhu** – za jak dlouho regulovaná veličina poprvé doroste k žádané hodnotě
+- **Překmit** – o kolik žádanou hodnotu „přestřelí“, v procentech (chci 22 °C, místnost se vyhřeje na 23 °C)
+- **Doba regulace (ustálení)** – za jak dlouho se veličina uklidní v toleranci kolem žádané hodnoty (obvykle ±2–5 %)
+- **Trvalá regulační odchylka** – rozdíl, který zůstane po ustálení
+- **Počet kmitů** – kolikrát veličina přejde přes žádanou hodnotu, než se uklidní
 
 ~~~text
   y │      překmit
@@ -1678,35 +1710,37 @@ Při skokové změně žádané hodnoty (např. termostat z 20 na 22 °C) sleduj
 Dobrý regulátor je **rychlý, s malým nebo žádným překmitem a bez trvalé odchylky** – tyto požadavky jdou často proti sobě a nastavení je kompromis.
 
 ## Stabilita
-**Stabilní systém** se po vychýlení (poruše, změně w) vrátí do ustáleného stavu.
-| Stav | Chování |
-|---|---|
-| **Stabilní (aperiodický)** | ustálí se bez překmitu – pomaleji |
-| **Stabilní (tlumené kmity)** | překmitne, kmity postupně zanikají – běžně optimální |
-| **Na mezi stability** | **netlumené kmity** stálé amplitudy |
-| **Nestabilní** | kmity nebo výstup **rostou** nade všechny meze |
+**Stabilní systém** se po vychýlení (poruše nebo změně žádané hodnoty) sám vrátí do klidu, do **ustáleného stavu**. Nestabilní systém se místo toho rozkmitá nebo „uteče“ – regulace pak nejen nepomáhá, ale škodí.
 
-- Příčiny nestability: **příliš velké zesílení**, velké **dopravní zpoždění**, příliš silná I složka
+| Stav | Chování | Příklad (sprcha) |
+|---|---|---|
+| **Stabilní, aperiodický** | ustálí se plynule **bez překmitu**, ale pomaleji (aperiodický = bez kmitů) | kohoutkem točím opatrně, voda se pomalu ohřeje přesně na správnou teplotu |
+| **Stabilní, tlumené kmity** | jednou dvakrát překmitne, kmity rychle **zanikají** – v praxi nejčastější kompromis | voda je chvíli moc teplá, pak trochu studená, pak správná |
+| **Na mezi stability** | kmitá **pořád stejně** (netlumené kmity stálé amplitudy) | voda je pořád střídavě horká a studená |
+| **Nestabilní** | kmity nebo výstup se **zvětšují** nade všechny meze | točím čím dál prudčeji, výkyvy jsou stále větší |
+
+- Příčiny nestability: **příliš velké zesílení** (regulátor zasahuje moc prudce), velké **dopravní zpoždění** (regulátor reaguje na starou informaci), příliš silná I složka
 - Stabilitu lze ověřit zkouškou – změnou žádané hodnoty nebo vyvolanou poruchou – a sledováním průběhu; prakticky se regulátor nastavuje s **rezervou**, aby kmitání nehrozilo ani při změně podmínek.
 
 ## Nastavení (seřízení) regulátoru
-- **Ziegler–Nichols** – zesílení P složky se zvyšuje, až regulace začne trvale kmitat (mez stability); podle tohoto zesílení a doby kmitu se z tabulky nastaví konstanty
-- Metoda podle přechodové charakteristiky soustavy
-- **Experimentálně** – nejdřív P, pak přidat I k odstranění odchylky, D na tlumení
-- **Autotuning** – moderní regulátory a PLC (blok PID_Compact) nastavují konstanty samy
+Seřídit regulátor znamená najít vhodné konstanty K_P, K_I, K_D pro konkrétní soustavu.
+- **Ziegler–Nichols** – I a D se vypnou a zesílení P se zvyšuje, dokud regulace nezačne trvale kmitat (**mez stability**). Z tohoto **kritického zesílení** a doby jednoho kmitu se podle tabulky spočítají konstanty P, I a D.
+- **Podle přechodové charakteristiky** – na soustavu se pustí skok, z grafu odezvy se odečte zesílení, časová konstanta a zpoždění, a z nich se konstanty vypočítají.
+- **Experimentálně** – nejdřív se nastaví P (rychlost bez kmitání), pak se přidá I (odstraní trvalou odchylku), nakonec D (utlumí překmit).
+- **Autotuning** – regulátor nebo PLC (blok PID_Compact u Siemens) si soustavu sám „osahá“ zkušebním zásahem a konstanty nastaví automaticky.
 
 ## Příklady regulace
-- **Teplota** – termostat (dvoupolohový), kotel s ekvitermní regulací (PI)
+- **Teplota** – termostat (dvoupolohový), kotel s ekvitermní regulací (PI), hotend 3D tiskárny (PID)
 - **Tempomat** – rychlost auta (PI/PID)
 - **Otáčky motoru** – frekvenční měnič se zpětnou vazbou
-- **Poloha** – servomotor, 3D tiskárna (hotend PID), drony (stabilizace PID)
+- **Poloha** – servomotor, drony (stabilizace PID)
 - **Hladina, tlak, průtok** – vodárny, chemický průmysl
 
 ## Regulátory v praxi
 - **Kompaktní (panelový) regulátor** – samostatný přístroj s displejem, vstupem pro čidlo (Pt100, termočlánek) a výstupem (relé, SSR, 4–20 mA); pece, sušárny, vstřikovací lisy.
 - **PLC** – regulace jako funkční blok (např. PID_Compact u Siemens) s autotuningem, často desítky regulačních smyček v jednom PLC.
 - **Mikrořadič** – PID v programu (3D tiskárna, dron, robot balancující na dvou kolech).
-- **Ekvitermní regulace** vytápění – kotel nastavuje teplotu vody podle **venkovní teploty**, prostorový termostat pak dolaďuje (kombinace řízení a regulace).
+- **Ekvitermní regulace** vytápění – kotel nastavuje teplotu vody v radiátorech podle **venkovní teploty** (čím větší mráz, tím teplejší voda), prostorový termostat pak dolaďuje. Část podle venkovní teploty je ovládání (místnost neměří), termostat je regulace – jde tedy o kombinaci obojího.
 - **Klimatizace serveroven** – regulace teploty a vlhkosti, otáčky ventilátorů řízené měničem.
 
 ## Typické chyby a problémy regulace
@@ -1894,8 +1928,8 @@ Při výkladu je dobré postupovat od obecného ke konkrétnímu: co je počíta
 > **Shrnutí:** **Počítačový zdroj (PSU)** převádí střídavé síťové napětí **230 V AC** na stejnosměrná napětí **+12 V, +5 V, +3,3 V** pro komponenty. Dnešní zdroje jsou **spínané** – lehké a účinné (certifikace **80 PLUS**). Hlavní parametry: **výkon (W)**, **účinnost**, rozdělení výkonu na větve (hlavně 12 V), **konektory** a ochrany. Výpadkům sítě brání **UPS**.
 
 ## Výstupní napětí
-![Počítačový zdroj s kabeláží a konektory (menší formát pro slim PC)](img/spi/14-zdroj.jpg)
-: Zdroj v kovovém krytu s ventilačními otvory, ze kterého vede svazek kabelů zakončený konektory. Tento kus je menší proprietární formát z kompaktního počítače, princip je ale stejný jako u ATX: z 230 V AC vyrábí stejnosměrná napětí 12 V, 5 V a 3,3 V. Barvy vodičů: žlutá 12 V, červená 5 V, oranžová 3,3 V, černá zem. Na boku je štítek s výkonem a proudy na jednotlivých větvích.
+![Počítačový zdroj s kabeláží a konektory (menší formát z all-in-one PC)](img/spi/14-zdroj.jpg)
+: Zdroj v kovovém krytu s ventilačními otvory, ze kterého vede svazek kabelů zakončený konektory. Tento kus je menší proprietární formát z all-in-one počítače Acer Aspire Z5763, princip je ale stejný jako u ATX: z 230 V AC vyrábí stejnosměrná napětí 12 V, 5 V a 3,3 V. Barvy vodičů: žlutá 12 V, červená 5 V, oranžová 3,3 V, černá zem. Nálepka na boku je produktová nálepka počítače (Windows 7, Core i5, NVIDIA…), štítek s výkonem a proudy zdroje na fotce vidět není.
 
 | Napětí | Barva vodiče | Napájí |
 |---|---|---|
@@ -2178,7 +2212,7 @@ Patice a čipset musí odpovídat generaci procesoru (kompatibilita!).
 
 ## Vnitřní struktura procesoru
 ![Blokové schéma procesoru Intel 8086](img/spi/16-8086.svg)
-: Blokové schéma je jen s čísly. **1** – obecné registry AX, BX, CX, DX (AH/AL…), SP, BP, SI, DI, **2** – segmentové registry CS, DS, SS, ES a registr IP, **3** – sčítačka adres, **4** – vnitřní adresová sběrnice, **5** – fronta instrukcí (6 bajtů; u 8088 4 bajty), **6** – řadič, **7** – jednotka rozhraní sběrnice, **8** – vnitřní datová sběrnice, **9** – ALU s registrem příznaků F, **10–12** – vnější adresová, datová a řídicí sběrnice. Horní část (2–5, 7) načítá instrukce z paměti, dolní (1, 6, 9) je vykonává.
+: Blokové schéma je jen s čísly. **1** – obecné registry AX, BX, CX, DX (AH/AL…), SP, BP, SI, DI, **2** – segmentové registry CS, DS, SS, ES a registr IP, **3** – sčítačka adres, **4** – vnitřní adresová sběrnice, **5** – fronta instrukcí (6 bajtů; u 8088 4 bajty – obrázek ji zjednodušeně kreslí se 4 sloty), **6** – řadič, **7** – jednotka rozhraní sběrnice, **8** – vnitřní datová sběrnice, **9** – ALU s registrem příznaků F, **10–12** – vnější adresová, datová a řídicí sběrnice. Horní část (2–5, 7) načítá instrukce z paměti, dolní (1, 6, 9) je vykonává.
 
 | Blok | Funkce |
 |---|---|
@@ -2354,7 +2388,7 @@ Moderní x86 procesory jsou **hybrid**: instrukce x86 (CISC) **dekodér přelož
 ## Hlavní instrukční sady
 | ISA | Typ | Licence | Použití |
 |---|---|---|---|
-| **x86-64 (AMD64)** | CISC | Intel, AMD (uzavřená) | PC, notebooky, servery |
+| **x86-64 (AMD64)** | CISC | Intel, AMD, VIA (uzavřená) | PC, notebooky, servery |
 | **ARM (AArch64)** | RISC | licencuje firma ARM | **mobily, tablety, Apple M, servery (Graviton)**, embedded |
 | **RISC-V** | RISC | **otevřená, bez poplatků** | mikrořadiče, embedded, rostoucí |
 | MIPS, PowerPC, SPARC | RISC | | historické, síťové prvky, konzole |
@@ -2432,7 +2466,7 @@ Procesor s frekvencí 5 GHz má takt 0,2 ns, ale přístup do RAM trvá asi 80 n
 | Typ instrukční sady | CISC (uvnitř převod na mikrooperace) | RISC |
 | Spotřeba | vyšší | nízká, vysoká účinnost |
 | Kompatibilita | obrovská základna programů pro Windows | nutné programy pro ARM nebo emulace (Rosetta 2) |
-| Licence | jen Intel a AMD | licencuje firma ARM, čipy navrhují mnozí výrobci |
+| Licence | Intel, AMD (okrajově VIA) | licencuje firma ARM, čipy navrhují mnozí výrobci |
 | Použití | PC, notebooky, servery | mobily, tablety, MacBooky, Raspberry Pi, cloudové servery |
 
 Třetí cestou je **RISC-V** – otevřená instrukční sada bez licenčních poplatků, zatím hlavně v mikrořadičích a vestavěných systémech.
@@ -2591,7 +2625,7 @@ Bit je uložen jako **náboj v malém kondenzátoru** – nabitý = 1, vybitý =
 | Vlastnost | Vnitřní (registry, cache, RAM) | Vnější (SSD, HDD, páska, optika) |
 |---|---|---|
 | Přístup procesoru | přímý | přes řadič, data se kopírují do RAM |
-| Rychlost | nanosekundy | mikrosekundy (SSD) až sekundy (páska) |
+| Rychlost | nanosekundy | mikrosekundy (SSD) až desítky sekund (páska) |
 | Uchování dat | volatilní | **nevolatilní** |
 | Kapacita | GB | TB až PB |
 | Cena za GB | vysoká | nízká |
@@ -2911,7 +2945,7 @@ Při výměně HDD za SSD se systém **naklonuje** (Clonezilla, Macrium Reflect,
 | Umístění | součást CPU / SoC | samostatná karta, slot **PCIe x16** |
 | Paměť | **sdílí operační RAM** | vlastní **VRAM** (8–32 GB) |
 | Výkon | kancelář, video, lehké hry | **hry, 3D, střih videa, AI** |
-| Spotřeba | nízká (jednotky W) | vysoká (**150–600 W**) |
+| Spotřeba | nízká (desítky W) | vysoká (**75–600 W**) |
 | Příklady | Intel Arc (Core Ultra), AMD Radeon 780M/890M, Apple M | **NVIDIA GeForce RTX**, **AMD Radeon RX**, Intel Arc B |
 
 - Notebooky často mají **obě** grafiky: běžná práce běží na integrované (úspora baterie), hry a náročné aplikace přepnou na dedikovanou (NVIDIA Optimus, AMD Switchable Graphics).
@@ -3089,7 +3123,7 @@ Hra pošle grafické kartě seznam objektů (postava, budovy, terén) složenýc
 
 ## Typy zvukových karet
 ![Zvukový čip C-Media CMI8738 pro interní zvukové karty PCI](img/spi/22-karta.jpg)
-: Detail čipu CMI8738 – jednočipový zvukový řadič, ze kterého se stavěly levné interní zvukové karty do slotu PCI. Obsahuje převodníky A/D a D/A a podporu prostorového zvuku. Kolem pouzdra jsou vývody (nožičky), přes které je připojený k desce.
+: Detail čipu CMI8738 (varianta s HSP56 softmodemem – zvuk + modem) – jednočipový zvukový řadič, ze kterého se stavěly levné interní zvukové karty do slotu PCI. Obsahuje převodníky A/D a D/A a podporu prostorového zvuku. Kolem pouzdra jsou vývody (nožičky), přes které je připojený k desce.
 
 | Typ | Popis | Použití |
 |---|---|---|
