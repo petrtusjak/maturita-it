@@ -3257,11 +3257,15 @@ interface g0/1
 > **Shrnutí:** **VLAN** (Virtual LAN) rozdělí jeden fyzický switch nebo síť switchů na více **logických sítí**. Každá VLAN je samostatná **broadcastová doména** a obvykle samostatná IP podsíť. Mezi switchi se VLAN přenášejí přes **trunk** s tagováním **802.1Q**. Komunikace mezi VLAN vyžaduje směrování: **router-on-a-stick** nebo **L3 switch se SVI**.
 
 ## Proč VLAN
+> **Analogie:** VLAN je jako rozdělení jedné velké kancelářské budovy na oddělená patra s vlastními dveřmi. Lidé sedí ve stejné budově (na stejném switchi), ale do cizího patra se dostanou jen přes recepci (router), kde se kontroluje, kdo kam smí.
+
+**Broadcastová doména** je část sítě, do které se doručí všesměrová zpráva (broadcast, např. dotaz ARP „kdo má tuto IP?“). Bez VLAN je celý switch jedna broadcastová doména – každý broadcast dostanou všechna zařízení.
+
 - **Bezpečnost** – oddělení skupin (učitelé, studenti, hosté, servery, kamery)
 - **Menší broadcastové domény** → méně zbytečného provozu, vyšší výkon
 - **Flexibilita** – uživatel patří do VLAN podle funkce, ne podle místa připojení
 - **Úspora HW** – jeden switch místo několika samostatných
-- Snadnější správa, **QoS** (hlasová VLAN)
+- Snadnější správa, **QoS** (*Quality of Service* – přednost pro citlivý provoz, např. hlas z IP telefonů)
 
 ### Příklad – škola
 | VLAN | Název | Podsíť | Kdo v ní je |
@@ -3273,7 +3277,7 @@ interface g0/1
 | 99 | MGMT | 192.168.99.0/24 | správa switchů a AP |
 | 999 | BLACKHOLE | – | nepoužívané porty |
 
-Učitel i student mohou sedět ve stejné místnosti na stejném switchi, a přesto jsou v jiné síti. Mezi VLAN projde provoz jen přes router nebo L3 switch, kde se nastaví pravidla (ACL) – studenti se nedostanou k počítačům učitelů, hosté jen do internetu.
+Učitel i student mohou sedět ve stejné místnosti na stejném switchi, a přesto jsou v jiné síti. Mezi VLAN projde provoz jen přes router nebo L3 switch (switch, který umí i směrovat jako router), kde se nastaví pravidla (**ACL** – *Access Control List*, seznam povolených a zakázaných toků) – studenti se nedostanou k počítačům učitelů, hosté jen do internetu.
 
 ## Typy VLAN
 | Typ | Popis |
@@ -3285,11 +3289,11 @@ Učitel i student mohou sedět ve stejné místnosti na stejném switchi, a pře
 | **Hlasová (voice)** | IP telefony, priorita QoS |
 | **Black hole / parking** | nepoužívané porty |
 
-Rozsah ID: **1–4094** (normální 1–1005, rozšířený 1006–4094).
+Rozsah ID: **1–4094** (normální 1–1005, rozšířený 1006–4094). VLAN 1002–1005 jsou rezervované pro staré technologie (Token Ring, FDDI) a nelze je smazat.
 
 ### Přiřazení zařízení do VLAN
 - **Statické (podle portu)** – správce nastaví port do VLAN ručně. Nejčastější a nejjednodušší způsob.
-- **Dynamické** – VLAN se přidělí podle přihlášení uživatele nebo MAC adresy přes **802.1X a RADIUS server**. Notebook učitele dostane VLAN učitelů, ať se připojí do kterékoli zásuvky.
+- **Dynamické** – VLAN se přidělí podle přihlášení uživatele nebo MAC adresy přes **802.1X a RADIUS server** (centrální server, který ověřuje uživatele, typicky proti Active Directory). Notebook učitele dostane VLAN učitelů, ať se připojí do kterékoli zásuvky.
 - **Hlasová VLAN** – na jednom portu je IP telefon a za ním PC; telefon posílá hlas tagovaný ve voice VLAN, PC netagovaná data v datové VLAN.
 - U Wi-Fi se VLAN přiřazuje podle **SSID** (síť „Skola“ → VLAN 10, „Host“ → VLAN 40).
 
@@ -3304,10 +3308,10 @@ VLAN se objevily v 90. letech jako proprietární řešení výrobců (Cisco **I
 Do ethernetového rámce se vloží **4bajtový tag** mezi zdrojovou MAC a EtherType:
 - **TPID** 0x8100 (označení tagu)
 - **PCP** 3 bity – priorita (QoS, 802.1p)
-- **DEI** 1 bit
-- **VID 12 bitů** – číslo VLAN (proto max. 4094)
+- **DEI** 1 bit – rámec smí být při zahlcení zahozen přednostně
+- **VID 12 bitů** – číslo VLAN (2¹² = 4096 hodnot, 0 a 4095 jsou rezervované → max. 4094)
 
-Rámce **nativní VLAN** jdou po trunku **bez tagu** – nativní VLAN musí být na obou koncích stejná.
+Rámce **nativní VLAN** jdou po trunku **bez tagu** – nativní VLAN musí být na obou koncích stejná. Existuje kvůli zařízením, která tagům nerozumějí; když na trunk dorazí netagovaný rámec, switch ho zařadí do nativní VLAN.
 
 ### DTP
 **DTP** (Dynamic Trunking Protocol, Cisco) automaticky vyjednává trunk (režimy dynamic auto / desirable). Z bezpečnostních důvodů se vypíná: **switchport nonegotiate** a ruční nastavení režimu.
@@ -3340,13 +3344,15 @@ interface g0/1
  switchport trunk allowed vlan 10,20,99
  switchport nonegotiate
 ~~~
-Ověření: **show vlan brief**, **show interfaces trunk**, **show interfaces f0/1 switchport**.
+Význam: vytvoří se VLAN a pojmenují, porty 1–12 se přiřadí učitelům, 13–24 studentům, uplink g0/1 je trunk s nepoužívanou nativní VLAN 999, povolenými jen potřebnými VLAN a vypnutým DTP.
+
+Ověření: **show vlan brief** (seznam VLAN a jejich portů), **show interfaces trunk** (které porty jsou trunk a jaké VLAN přenášejí), **show interfaces f0/1 switchport** (detail režimu portu).
 
 ## Směrování mezi VLAN (inter-VLAN routing)
 ![Router-on-a-stick: router s podrozhraními pro VLAN 10 a 20, trunk 802.1Q a switch](img/pss/21-ros.svg)
 : Router je se switchem spojený **jediným kabelem**, který je nastavený jako **trunk 802.1Q**. Na routeru jsou dvě podrozhraní: G0/0.10 s adresou 192.168.10.1 pro VLAN 10 a G0/0.20 s adresou 192.168.20.1 pro VLAN 20 – každá adresa je výchozí bránou své VLAN. PC1 a PC2 jsou na switchi v access portech různých VLAN. Když PC1 posílá data PC2, jde rámec po trunku do routeru, ten ho přesměruje do VLAN 20 a pošle ho zpátky stejným kabelem.
 
-Zařízení v různých VLAN jsou v různých sítích → potřebují **zařízení 3. vrstvy** a výchozí bránu.
+Zařízení v různých VLAN jsou v různých sítích → potřebují **zařízení 3. vrstvy** (router nebo L3 switch, který pracuje s IP adresami) a výchozí bránu (adresu, na kterou počítač posílá vše, co nepatří do jeho sítě).
 
 | Metoda | Princip | Výhody | Nevýhody |
 |---|---|---|---|
@@ -3368,7 +3374,7 @@ interface g0/0.99
  encapsulation dot1Q 99
  ip address 192.168.99.1 255.255.255.0
 ~~~
-Port switche směrem k routeru musí být **trunk**.
+Význam: fyzické rozhraní se jen zapne, IP adresy jsou na **podrozhraních** (logických „podportech“ jednoho kabelu); \`encapsulation dot1Q 10\` říká, že podrozhraní zpracovává rámce s tagem VLAN 10. Port switche směrem k routeru musí být **trunk**.
 
 ### L3 switch se SVI
 ~~~cisco
@@ -3384,7 +3390,8 @@ interface g0/1
  ip address 10.0.0.2 255.255.255.252
 ip route 0.0.0.0 0.0.0.0 10.0.0.1
 ~~~
-- **ip routing** zapne směrování; **no switchport** udělá z portu směrovaný (routed) port
+- **ip routing** zapne směrování; **interface vlan X** je SVI – virtuální rozhraní a brána dané VLAN; **no switchport** udělá z portu směrovaný (routed) port s vlastní IP adresou, např. k routeru do internetu; **ip route 0.0.0.0 …** je výchozí cesta do internetu
+- Výhoda proti router-on-a-stick: směrování se děje přímo v čipech switche rychlostí portů a provoz nemusí dvakrát po jednom kabelu
 
 Ve firmách se dnes používá hlavně **L3 switch** na distribuční vrstvě; router-on-a-stick v malých sítích a v laboratořích.
 
@@ -3406,7 +3413,7 @@ ip access-list extended STUDENTI-IN
 interface vlan 20
  ip access-group STUDENTI-IN in
 ~~~
-Studenti se nedostanou do sítě učitelů ani do management VLAN, ale internet a servery jim fungují.
+Studenti se nedostanou do sítě učitelů ani do management VLAN, ale internet a servery jim fungují. Pravidla se čtou shora dolů a platí první shoda; maska 0.0.0.255 (wildcard) znamená „poslední číslo adresy může být libovolné“. ACL je navázaný na SVI studentů ve směru **in** – kontroluje provoz přicházející ze sítě studentů.
 
 ## Řešení problémů
 - Chybí VLAN v databázi switche → porty jsou neaktivní
@@ -3421,9 +3428,9 @@ Studenti se nedostanou do sítě učitelů ani do management VLAN, ale internet 
 - Filtrování mezi VLAN pomocí **ACL** / firewallu
 
 ## Pokročilé technologie
-- **Private VLAN** – izolace zařízení uvnitř jedné VLAN (např. hotelové pokoje nebo servery v DMZ se nevidí navzájem, ale všechny vidí bránu).
+- **Private VLAN** (PVLAN) – izolace zařízení uvnitř jedné VLAN (např. hotelové pokoje nebo servery v DMZ se nevidí navzájem, ale všechny vidí bránu).
 - **VTP** (VLAN Trunking Protocol, Cisco) – automatická distribuce databáze VLAN mezi switchi. Je riskantní (switch s vyšším číslem revize může smazat VLAN v celé síti), proto se často nastavuje režim **transparent** nebo se vypíná.
-- **VXLAN** – rozšíření VLAN pro datová centra a cloud: rámce se zabalí do UDP a přenesou přes IP síť, identifikátor má **24 bitů** (asi 16 milionů sítí místo 4094).
+- **VXLAN** (*Virtual Extensible LAN*) – rozšíření VLAN pro datová centra a cloud: rámce se zabalí do UDP a přenesou přes IP síť, identifikátor má **24 bitů** (asi 16 milionů sítí místo 4094).
 - **802.1X** a dynamické přiřazení VLAN – viz výše, používá se ve firmách a na školách s přihlašováním přes RADIUS.
 `
     },
@@ -3442,6 +3449,8 @@ Studenti se nedostanou do sítě učitelů ani do management VLAN, ale internet 
 - **Vyšší kapacita** (např. 4 × 1 Gb/s = 4 Gb/s logicky) bez nákupu dražších 10G portů
 - **Redundance** – výpadek linky nezpůsobí přepočet STP, jen se přerozdělí provoz
 - Jednodušší konfigurace – nastavuje se logické rozhraní **Port-channel**
+
+> **Analogie:** agregace je jako rozšíření silnice z jednoho pruhu na čtyři. Do města se najednou dostane víc aut, a když se jeden pruh uzavře kvůli nehodě, doprava jede dál ostatními. Jedno auto ale nepojede rychleji – stále jede jen jedním pruhem.
 
 ## Použití
 - Propojení **switch–switch** (přístupová ↔ distribuční vrstva)
@@ -3467,9 +3476,9 @@ Přístupový switch v patře má 48 uživatelů po 1 Gb/s a k distribučnímu s
 Počet linek v kanálu se doporučuje volit **2, 4 nebo 8**, protože hash rozděluje provoz do 8 „košů“ a při jiném počtu linek je rozložení nerovnoměrné.
 
 ## Rozdělení zátěže (load balancing)
-- Provoz se **nerozkládá po jednotlivých rámcích**, ale podle **hashe** z adres (zdrojová/cílová MAC, IP, porty)
+- Provoz se **nerozkládá po jednotlivých rámcích**, ale podle **hashe** z adres (zdrojová/cílová MAC, IP, porty). **Hash** je tu jednoduchý výpočet, který z adres udělá číslo a podle něj vybere linku – stejné adresy dají vždy stejnou linku.
 - Jeden tok (jedno spojení) jde vždy **jednou linkou** → jedno spojení nikdy nepřekročí rychlost jedné linky
-- Nastavení: **port-channel load-balance src-dst-ip**
+- Nastavení: **port-channel load-balance src-dst-ip** (hash ze zdrojové i cílové IP adresy)
 
 - Příklad: zálohovací server kopíruje velký soubor jedním TCP spojením přes kanál 4 × 1 Gb/s → přenos poběží jen **1 Gb/s**, protože celé spojení jde jednou linkou. Více uživatelů s různými adresami už se ale rozloží na všechny linky.
 - Proč ne po rámcích: rámce jednoho spojení by mohly dorazit v **jiném pořadí** a TCP by to považovalo za ztrátu paketů.
@@ -3481,7 +3490,9 @@ Všechny porty ve skupině musí mít **stejné**:
 - **režim** (všechny access, nebo všechny trunk)
 - **access VLAN**, resp. **nativní VLAN a povolené VLAN** na trunku
 - typ média
-- Max. **8 aktivních** portů ve skupině (LACP navíc až 8 v záloze – hot standby)
+- Max. **8 aktivních** portů ve skupině (LACP navíc až 8 v záloze – hot standby; záložní port se zapojí, když aktivní vypadne)
+
+Pokud se nastavení portů liší, switch je do kanálu nezařadí (stav suspended) – ochrana proti tomu, aby provoz některé VLAN „mizel“ jen na jedné z linek.
 
 ## Protokoly a režimy
 | Protokol | Režimy | Kombinace, které vytvoří kanál |
@@ -3503,7 +3514,7 @@ Všechny porty ve skupině musí mít **stejné**:
 | Doporučení | starší Cisco sítě | **dnes preferovaný** |
 
 ### Jak LACP vyjednává
-Oba switche si na každém portu vyměňují zprávy **LACPDU** (každou 1 s nebo 30 s). Porovnají si ID systému, číslo skupiny a parametry portů. Port se do kanálu zařadí, jen když protějšek potvrdí, že patří do stejné skupiny na **stejném** sousedním zařízení. Kdyby technik omylem zapojil kabel do jiného switche, LACP port nepřidá a nevznikne smyčka – proto je LACP bezpečnější než statický režim **on**. Když LACPDU přestanou chodit, port se z kanálu vyřadí.
+Oba switche si na každém portu vyměňují zprávy **LACPDU** (*LACP Data Unit*, malé řídicí rámce; každou 1 s nebo 30 s). Porovnají si ID systému, číslo skupiny a parametry portů. Port se do kanálu zařadí, jen když protějšek potvrdí, že patří do stejné skupiny na **stejném** sousedním zařízení. Kdyby technik omylem zapojil kabel do jiného switche, LACP port nepřidá a nevznikne smyčka – proto je LACP bezpečnější než statický režim **on**. Když LACPDU přestanou chodit, port se z kanálu vyřadí.
 
 ## Konfigurace (Cisco, LACP)
 ~~~cisco
@@ -3516,9 +3527,10 @@ interface port-channel 1
  switchport mode trunk
  switchport trunk allowed vlan 10,20,99
 ~~~
+- Význam: porty g0/1 a g0/2 se na chvíli vypnou (aby se během změny nic nerozbilo), zařadí se do skupiny 1 s LACP v režimu active a zapnou se. Vznikne logické rozhraní **port-channel 1**, které se nastaví jako trunk.
 - Pro PaGP: **channel-group 1 mode desirable**; staticky: **mode on**
 - Nastavení trunku se dělá na rozhraní **port-channel** a přenese se na členy
-- L3 EtherChannel: na port-channel **no switchport** a IP adresa
+- L3 EtherChannel: na port-channel **no switchport** a IP adresa (svazek pak funguje jako jedno směrované rozhraní, např. mezi dvěma L3 switchi)
 
 ## Ověření a řešení problémů
 | Příkaz | Účel |
@@ -3559,8 +3571,8 @@ Group  Port-channel  Protocol    Ports
 - Typické použití: virtualizační server se 2–4 porty v teamu, NAS obsluhující více uživatelů najednou.
 
 ## Pokročilé varianty
-- **Stack / VSS / StackWise Virtual** – dva switche jako jeden logický → EtherChannel vede do dvou fyzických switchů
-- **MLAG / vPC** (Cisco Nexus) – agregace přes dva nezávislé switche, redundance i výpadku celého switche
+- **Stack / VSS / StackWise Virtual** – dva switche propojené speciálním kabelem se spravují a chovají jako jeden logický → EtherChannel vede do dvou fyzických switchů
+- **MLAG / vPC** (*Multi-Chassis LAG*, Cisco Nexus) – agregace přes dva nezávislé switche (každý se spravuje zvlášť, jen si synchronizují stav), takže svazek přežije i výpadek celého switche
 - Linux **bonding** režimy (802.3ad, active-backup, balance-alb), Windows **NIC Teaming**
 `
     },
@@ -3574,19 +3586,23 @@ Group  Port-channel  Protocol    Ports
 - Protokoly LAN (Ethernet, ARP, DHCP, STP, DTP) vznikly v době, kdy se v místní síti všem **důvěřovalo** – nemají žádné ověřování. Kdo je připojený do zásuvky, může posílat libovolné rámce.
 - Firewall na hranici sítě chrání před internetem, ale útok zevnitř LAN **vůbec nevidí** – útočník (nebo nakažený počítač) je už „za ním“.
 - Útoky jsou snadné: stačí notebook a volně dostupné nástroje. Riziko představují i **neodborné chyby** – uživatel zapojí domácí router s DHCP serverem nebo vytvoří smyčku.
-- Proto se zabezpečení dělá přímo na **přístupových switchích**, na každém portu.
+- Proto se zabezpečení dělá přímo na **přístupových switchích** (do nich jsou zapojené koncové počítače), na každém portu.
+
+> **Analogie:** firewall je hlídač u vchodu do budovy. Útoky na 2. vrstvě se ale dějí uvnitř – jako když se někdo uvnitř budovy převlékne za doručovatele a začne přebírat cizí poštu. Proto potřebuje kontrolu i každá chodba (port switche).
 
 ## Přehled útoků a obrany
 | Útok | Cíl | Princip | Ochrana |
 |---|---|---|---|
-| **MAC flooding** | tabulka MAC | zahlcení tabulky falešnými MAC → switch floodluje jako hub | **port security** |
+| **MAC flooding** | tabulka MAC | zahlcení tabulky falešnými MAC → switch rozesílá rámce na všechny porty jako hub | **port security** |
 | **VLAN hopping** | VLAN | přístup do cizí VLAN (DTP, dvojité tagování) | vypnout DTP, změnit nativní VLAN |
 | **DHCP starvation** | DHCP server | vyčerpání poolu falešnými žádostmi | port security, DHCP snooping (rate limit) |
 | **DHCP spoofing** | klienti | podvržený DHCP server rozdává falešnou bránu/DNS | **DHCP snooping** |
 | **ARP spoofing (poisoning)** | ARP tabulky | falešné ARP odpovědi → provoz jde přes útočníka | **Dynamic ARP Inspection** |
 | **IP/MAC spoofing** | identita | podvržení adresy jiného zařízení | **IP Source Guard** |
 | **Útok na STP** | topologie | útočník se vydává za root bridge | **BPDU Guard, Root Guard** |
-| **CDP/LLDP reconnaissance** | informace | zjištění modelu a verze IOS | vypnout CDP/LLDP na koncových portech |
+| **CDP/LLDP reconnaissance** (průzkum) | informace | z ohlášení, která switch posílá sousedům, útočník zjistí model a verzi IOS a hledá k ní známé chyby | vypnout CDP/LLDP na koncových portech |
+
+**MITM** (*Man-in-the-Middle*, „muž uprostřed“) – útočník se dostane mezi oběť a cíl, provoz čte nebo mění a posílá dál, takže oběť nic nepozná.
 
 ## Základní zabezpečení portů
 ~~~cisco
@@ -3615,7 +3631,9 @@ interface f0/1
 | **restrict** | ano | ano | ne |
 | **shutdown** (výchozí) | ano | ano | **ano – err-disabled** |
 
-- **sticky** – naučené MAC se zapíší do konfigurace
+- Význam: port je access, port security zapnuté, povolené jsou nejvýše 2 MAC adresy (např. IP telefon a PC), naučí se automaticky, při porušení se cizí rámce zahodí a zaloguje se to
+- **sticky** – naučené MAC se zapíší do konfigurace (po uložení přežijí restart)
+- **err-disabled** – stav, kdy switch port sám vypne kvůli bezpečnostní chybě; zůstane vypnutý, dokud ho správce neobnoví
 - Obnova err-disabled portu: **shutdown** + **no shutdown**, nebo **errdisable recovery cause psecure-violation**
 - Ověření: **show port-security interface f0/1**, **show port-security address**
 
@@ -3623,7 +3641,9 @@ interface f0/1
 Útočník spustí nástroj, který každou sekundu pošle tisíce rámců s náhodnými zdrojovými MAC adresami. Switch se je všechny „naučí“, až se tabulka (např. 8 000 záznamů) zaplní. Rámce pro skutečná zařízení, která už v tabulce nejsou, pak switch posílá na **všechny porty** – útočník je zachytí programem Wireshark a vidí cizí komunikaci. Port security s limitem 2 MAC adres takový útok zastaví hned na prvním portu.
 
 ## Zmírnění VLAN hopping
-1. **Switch spoofing** – útočník předstírá switch a vyjedná pomocí **DTP trunk** → vidí všechny VLAN.
+**VLAN hopping** („přeskakování VLAN“) je útok, při kterém se útočník dostane do VLAN, do které nepatří.
+
+1. **Switch spoofing** – útočník předstírá switch a vyjedná pomocí **DTP** (Cisco protokol pro automatické vytvoření trunku) **trunk** → vidí všechny VLAN.
    Ochrana: **switchport mode access** na uživatelských portech, na trunku **switchport nonegotiate**.
 2. **Double tagging** – útočník v nativní VLAN pošle rámec se dvěma tagy; první switch odstraní vnější tag a pošle rámec dál s vnitřním → rámec se dostane do cizí VLAN (jen jednosměrně).
    Ochrana: **nativní VLAN** změnit na **nepoužívanou** (např. 999), případně **vlan dot1q tag native**.
@@ -3636,6 +3656,8 @@ interface g0/1
 ~~~
 
 ## DHCP snooping
+DHCP (*Dynamic Host Configuration Protocol*) automaticky přiděluje počítačům IP adresu, masku, bránu a DNS. Proces má 4 kroky: DISCOVER (klient hledá server), OFFER (server nabízí adresu), REQUEST (klient ji žádá), ACK (server potvrzuje).
+
 Switch rozlišuje **důvěryhodné (trusted)** porty (vedou k DHCP serveru) a **nedůvěryhodné (untrusted)**. Na untrusted portech zahazuje serverové zprávy (OFFER, ACK) a vede **tabulku vazeb** (MAC – IP – VLAN – port), kterou využívá DAI a IP Source Guard.
 ~~~cisco
 ip dhcp snooping
@@ -3645,7 +3667,9 @@ interface g0/1
 interface range f0/1 - 24
  ip dhcp snooping limit rate 6
 ~~~
-Ověření: **show ip dhcp snooping**, **show ip dhcp snooping binding**.
+Význam: snooping se zapne globálně a pro VLAN 10 a 20, uplink k serveru je trusted, na uživatelských portech smí přijít nejvýše 6 DHCP zpráv za sekundu.
+
+Ověření: **show ip dhcp snooping**, **show ip dhcp snooping binding** (tabulka vazeb).
 
 ### Jak probíhá DHCP útok
 1. **Starvation** – útočník pošle stovky žádostí DHCP DISCOVER s falešnými MAC a vyčerpá všechny adresy v poolu. Skutečné počítače pak adresu nedostanou.
@@ -3656,7 +3680,9 @@ DHCP snooping zahodí nabídky z untrusted portů a omezí počet DHCP zpráv za
 ![ARP spoofing: útočník podvrhne svou MAC adresu místo brány](img/pss/23-arp.svg)
 : Horní část (Routing under normal operation) ukazuje běžný stav: uživatel v LAN posílá data přes switch rovnou na bránu (LAN Gateway) a do internetu. Dolní část (Routing subject to ARP cache poisoning) ukazuje útok: útočník (Malicious User) rozeslal podvržené odpovědi ARP, takže uživatel i brána posílají provoz jemu. Útočník data přečte a pošle dál – vzniká útok **man-in-the-middle**.
 
-Kontroluje ARP zprávy na nedůvěryhodných portech podle tabulky **DHCP snooping** – ARP zprávu (požadavek i odpověď) s nesouhlasící dvojicí IP–MAC zahodí. Brání **ARP spoofingu** a MITM.
+**ARP** (*Address Resolution Protocol*) zjišťuje k IP adrese MAC adresu („kdo má 10.0.0.1?“). Nemá žádné ověření – počítač uvěří každé odpovědi, i nevyžádané.
+
+**DAI** kontroluje ARP zprávy na nedůvěryhodných portech podle tabulky **DHCP snooping** – ARP zprávu (požadavek i odpověď) s nesouhlasící dvojicí IP–MAC zahodí. Brání **ARP spoofingu** a MITM.
 ~~~cisco
 ip arp inspection vlan 10,20
 ip arp inspection validate src-mac dst-mac ip
@@ -3675,7 +3701,7 @@ interface f0/1
 ~~~
 
 ## Ochrana STP
-Útočník připojí switch (nebo software) a vysílá BPDU s nižší prioritou → stane se rootem a provoz jde přes něj, nebo způsobí neustálé přepočty.
+Útočník připojí switch (nebo software) a vysílá **BPDU** (řídicí zprávy STP) s nižší prioritou → stane se rootem a provoz jde přes něj, nebo způsobí neustálé přepočty.
 ~~~cisco
 interface range f0/1 - 24
  spanning-tree portfast
@@ -3683,23 +3709,24 @@ interface range f0/1 - 24
 interface g0/2
  spanning-tree guard root
 ~~~
-- **BPDU Guard** – port s PortFast se při přijetí BPDU vypne (err-disabled)
+- **PortFast** – port ke koncovému zařízení přejde hned do stavu forwarding bez čekání na STP (počítač se připojí okamžitě)
+- **BPDU Guard** – port s PortFast se při přijetí BPDU vypne (err-disabled); na portu k počítači se BPDU nikdy nemají objevit
 - **Root Guard** – port nesmí vést ke kořenu; při lepším BPDU přejde do stavu root-inconsistent
 - Globálně: **spanning-tree portfast bpduguard default**
 
 ## Další opatření
-- Bezpečná správa: **SSH místo Telnetu**, silná hesla, **AAA / RADIUS / TACACS+**, management VLAN, ACL na VTY
-- **802.1X** – ověření zařízení/uživatele před povolením přístupu na port (NAC)
+- Bezpečná správa: **SSH místo Telnetu**, silná hesla, **AAA / RADIUS / TACACS+** (centrální ověřování správců – *Authentication, Authorization, Accounting*: kdo jsi, co smíš, co jsi dělal), management VLAN, ACL na VTY (kdo se smí připojit na správu)
+- **802.1X** – ověření zařízení/uživatele před povolením přístupu na port (**NAC** – *Network Access Control*, řízení přístupu do sítě)
 - Vypnout nepotřebné služby (CDP na koncových portech, HTTP server)
 - **Storm control** – omezení broadcastových bouří
-- Logování (Syslog), SNMPv3, aktualizace IOS, fyzické zabezpečení rozvaděčů
+- Logování (**Syslog** – centrální sběr hlášek ze zařízení), **SNMPv3** (monitorování se šifrováním a ověřením), aktualizace IOS, fyzické zabezpečení rozvaděčů
 
 ## 802.1X podrobněji
 **IEEE 802.1X** řeší základní slabinu – port switche pustí do sítě kohokoli, kdo zapojí kabel. S 802.1X port zpočátku propouští jen ověřovací zprávy.
 | Role | Kdo to je | Úkol |
 |---|---|---|
 | **Supplicant** | počítač nebo telefon uživatele | předloží přihlašovací údaje nebo certifikát |
-| **Authenticator** | switch nebo AP | předává zprávy (**EAP**) a podle výsledku otevře port |
+| **Authenticator** | switch nebo AP | předává zprávy (**EAP** – *Extensible Authentication Protocol*, rámec pro různé způsoby přihlášení) a podle výsledku otevře port |
 | **Authentication server** | **RADIUS** (Windows NPS, FreeRADIUS, Cisco ISE) | ověří uživatele proti Active Directory |
 
 - Po úspěšném ověření může RADIUS switchi poslat i **číslo VLAN**, do které má port zařadit (dynamická VLAN).
@@ -3738,6 +3765,8 @@ Když broadcasty překročí 5 % kapacity portu, switch zahazuje veškerý broad
 > **Shrnutí:** Návrh malé sítě (např. škola, menší firma) začíná **analýzou požadavků**, pokračuje **topologií, adresním plánem a rozdělením do VLAN**, řešením **Wi-Fi** a nakonec **zabezpečením** a dokumentací. Cílem je spolehlivá, bezpečná a rozšiřitelná síť, ve které jsou oddělené skupiny uživatelů a zařízení.
 
 ## 1. Analýza požadavků
+Návrh sítě připomíná stavbu domu: nejdřív je potřeba vědět, kolik lidí v něm bude bydlet a co potřebují, pak se kreslí plán a teprve nakonec se staví. Chyby v plánu se později opravují velmi draze (např. chybějící kabel ve zdi).
+
 - Počet uživatelů a zařízení (PC, notebooky, mobily, tiskárny, kamery, IoT), **budoucí růst** (rezerva 20–30 %)
 - Služby: internet, sdílené soubory, tisk, e-mail, VoIP, kamerový systém
 - Kde jsou místnosti, kudy povedou kabely, kde bude rozvaděč
@@ -3747,7 +3776,7 @@ Když broadcasty překročí 5 % kapacity portu, switch zahazuje veškerý broad
 ### Zadání – příklad
 Malá střední škola: 1 budova, 3 patra, 6 učeben po 20 PC, 40 zaměstnanců, server se školním systémem, 15 tiskáren, 20 kamer, Wi-Fi v celé budově pro studenty, učitele i hosty, připojení 1 Gb/s. Požadavky: studenti nesmí do sítě zaměstnanců, hosté jen do internetu, kamery bez přístupu do internetu, výpadek jednoho switche nesmí odstavit celou školu.
 
-Z analýzy vyplývá: asi 250 kabelových zásuvek + rezerva, 15–20 AP, několik VLAN, firewall s filtrováním webu, UPS v rozvaděči.
+Z analýzy vyplývá: asi 250 kabelových zásuvek + rezerva, 15–20 **AP** (*Access Point* – přístupový bod Wi-Fi), několik VLAN, firewall s filtrováním webu, **UPS** (záložní zdroj s bateriemi) v rozvaděči.
 
 ## 2. Topologie a prvky
 Typický návrh malé sítě – **rozšířená hvězda**:
@@ -3761,18 +3790,20 @@ Typický návrh malé sítě – **rozšířená hvězda**:
  [Access SW1] [Access SW2] [Access SW3 PoE]
    učebna      kancelář      AP, kamery, telefony
 ~~~
-- **Firewall/router** – NAT, VPN, filtrování mezi zónami
+- **Firewall/router** – **NAT** (překlad privátních adres na veřejnou), **VPN** (šifrovaný přístup zvenku), filtrování mezi zónami
+- **DMZ** (*demilitarizovaná zóna*) – samostatná síť pro servery dostupné z internetu, oddělená od vnitřní sítě
+- **Core switch** (páteřní) – centrální switch, do kterého se sbíhají všechny ostatní
 - **L3 switch** (nebo router-on-a-stick) – směrování mezi VLAN
-- **Přístupové switche** spravované, s **PoE** pro AP a kamery
-- **Strukturovaná kabeláž** Cat6/6a, mezi budovami optika
+- **Přístupové switche** spravované (lze je konfigurovat – VLAN, zabezpečení), s **PoE** (*Power over Ethernet* – napájení zařízení přímo datovým kabelem) pro AP a kamery
+- **Strukturovaná kabeláž** Cat6/6a (kabely vedou z každé zásuvky do rozvaděče, kde končí v patch panelu), mezi budovami optika
 - Redundance podle rozpočtu: dvě uplinky (EtherChannel), záložní internet (LTE), UPS
 
 ### Výběr prvků – na co myslet
 | Prvek | Parametry pro výběr |
 |---|---|
-| **Firewall/router** | propustnost s IPS a VPN (ne jen „holý“ výkon), počet VPN uživatelů, licence |
-| **Core switch** | L3, 10G uplinky (SFP+), redundantní zdroj, stack |
-| **Access switche** | 24/48 portů, spravované, **PoE+ rozpočet** pro AP, kamery a telefony, 2 uplinky |
+| **Firewall/router** | propustnost se zapnutým **IPS** (systém, který rozpozná a zablokuje útok) a VPN (ne jen „holý“ výkon z katalogu), počet VPN uživatelů, licence |
+| **Core switch** | L3, 10G uplinky (**SFP+** – zásuvné moduly pro optiku nebo metaliku 10 Gb/s), redundantní zdroj, stack |
+| **Access switche** | 24/48 portů, spravované, **PoE+ rozpočet** (celkový výkon ve wattech, který switch dokáže dodat všem napájeným zařízením) pro AP, kamery a telefony, 2 uplinky |
 | **AP** | Wi-Fi 6/6E, centrální správa, PoE napájení |
 | **Kabeláž** | Cat6a k AP (rezerva pro 10G a vyšší PoE), optika mezi rozvaděči |
 | **Napájení** | UPS pro rozvaděč, výdrž pro bezpečné vypnutí |
@@ -3787,12 +3818,12 @@ Při výběru se zohledňuje i **cena licencí a podpory**, jednotný výrobce (
 | 30 | SERVERY | 10.10.30.0/27 | .1 | 30 | statické adresy |
 | 40 | TISK_IOT | 10.10.40.0/26 | .1 | 62 | tiskárny, kamery |
 | 50 | HOSTE | 10.10.50.0/24 | .1 | 254 | jen internet |
-| 99 | MANAGEMENT | 10.10.99.0/27 | .1 | 30 | switche, AP, iDRAC |
+| 99 | MANAGEMENT | 10.10.99.0/27 | .1 | 30 | switche, AP, iDRAC (vzdálená správa serverů) |
 | 999 | NATIVE / BLACKHOLE | – | – | – | nepoužívané porty |
 
 - Brána = první použitelná adresa sítě (.1), statické adresy (servery, tiskárny) mimo DHCP pool nebo jako rezervace
-- **DHCP** na routeru/serveru, pro každou VLAN vlastní pool (relay přes **ip helper-address**)
-- Podsítě dle **VLSM**, plán rozšiřitelný a **zdokumentovaný**
+- **DHCP** na routeru/serveru, pro každou VLAN vlastní pool (rozsah adres k přidělení). DHCP žádost je broadcast a nepřejde do jiné VLAN, proto ji L3 switch přepošle na server – **DHCP relay** (\`ip helper-address\`)
+- Podsítě dle **VLSM** (*Variable Length Subnet Mask* – každá síť má masku podle své velikosti, např. /23 pro 510 studentů, /27 pro 30 serverů), plán rozšiřitelný a **zdokumentovaný**
 - Pojmenování zařízení (SW-UCEBNA-1) a portů
 
 ### Jak se adresní plán sestavuje
@@ -3803,15 +3834,16 @@ Při výběru se zohledňuje i **cena licencí a podpory**, jednotný výrobce (
 5. Ideálně zakódovat VLAN do adresy (VLAN 20 → 10.10.20.0) – snadná orientace.
 
 ## 4. Řešení WLAN
-- Počet a umístění AP podle **site survey** – plánovat **kapacitu** (klienti na AP), ne jen pokrytí
-- **Kontroler / cloudová správa** pro více AP – jednotná konfigurace, roaming
-- Pásma: **5 GHz / 6 GHz** pro výkon, 2,4 GHz pro dosah a starší zařízení; kanály na 2,4 GHz **1, 6, 11**
+- Počet a umístění AP podle **site survey** (průzkum signálu v budově) – plánovat **kapacitu** (klienti na AP), ne jen pokrytí
+- **Kontroler / cloudová správa** pro více AP – jednotná konfigurace, **roaming** (plynulé přepojení zařízení na bližší AP při chůzi po budově)
+- Pásma: **5 GHz / 6 GHz** pro výkon, 2,4 GHz pro dosah a starší zařízení; kanály na 2,4 GHz **1, 6, 11** (jediné tři, které se navzájem nepřekrývají)
+- **SSID** je název Wi-Fi sítě; jedno AP může vysílat více SSID a každé posílat do jiné VLAN:
 - Více SSID mapovaných do VLAN:
 
 | SSID | Zabezpečení | VLAN |
 |---|---|---|
 | SKOLA | **WPA2/WPA3-Enterprise (802.1X, RADIUS)** – účty uživatelů | 10 / 20 podle skupiny (dynamická VLAN) |
-| HOSTE | WPA2/WPA3-Personal nebo captive portal, **izolace klientů** | 50 |
+| HOSTE | WPA2/WPA3-Personal nebo **captive portal** (přihlašovací webová stránka po připojení, jako v hotelu), **izolace klientů** | 50 |
 | IOT | WPA2-PSK, vlastní heslo | 40 |
 
 - AP připojené přes **trunk** a napájené **PoE**, management AP ve VLAN 99
@@ -3827,17 +3859,17 @@ Při výběru se zohledňuje i **cena licencí a podpory**, jednotný výrobce (
 - Mezi VLAN **filtrovat provoz** (ACL na L3 switchi nebo firewall):
   - **HOSTE** – jen internet, žádný přístup do vnitřních sítí
   - **STUDENTI** – internet + vybrané servery (web, tisk), ne do sítě zaměstnanců
-  - **IOT/kamery** – jen na svůj server (NVR), bez internetu
+  - **IOT/kamery** – jen na svůj server (**NVR** – *Network Video Recorder*, záznamové zařízení kamer), bez internetu; IoT zařízení mívají slabé zabezpečení a málo aktualizací, proto se izolují
   - **MANAGEMENT** – přístup pouze z PC správců
 - **DMZ** pro servery dostupné z internetu
 - **Client isolation** na Wi-Fi pro hosty (klienti nevidí jeden druhého)
 
 ## 6. Bezpečnost
-- **Firewall** s pravidlem default deny, IPS, filtrování webu
+- **Firewall** s pravidlem **default deny** (co není výslovně povoleno, je zakázáno), IPS, filtrování webu
 - Switche: **port security, DHCP snooping, DAI, BPDU Guard**, vypnuté nepoužité porty, změněná nativní VLAN, vypnuté DTP (viz PSS 23)
 - **802.1X** na portech a Wi-Fi, centrální ověřování (RADIUS + AD)
 - Správa jen přes **SSH/HTTPS** z management VLAN, silná hesla, AAA
-- **Aktualizace** firmwaru, zálohy konfigurací, **Syslog a monitoring** (SNMP, Zabbix)
+- **Aktualizace** firmwaru, zálohy konfigurací, **Syslog a monitoring** (SNMP, Zabbix – hlídání stavu zařízení a upozornění při výpadku)
 - Fyzická bezpečnost rozvaděče, UPS
 - **VPN** pro vzdálený přístup zaměstnanců
 
@@ -3871,7 +3903,7 @@ interface g1/0/10
  switchport trunk allowed vlan 10,20,50,99
  spanning-tree portfast trunk
 ~~~
-Hosté tak dostanou adresu z DHCP, ale do žádné vnitřní sítě 10.x.x.x se nedostanou – jen do internetu.
+Hosté tak dostanou adresu z DHCP, ale do žádné vnitřní sítě 10.x.x.x se nedostanou – jen do internetu. Pořadí pravidel je důležité: nejdřív se povolí DHCP (port 67) k serveru, pak se zakážou všechny vnitřní sítě, nakonec se povolí zbytek (internet). U portu k AP je nativní VLAN 99, protože AP samo posílá svůj správcovský provoz bez tagu.
 
 ## Varianta pro malou kancelář (15 zaměstnanců)
 - Jedno zařízení **UTM/firewall** (router, firewall, VPN, DHCP), jeden spravovaný **PoE switch 24 portů**, 2–3 **AP** s cloudovou správou, malý **NAS** na zálohy.
@@ -3914,7 +3946,9 @@ Konkrétní ceny se mění, u maturity je podstatné umět zdůvodnit, **na čem
 | **Integrita (Integrity)** | data nejsou neoprávněně změněna | hash, digitální podpis, verze, logy |
 | **Dostupnost (Availability)** | systém a data jsou k dispozici, když jsou potřeba | redundance, zálohy, ochrana před DoS, UPS |
 
-Doplňuje se **autenticita** (ověření identity) a **nepopiratelnost**.
+> **Analogie:** dopis v obálce. **Důvěrnost** – nikdo cizí ho nepřečte (zalepená obálka). **Integrita** – nikdo ho cestou nepřepsal (pečeť). **Dostupnost** – pošta ho doručí včas, ne až za měsíc.
+
+Doplňuje se **autenticita** (ověření, že protistrana je opravdu ten, za koho se vydává) a **nepopiratelnost** (autor nemůže později popřít, že zprávu poslal nebo smlouvu podepsal – zajišťuje ji digitální podpis).
 
 ### Příklady narušení CIA
 - **Důvěrnost** – únik databáze zákazníků, odposlech nešifrované Wi-Fi, ukradený nešifrovaný notebook.
@@ -3926,7 +3960,8 @@ Ransomware často zasáhne **všechny tři** pilíře – data zašifruje (dostu
 - **Aktivum** – co chráníme (data, systémy, pověst)
 - **Hrozba** – možná příčina škody (útočník, požár)
 - **Zranitelnost** – slabina, kterou lze zneužít (neaktualizovaný SW, slabé heslo)
-- **Riziko** = pravděpodobnost × dopad; **řízení rizik** – snížit, přenést (pojištění), akceptovat, vyhnout se
+- **Riziko** = pravděpodobnost × dopad; **řízení rizik** – snížit (opatřením), přenést (pojištění, outsourcing), akceptovat (vědomě nechat, když opatření je dražší než škoda), vyhnout se (činnost vůbec nedělat)
+- Příklad: aktivum = databáze žáků, hrozba = útočník, zranitelnost = neaktualizovaný webový server; riziko je vysoké, protože únik je pravděpodobný a dopad (GDPR, pověst) velký
 - **Incident** – událost, která narušila bezpečnost
 
 ## Hrozby a útoky
@@ -3938,18 +3973,18 @@ Ransomware často zasáhne **všechny tři** pilíře – data zašifruje (dostu
 | **Trojský kůň** | tváří se jako užitečný program, obsahuje škodlivou část |
 | **Ransomware** | **zašifruje data** a požaduje výkupné; často i krade data (dvojí vydírání) |
 | **Spyware / keylogger** | sleduje uživatele, krade hesla |
-| **Rootkit** | skrývá přítomnost útočníka v systému |
+| **Rootkit** | skrývá přítomnost útočníka v systému (zanoří se hluboko do OS, takže ho antivirus nevidí) |
 | **Botnet** | síť ovládnutých zařízení (DDoS, spam) |
 | **Adware** | nevyžádaná reklama |
 
 ### Další útoky
 - **Phishing** – podvodné e-maily a weby kradoucí přihlašovací údaje; **spear phishing** (cílený), **vishing** (telefon), **smishing** (SMS)
-- **Sociální inženýrství** – manipulace lidí (falešný technik, CEO fraud)
-- **DoS / DDoS** – zahlcení služby
+- **Sociální inženýrství** – manipulace lidí místo prolamování techniky (falešný technik, který chce heslo; **CEO fraud** – podvodník se vydává za ředitele a nařídí účetní urgentní platbu)
+- **DoS / DDoS** (*Denial of Service* / *Distributed DoS*) – zahlcení služby tolika požadavky, že přestane odpovídat; u DDoS útočí tisíce zařízení botnetu najednou
 - **MITM** – odposlech a změna komunikace
 - **Útoky na hesla** – hrubá síla, slovník, **credential stuffing** (uniklá hesla z jiných služeb)
-- **Webové útoky** – **SQL injection**, **XSS**
-- **Zero-day** – zneužití dosud neopravené zranitelnosti
+- **Webové útoky** – **SQL injection** (do formuláře se vloží kus databázového příkazu, který aplikace spustí), **XSS** (*Cross-Site Scripting* – vložení škodlivého JavaScriptu do stránky, který se spustí ostatním návštěvníkům)
+- **Zero-day** – zneužití zranitelnosti, o které výrobce ještě neví nebo k ní nevydal opravu („nula dní na obranu“)
 - **Insider** – útok nebo chyba zevnitř organizace
 
 ### Průběh typického útoku (ransomware ve firmě)
@@ -3958,29 +3993,29 @@ Ransomware často zasáhne **všechny tři** pilíře – data zašifruje (dostu
 3. Útočník získá hesla, hledá servery a administrátorské účty (pohyb sítí – **lateral movement**).
 4. Zkopíruje citlivá data a smaže nebo zašifruje **zálohy**, ke kterým se dostane.
 5. Zašifruje servery i PC a požaduje výkupné.
-Ochrana na každém kroku: školení a filtr e-mailů → EDR a aktualizace → MFA a oddělené admin účty → segmentace sítě → **offline záloha** → plán obnovy.
+Ochrana na každém kroku: školení a filtr e-mailů → **EDR** (*Endpoint Detection and Response* – „chytrý antivir“, který sleduje chování programů a podezřelou činnost zastaví) a aktualizace → MFA a oddělené admin účty → segmentace sítě → **offline záloha** → plán obnovy.
 
 ## Ochranná opatření
 ### Technická
 - **Aktualizace** OS a aplikací (patch management)
-- **Antivir / EDR**, **firewall**, IDS/IPS, filtrování e-mailů a webu
+- **Antivir / EDR**, **firewall**, **IDS/IPS** (systémy, které v síťovém provozu rozpoznají útok; IDS jen upozorní, IPS ho i zablokuje), filtrování e-mailů a webu
 - **Vícefaktorová autentizace (MFA)** – něco vím (heslo), něco mám (telefon, token), něco jsem (otisk)
 - **Silná hesla** a **správce hesel**, žádné opakování hesel
-- **Šifrování** – disků (BitLocker, LUKS), komunikace (TLS, VPN), záloh
-- **Princip nejmenších oprávnění**, oddělené admin účty, **segmentace sítě** (VLAN)
-- **Logování a monitoring** (SIEM), pravidelné **skeny zranitelností** a penetrační testy
+- **Šifrování** – disků (BitLocker ve Windows, LUKS v Linuxu), komunikace (**TLS** – šifrování v HTTPS, VPN), záloh
+- **Princip nejmenších oprávnění** (každý má jen ta práva, která k práci nutně potřebuje), oddělené admin účty (správce běžně pracuje pod obyčejným účtem), **segmentace sítě** (VLAN – nákaza se nerozšíří do celé sítě)
+- **Logování a monitoring** (**SIEM** – systém, který sbírá logy ze všech zařízení na jedno místo a hledá v nich podezřelé vzorce), pravidelné **skeny zranitelností** a **penetrační testy** (najatí etičtí hackeři zkouší do systému proniknout)
 
 ### Organizační
 - **Bezpečnostní politika**, pravidla pro hesla a práci s daty
 - **Školení uživatelů** – člověk je nejslabší článek
-- Plán řešení incidentů, **plán kontinuity (BCP)** a obnovy po havárii (**DRP**)
+- Plán řešení incidentů, **plán kontinuity (BCP** – *Business Continuity Plan*, jak firma funguje dál během krize, např. náhradní pracoviště) a obnovy po havárii (**DRP** – *Disaster Recovery Plan*, jak a v jakém pořadí obnovit IT systémy)
 - Řízení přístupů – nástup a odchod zaměstnanců
 - Fyzická bezpečnost – zámky, karty, kamery
 
 ### Bezpečná hesla a MFA v praxi
 - Dlouhé heslo (**passphrase**, např. 4 náhodná slova) je bezpečnější a lépe zapamatovatelné než krátké složité heslo.
 - Každá služba jiné heslo – uložené ve **správci hesel** (Bitwarden, KeePass).
-- **MFA** zastaví většinu útoků s ukradeným heslem; nejbezpečnější jsou aplikace a hardwarové klíče (**FIDO2, passkeys**), SMS je nejslabší varianta.
+- **MFA** zastaví většinu útoků s ukradeným heslem; nejbezpečnější jsou aplikace a hardwarové klíče (**FIDO2, passkeys** – přihlášení kryptografickým klíčem uloženým v zařízení, který nejde vylákat na falešném webu), SMS je nejslabší varianta (lze ji přesměrovat podvodným přenesením čísla).
 
 ## Kryptografie – základ ochrany dat
 | Pojem | Princip | Příklady použití |
@@ -3992,6 +4027,8 @@ Ochrana na každém kroku: školení a filtr e-mailů → EDR a aktualizace → 
 | **Certifikát** | potvrzení certifikační autority, že veřejný klíč patří danému subjektu | HTTPS (zámek v prohlížeči), kvalifikovaný podpis |
 
 V praxi se kombinují: HTTPS asymetricky domluví **symetrický klíč** a data pak šifruje rychlým AES.
+
+> **Analogie:** symetrické šifrování je jako trezor, ke kterému mají obě strany stejný klíč – problém je klíč bezpečně předat. Asymetrické je jako poštovní schránka: vhodit dopis (zašifrovat veřejným klíčem) může kdokoli, ale vybrat ji (dešifrovat) jen majitel se soukromým klíčem. **Sůl** je náhodný řetězec přidaný k heslu před hashováním, aby dva lidé se stejným heslem neměli stejný otisk.
 
 ## Reakce na bezpečnostní incident
 1. **Detekce** – upozornění antiviru/EDR, neobvyklé chování, hlášení uživatele.
@@ -4014,18 +4051,21 @@ Výkupné za ransomware se **nedoporučuje platit** – není jistota obnovy dat
 | **Rozdílová (differential)** | změny od **poslední úplné** | roste s časem | úplná + **poslední rozdílová** | středně |
 | **Přírůstková (incremental)** | změny od **poslední jakékoliv** zálohy | nejrychlejší | úplná + **všechny přírůstkové** | nejméně |
 
-Další pojmy: **snapshot** (stav k okamžiku), **image** celého disku, **replikace**, **verzování**, **deduplikace**.
+Příklad: úplná záloha v neděli, v pondělí až sobotu přírůstkové. Při havárii ve čtvrtek je u přírůstkových potřeba neděle + Po + Út + St; u rozdílových jen neděle + středa.
+
+Další pojmy: **snapshot** (rychlé „zmrazení“ stavu disku nebo VM k okamžiku, ležící ale na stejném úložišti – sám o sobě není záloha), **image** celého disku (obnova celého systému včetně OS), **replikace** (průběžné kopírování dat na jiné místo – zkopíruje ale i smazání či zašifrování), **verzování** (uchovávání starších verzí souborů), **deduplikace** (stejné bloky dat se uloží jen jednou, šetří místo).
 
 ### Pravidlo 3-2-1
 - **3** kopie dat (originál + 2 zálohy)
 - na **2** různých typech médií
 - **1** kopie mimo hlavní lokalitu (offsite / cloud)
-- Rozšíření **3-2-1-1-0**: 1 kopie **offline / neměnná (immutable)** – ochrana proti ransomwaru, **0** chyb při testu obnovy
+- Rozšíření **3-2-1-1-0**: 1 kopie **offline / neměnná (immutable** – zálohu nelze po stanovenou dobu smazat ani změnit, ani s heslem správce) – ochrana proti ransomwaru, **0** chyb při testu obnovy
 
 ### Parametry
 - **RPO** (Recovery Point Objective) – kolik dat (času) si můžeme dovolit ztratit → jak často zálohovat
 - **RTO** (Recovery Time Objective) – jak rychle musí být systém obnoven
-- **Retence** – jak dlouho zálohy uchováváme (např. GFS: denní, týdenní, měsíční)
+- Příklad: RPO 24 h znamená zálohovat aspoň jednou denně (ztratí se nejvýš práce jednoho dne); RTO 4 h znamená, že do 4 hodin od havárie musí systém znovu běžet.
+- **Retence** – jak dlouho zálohy uchováváme (např. **GFS** – *dědeček-otec-syn*: denní zálohy se drží týden, týdenní měsíc, měsíční rok)
 - **Testovat obnovu!** Neověřená záloha není záloha.
 
 ### Média a nástroje
@@ -4038,10 +4078,10 @@ Externí disky, **NAS**, **páskové mechaniky (LTO)**, cloud (Backblaze, Azure,
 - RPO = 24 hodin, RTO = 4 hodiny pro hlavní systémy; jednou za čtvrtletí **zkušební obnova**.
 
 ## Ochrana dat a legislativa
-- **GDPR** (obecné nařízení o ochraně osobních údajů, EU, od 2018) – zákonné zpracování, minimalizace dat, práva subjektů (přístup, výmaz), hlášení úniku do **72 hodin** úřadu **ÚOOÚ**, pokuty až 20 mil. € / 4 % obratu
+- **GDPR** (obecné nařízení o ochraně osobních údajů, EU, od 2018) – **osobní údaj** je jakákoli informace o konkrétním člověku (jméno, e-mail, IP adresa, fotka); zákonné zpracování, minimalizace dat, práva subjektů (přístup, výmaz), hlášení úniku do **72 hodin** úřadu **ÚOOÚ**, pokuty až 20 mil. € / 4 % obratu
 - **Zákon o kybernetické bezpečnosti** (č. **264/2025 Sb.**, účinný od 1. 11. 2025, transpozice směrnice **NIS2**; nahradil zákon č. 181/2014 Sb.) – povinnosti pro důležité organizace, dohled **NÚKIB**
 - **NÚKIB** (Národní úřad pro kybernetickou a informační bezpečnost), **CERT/CSIRT** týmy (CSIRT.CZ, GovCERT.CZ) – hlášení a řešení incidentů
-- Normy: **ISO/IEC 27001** (systém řízení bezpečnosti informací)
+- Normy: **ISO/IEC 27001** (systém řízení bezpečnosti informací – **ISMS**; firma podle ní zavede pravidla, řízení rizik a pravidelné kontroly a může získat certifikát)
 - Bezpečné **mazání a likvidace dat** (přepsání, skartace disků)
 
 ### Ochrana dat v praxi
