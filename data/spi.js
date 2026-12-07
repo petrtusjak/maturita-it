@@ -1876,6 +1876,8 @@ Seřídit regulátor znamená najít vhodné konstanty K_P, K_I, K_D pro konkré
       body: `
 > **Shrnutí:** **Počítač** je zařízení, které podle **programu** zpracovává **data**: přijímá vstupy, provádí výpočty a vrací výstupy. Většina dnešních počítačů vychází z **von Neumannovy architektury** – procesor, operační paměť, vstupní a výstupní zařízení propojené **sběrnicemi**, program i data ve stejné paměti. Data jsou uložena ve **dvojkové soustavě** (bity, bajty).
 
+> **Analogie:** Počítač funguje jako kuchař v kuchyni. **Procesor** je kuchař, **program** je recept, **data** jsou suroviny, **operační paměť** je pracovní linka (rychle po ruce, ale omezená a po skončení se uklidí), **disk** je spíž (velká, trvalá, ale dál) a **sběrnice** jsou cesty, kterými se suroviny nosí.
+
 ## Historie – generace počítačů
 | Generace | Období | Technologie | Příklad |
 |---|---|---|---|
@@ -1885,6 +1887,9 @@ Seřídit regulátor znamená najít vhodné konstanty K_P, K_I, K_D pro konkré
 | 3. | 1965–1980 | **integrované obvody** | IBM System/360 |
 | 4. | od 1971 | **mikroprocesory** (VLSI) | Intel 4004, IBM PC (1981) |
 | 5. | současnost | paralelismus, AI, mobilní zařízení | vícejádrové CPU, GPU |
+
+- Každá generace přinesla **menší, rychlejší, levnější a spolehlivější** spínací prvek: relé (mechanický kontakt) → elektronka (žhavená, velká, často se pálila) → tranzistor → mnoho tranzistorů na jednom čipu (integrovaný obvod) → celý procesor na jednom čipu (mikroprocesor).
+- ENIAC (1946) vážil asi 27 tun, měl přes 17 000 elektronek a spotřebu kolem 150 kW; dnešní mobil je milionkrát výkonnější.
 
 ## Von Neumannova architektura (1945)
 ![Von Neumannova architektura](img/spi/13-vonneumann.svg)
@@ -1901,23 +1906,26 @@ Seřídit regulátor znamená najít vhodné konstanty K_P, K_I, K_D pro konkré
 ~~~
 
 ### Principy
+- **Řadič (CU)** – „dirigent“: čte instrukce, dekóduje je a řídí ostatní části, co a kdy mají dělat.
+- **ALU (aritmeticko-logická jednotka)** – „kalkulačka“: sčítá, odečítá, porovnává, provádí logické operace AND/OR.
+- **Registry** – několik nejrychlejších paměťových míst přímo v procesoru, kde jsou právě zpracovávaná čísla.
 - Počítač se skládá z **řadiče, ALU, paměti, vstupních a výstupních zařízení**
 - **Program a data** jsou ve **společné paměti** → program lze měnit bez přestavby stroje
 - Instrukce se vykonávají **postupně (sekvenčně)**, jedna po druhé
 - Paměť je rozdělena na **buňky s adresami**
 - Práce ve **dvojkové soustavě**
-- Nevýhoda: **von Neumannovo úzké hrdlo** – program a data sdílejí jednu sběrnici
+- Nevýhoda: **von Neumannovo úzké hrdlo** – program a data sdílejí jednu sběrnici. Procesor je mnohem rychlejší než paměť a často čeká, až mu data „dojdou“ – jako rychlý kuchař, kterému suroviny nosí jediný pomocník po úzké chodbě. Řeší se to rychlou mezipamětí **cache**.
 
 ### Harvardská architektura
 - **Oddělená paměť** a sběrnice pro **program a data** → současný přístup, rychlejší
 - Mikrořadiče (AVR, PIC), DSP; moderní CPU ji používají uvnitř (**oddělená cache L1 pro instrukce a data**)
 
 ### Jak počítač vykonává program – instrukční cyklus
-1. **Načtení (fetch)** – řadič podle čítače instrukcí přečte z paměti další instrukci.
+1. **Načtení (fetch)** – řadič podle **čítače instrukcí** (registr, který ukazuje adresu další instrukce, „záložka v receptu“) přečte z paměti další instrukci.
 2. **Dekódování (decode)** – řadič zjistí, co má instrukce udělat a s jakými daty.
 3. **Vykonání (execute)** – ALU provede operaci (sečte, porovná…), případně se načtou nebo zapíšou data do paměti.
 4. **Uložení výsledku** a posun čítače instrukcí na další instrukci (nebo skok).
-Tento cyklus se opakuje miliardykrát za sekundu. Moderní procesory zpracovávají více instrukcí najednou v různých fázích (**pipeline**) a na více jádrech.
+Tento cyklus se opakuje miliardykrát za sekundu. Moderní procesory zpracovávají více instrukcí najednou v různých fázích (**pipeline** – jako výrobní linka, kde se zároveň jedna instrukce načítá, druhá dekóduje a třetí vykonává) a na více jádrech.
 
 ## Hlavní části počítače
 | Část | Funkce | Kde ve skříni |
@@ -1935,6 +1943,8 @@ Uživatel klikne myší (vstupní zařízení → přerušení). Operační syst
 
 ## Sběrnice
 **Sběrnice** = soustava vodičů pro přenos informací mezi částmi počítače.
+
+> **Analogie:** Při čtení z paměti procesor po **adresové** sběrnici řekne „číslo domu“ (adresu), po **řídicí** sběrnici „chci číst“ a paměť pošle obsah po **datové** sběrnici zpět. Šířka adresové sběrnice určuje, kolik „domů“ lze očíslovat.
 | Sběrnice | Směr | Co přenáší |
 |---|---|---|
 | **Datová** | obousměrná | data a instrukce; šířka 8/16/32/64 bitů |
@@ -1942,7 +1952,7 @@ Uživatel klikne myší (vstupní zařízení → přerušení). Operační syst
 | **Řídicí** | obousměrná | řídicí signály – čtení/zápis, hodiny, přerušení, reset |
 
 - **Paralelní** sběrnice (PCI, PATA) – více vodičů najednou, problém s přeslechy a synchronizací při vysokých frekvencích
-- **Sériové** sběrnice (PCIe, SATA, USB) – data po jednom páru, ale velmi vysokou frekvencí → dnes převládají
+- **Sériové** sběrnice (PCIe, SATA, USB) – data po jednom páru, ale velmi vysokou frekvencí → dnes převládají. U paralelní sběrnice při vysoké frekvenci nedorazí bity po různých vodičích přesně současně a vodiče se navzájem ruší; sériový přenos tento problém nemá.
 - Parametry: **šířka** (bity), **frekvence** (MHz), **propustnost** (GB/s)
 
 ## Reprezentace dat
@@ -1950,7 +1960,9 @@ Uživatel klikne myší (vstupní zařízení → přerušení). Operační syst
 - Předpony: **kB = 1000 B** (SI) × **KiB = 1024 B** (binární); výrobci disků používají SI → „chybějící“ kapacita
 - Soustavy: **dvojková**, **šestnáctková** (1 hexa číslice = 4 bity), desítková
 - Znaky: **ASCII** (7 bit), **Unicode / UTF-8** (1–4 bajty, čeština)
-- Celá čísla – **doplňkový kód** pro záporná; reálná čísla – **plovoucí řádová čárka** (IEEE 754)
+- Celá čísla – **doplňkový kód** pro záporná (nejvyšší bit určuje znaménko, díky tomu procesor odčítá stejnou sčítačkou); reálná čísla – **plovoucí řádová čárka** (IEEE 754 – číslo se ukládá jako mantisa a exponent, podobně jako vědecký zápis 1,5 · 10³)
+- Proč **dvojková** soustava: elektronika snadno a spolehlivě rozliší jen dva stavy – je napětí / není napětí. Rozlišovat deset úrovní by bylo citlivé na rušení.
+- Proč **šestnáctková**: dlouhá dvojková čísla jsou nepřehledná; jedna hexa číslice zastoupí přesně 4 bity, takže bajt se zapíše dvěma znaky (11111111 = FF). Používá se u adres paměti, barev (#FF0000) nebo MAC adres.
 
 | Desítkově | Dvojkově | Hexa |
 |---|---|---|
@@ -1963,6 +1975,9 @@ Uživatel klikne myší (vstupní zařízení → přerušení). Operační syst
 - **Operační systém** – správa HW, procesů, paměti, souborů (Windows, Linux, macOS, Android)
 - **Aplikační software**, ovladače (drivers)
 - Úrovně jazyků: **strojový kód** → assembler → vyšší jazyky (C, Python) – překladač / interpret
+  - **Strojový kód** – jedničky a nuly, kterým procesor přímo rozumí.
+  - **Assembler** – strojové instrukce zapsané zkratkami (MOV, ADD), každý příkaz = jedna instrukce.
+  - **Překladač (kompilátor)** převede celý program předem na strojový kód (C, C++); **interpret** čte a vykonává program řádek po řádku za běhu (Python, JavaScript).
 
 ## Von Neumann × Harvard – srovnání
 | Vlastnost | Von Neumannova | Harvardská |
@@ -1985,7 +2000,7 @@ Uživatel klikne myší (vstupní zařízení → přerušení). Operační syst
 | **Vestavěné (embedded)** | mikrořadiče v zařízeních – SPI 8 |
 
 ## Výkon počítače
-- **Frekvence** procesoru (GHz), počet jader, **IPC** (instrukcí za takt)
+- **Frekvence** procesoru (GHz), počet jader, **IPC** (instrukcí za takt). Výkon ≈ frekvence × IPC × počet využitých jader – proto může procesor s nižší frekvencí, ale novější architekturou, být rychlejší.
 - Jednotky: **FLOPS** (operace v plovoucí čárce), MIPS
 - **Benchmarky** – Cinebench, Geekbench, 3DMark
 - Výkon určuje nejslabší článek (**úzké hrdlo**) – např. pomalý disk nebo málo RAM
@@ -2023,6 +2038,16 @@ Při výkladu je dobré postupovat od obecného ke konkrétnímu: co je počíta
       body: `
 > **Shrnutí:** **Počítačový zdroj (PSU)** převádí střídavé síťové napětí **230 V AC** na stejnosměrná napětí **+12 V, +5 V, +3,3 V** pro komponenty. Dnešní zdroje jsou **spínané** – lehké a účinné (certifikace **80 PLUS**). Hlavní parametry: **výkon (W)**, **účinnost**, rozdělení výkonu na větve (hlavně 12 V), **konektory** a ochrany. Výpadkům sítě brání **UPS**.
 
+> **Analogie:** Zdroj je jako úpravna vody pro dům. Ze sítě přitéká „voda“ ve tvaru, který komponenty neumí použít (střídavé 230 V), zdroj ji upraví, rozdělí do několika potrubí s různým tlakem (12 V, 5 V, 3,3 V) a hlídá, aby nikde netekla moc velká nebo „špinavá“ voda.
+
+### Základní pojmy
+- **AC / DC** – střídavý proud mění směr (v síti 50× za sekundu), stejnosměrný teče stále jedním směrem; elektronika potřebuje DC.
+- **Usměrňovač** – diody převedou střídavé napětí na stejnosměrné (pulzující), **kondenzátory** ho vyhladí.
+- **Výkon** P = U · I – kolik energie za sekundu zdroj dodá (W).
+- **Účinnost** – kolik procent energie odebrané ze sítě se dostane do komponent; zbytek se změní na teplo.
+- **Zvlnění (ripple)** – zbytkové kolísání výstupního napětí; čím menší, tím lépe.
+- **Hold-up time** – jak dlouho zdroj udrží výstup po krátkém výpadku sítě (běžně ≥ 16 ms).
+
 ## Výstupní napětí
 ![Počítačový zdroj s kabeláží a konektory (menší formát z all-in-one PC)](img/spi/14-zdroj.jpg)
 : Zdroj v kovovém krytu s ventilačními otvory, ze kterého vede svazek kabelů zakončený konektory. Tento kus je menší proprietární formát z all-in-one počítače Acer Aspire Z5763, princip je ale stejný jako u ATX: z 230 V AC vyrábí stejnosměrná napětí 12 V, 5 V a 3,3 V. Barvy vodičů: žlutá 12 V, červená 5 V, oranžová 3,3 V, černá zem. Nálepka na boku je produktová nálepka počítače (Windows 7, Core i5, NVIDIA…), štítek s výkonem a proudy zdroje na fotce vidět není.
@@ -2059,7 +2084,7 @@ Každá součástka potřebuje jiné napětí: motory a výkonné obvody pracuj�
                     └─── [regulace PWM] ◄───┘ (zpětná vazba přes optočlen)
 ~~~
 - **EMI filtr** – potlačí rušení do sítě
-- **Aktivní PFC** (korekce účiníku) – odběr proudu blízký sinusovce, účiník ~0,99
+- **Aktivní PFC** (korekce účiníku) – odběr proudu blízký sinusovce, účiník ~0,99. Bez PFC by zdroj odebíral proud jen v krátkých špičkách na vrcholu sinusovky, což zatěžuje rozvodnou síť a vodiče; PFC rozloží odběr rovnoměrně.
 - **Transformátor** – zajišťuje **galvanické oddělení** od sítě
 - Moderní zdroje: **DC-DC převodníky** – vyrábí jen 12 V a z něj 5 V a 3,3 V (stabilnější napětí)
 
@@ -2092,6 +2117,8 @@ Tento princip mají i nabíječky mobilů a adaptéry notebooků – proto jsou 
 
 Nižší účinnost = více **odpadního tepla** a vyšší spotřeba. Nově i certifikace **Cybenetics** (účinnost + hluk).
 
+Příklad: počítač potřebuje 450 W. Zdroj s účinností 85 % odebere ze sítě asi 530 W (80 W teplo), zdroj s účinností 92 % asi 490 W (40 W teplo). Rozdíl je znát na účtu za elektřinu i na hluku ventilátoru.
+
 ## Konektory
 | Konektor | Piny | Napájí |
 |---|---|---|
@@ -2106,12 +2133,13 @@ Nižší účinnost = více **odpadního tepla** a vyšší spotřeba. Nově i c
 - **OVP** – přepětí, **UVP** – podpětí
 - **OCP** – nadproud, **OPP** – přetížení
 - **SCP** – zkrat, **OTP** – přehřátí
+- Zkratky vycházejí z angličtiny: Over Voltage, Under Voltage, Over Current, Over Power, Short Circuit, Over Temperature Protection.
 - Pojistka, varistor proti přepětí ze sítě
 
 Kvalitní zdroj při poruše (zkrat, přetížení) **bezpečně vypne** výstupy. Levný zdroj bez ochran může při poruše poslat síťové nebo zvýšené napětí do komponent a zničit základní desku, grafiku i disky.
 
 ## Napájení komponent na desce
-- **VRM** (Voltage Regulator Module) na základní desce převádí 12 V na ~1,0–1,4 V pro CPU (vícefázový spínaný měnič)
+- **VRM** (Voltage Regulator Module) na základní desce převádí 12 V na ~1,0–1,4 V pro CPU (vícefázový spínaný měnič – několik menších měničů se střídá, každý nese část proudu, takže se méně zahřívají a napětí je stabilnější)
 - Notebooky – **externí adaptér** (19–20 V) nebo **USB-C Power Delivery** (až 100 W / 240 W)
 
 ## Formáty zdrojů a modularita
@@ -2135,11 +2163,15 @@ Kvalitní zdroj při poruše (zkrat, přetížení) **bezpečně vypne** výstup
 | **Line-interactive** | navíc **AVR** (vyrovnává kolísání napětí) | kancelář, malé servery |
 | **Online (dvojitá konverze)** | stále napájí přes usměrňovač a střídač | **bez přepnutí**, čisté napětí – servery, datacentra |
 
+- **UPS (Uninterruptible Power Supply)** = baterie + střídač; při výpadku sítě dodává napětí z baterie, aby se počítač stihl bezpečně vypnout nebo přečkal krátký výpadek.
 - Parametry: výkon **VA / W**, doba zálohy, tvar výstupu (**čistá sinusovka** × aproximovaná)
+- **VA × W**: VA je zdánlivý výkon (napětí × proud), W skutečný činný výkon; u počítačů je W obvykle 60–90 % z VA, proto je nutné hlídat obě hodnoty.
+- **Aproximovaná sinusovka** – „schodovitý“ průběh, levnější; některé zdroje s aktivním PFC s ní mohou mít potíže, proto je pro kvalitní techniku lepší čistá sinusovka.
 - Komunikace s PC přes USB → bezpečné vypnutí systému
 
 ## Výpočet a zásady
 - Spotřebu sečíst (CPU **TDP**, GPU **TGP**, + ~50–100 W na ostatní) a připočíst rezervu
+- **TDP / TGP** – výrobcem udávaný tepelný výkon procesoru / grafiky, přibližně jejich spotřeba pod zátěží (ve špičkách může být vyšší)
 - Zdroj má nejvyšší účinnost mezi **40–60 % zátěže**
 - Nešetřit na zdroji – levný zdroj může při poruše zničit ostatní komponenty
 - **Bezpečnost**: zdroj nerozebírat – kondenzátory drží vysoké napětí i po odpojení
@@ -2172,6 +2204,15 @@ Kvalitní zdroj při poruše (zkrat, přetížení) **bezpečně vypne** výstup
       title: "Základní desky",
       body: `
 > **Shrnutí:** **Základní deska (motherboard)** je hlavní deska plošných spojů, která propojuje a napájí všechny součásti počítače: **procesor** (patice), **paměti** (sloty DIMM), **rozšiřující karty** (PCIe), **úložiště** (M.2, SATA) a vnější konektory. O tom, co deska podporuje, rozhoduje **čipset** a **patice**. Dále obsahuje firmware **UEFI** a napájecí kaskádu **VRM**.
+
+> **Analogie:** Základní deska je jako silniční síť a infrastruktura města. Patice, sloty a konektory jsou „pozemky“ pro jednotlivé budovy (procesor, paměti, karty), vodivé cesty jsou silnice, čipset je dopravní uzel, který řídí provoz k okrajovým čtvrtím, a VRM je rozvodna elektřiny.
+
+### Základní pojmy
+- **Patice (socket)** – mechanický a elektrický „držák“ procesoru; každá generace procesorů má svou.
+- **Čipset** – pomocný čip, který rozšiřuje možnosti procesoru o další porty (USB, SATA, síť).
+- **Slot** – konektor pro zasunutí karty nebo modulu (RAM, grafická karta, M.2 disk).
+- **Linka PCIe (lane)** – jeden obousměrný sériový kanál; víc linek = vyšší propustnost (x16 = 16 linek).
+- **Firmware UEFI** – program uložený na desce, který po zapnutí otestuje a připraví hardware a spustí operační systém.
 
 ## Formáty (form factor)
 | Formát | Rozměry | Sloty PCIe | Použití |
@@ -2221,6 +2262,9 @@ Základní deska je **vícevrstvá deska plošných spojů** (obvykle 6–10 vrs
 
 Patice a čipset musí odpovídat generaci procesoru (kompatibilita!).
 
+- U **LGA** jsou jemné pružné piny v patici – při montáži je nutné je nepoškodit (krytka patice se sundává až těsně před vložením CPU). U **PGA** lze naopak ohnout piny na procesoru.
+- Procesor se vkládá bez síly podle **značky (trojúhelníčku)** v rohu a výřezů na okrajích.
+
 ## Čipset
 ![Starší uspořádání s northbridge a southbridge](img/spi/15-cipset.svg)
 : Procesor (CPU) je přes sběrnici FSB (Front-side bus) připojený k **northbridge** (memory controller hub). Ten obsluhuje rychlá zařízení: paměti (Memory slots) a grafickou kartu (AGP nebo PCI Express). Přes interní sběrnici je k němu připojený **southbridge** (I/O controller hub) s pomalejšími věcmi: PCI sloty, IDE, SATA, USB, Ethernet, zvuk a CMOS. Přes sběrnici LPC visí Super I/O (sériový a paralelní port, klávesnice, myš) a Flash ROM s BIOSem. Dnes je řadič paměti i grafiky přímo v procesoru.
@@ -2229,6 +2273,7 @@ Patice a čipset musí odpovídat generaci procesoru (kompatibilita!).
 - Dnes je řadič pamětí, PCIe linky pro grafiku a NVMe **přímo v procesoru**; čipset (**PCH** – Platform Controller Hub) obstarává zbytek
 - Spojení CPU–čipset: Intel **DMI**, AMD PCIe linky
 - Řady čipsetů určují funkce: Intel **Z** (přetaktování), B, H; AMD **X**, B, A
+- **Přetaktování (overclocking)** – nastavení vyšší frekvence nebo napětí, než udává výrobce; vyšší výkon za cenu vyšší spotřeby, tepla a rizika nestability.
 
 ## Sběrnice a rozhraní na desce
 | Rozhraní | Propustnost (orientačně) | Použití |
@@ -2242,16 +2287,21 @@ Patice a čipset musí odpovídat generaci procesoru (kompatibilita!).
 
 - **PCIe** je sériová, bod–bod, složená z **linek (lanes)**: x1, x4, x8, x16
 - **M.2** – formát slotu (2242, 2280 = šířka × délka v mm), rozhraní **NVMe** (PCIe) nebo SATA, klíč M / B+M
+- **NVMe** – protokol navržený přímo pro SSD na PCIe; má mnohem víc front příkazů a nižší zpoždění než starší SATA/AHCI určené pro pomalé točivé disky.
+- **Klíč** – výřez v konektoru M.2, který zabrání vložení nekompatibilního modulu.
 
 ## UEFI / BIOS
 - **BIOS** (Basic Input/Output System) – starší firmware, 16bitový, disk **MBR** (max 2 TB, 4 primární oddíly)
 - **UEFI** – moderní náhrada: grafické rozhraní s myší, disky **GPT** (velké disky, 128 oddílů), **Secure Boot**, rychlejší start, síťové funkce
+- **MBR / GPT** – způsob zápisu tabulky oddílů na začátku disku; MBR je starý a omezený, GPT je moderní a ukládá i záložní kopii tabulky
+- **CMOS** – malá paměť s nastavením firmwaru napájená baterií; dnes se nastavení ukládá do Flash a baterie drží hlavně hodiny reálného času (RTC)
 - Funkce:
   - **POST** (Power-On Self Test) – test HW po zapnutí, chyby hlásí **pípáním** nebo **diagnostickými LED / kódy**
   - inicializace HW, nalezení zavaděče OS (**boot order**)
   - nastavení: frekvence, napětí, **XMP/EXPO** profily RAM, ventilátory, virtualizace, TPM
 - Aktualizace (flash) firmwaru, funkce **BIOS Flashback**, záložní BIOS (Dual BIOS)
 - **TPM 2.0** – bezpečnostní čip (šifrování, BitLocker, požadavek Windows 11)
+- **XMP / EXPO** – profily uložené v pamětových modulech; paměti jinak běží na základní (nižší) frekvenci a teprve zapnutím profilu dosáhnou rychlosti uvedené na krabici
 
 ## Proces startu (boot)
 1. Stisk tlačítka → zdroj dostane signál **PS_ON**, po ustálení posílá **PWR_OK**
@@ -2306,6 +2356,14 @@ Patice a čipset musí odpovídat generaci procesoru (kompatibilita!).
       body: `
 > **Shrnutí:** **Procesor (CPU)** je „mozek“ počítače – vykonává instrukce programu. Skládá se z **řadiče** (řídí činnost), **ALU** (aritmetické a logické operace), **registrů** (nejrychlejší paměť) a **cache**. Pracuje v **instrukčním cyklu** načtení – dekódování – vykonání – zápis. Výkon zvyšuje **frekvence**, **počet jader**, **pipelining** a velikost cache.
 
+> **Analogie:** Procesor je jako kancelář s jedním velmi rychlým úředníkem. **Řadič** je vedoucí, který čte pokyny (instrukce) a rozděluje práci, **ALU** je kalkulačka na stole, **registry** jsou papírky přímo v ruce, **cache** je šuplík stolu a **RAM** je archiv na chodbě. Čím dál pro data musí, tím déle to trvá.
+
+### Základní pojmy
+- **Instrukce** – jeden elementární příkaz pro procesor (sečti, přesuň, porovnej, skoč).
+- **Takt (hodinový cyklus)** – jeden „tik“ hodin, které synchronizují práci procesoru; při 4 GHz jsou to 4 miliardy tiků za sekundu.
+- **Jádro** – kompletní výpočetní jednotka; vícejádrový procesor je několik procesorů v jednom čipu.
+- **Vlákno** – samostatný proud instrukcí programu, který může běžet na jednom jádře.
+
 ## Vnitřní struktura procesoru
 ![Blokové schéma procesoru Intel 8086](img/spi/16-8086.svg)
 : Blokové schéma je jen s čísly. **1** – obecné registry AX, BX, CX, DX (AH/AL…), SP, BP, SI, DI, **2** – segmentové registry CS, DS, SS, ES a registr IP, **3** – sčítačka adres, **4** – vnitřní adresová sběrnice, **5** – fronta instrukcí (6 bajtů; u 8088 4 bajty – obrázek ji zjednodušeně kreslí se 4 sloty), **6** – řadič, **7** – jednotka rozhraní sběrnice, **8** – vnitřní datová sběrnice, **9** – ALU s registrem příznaků F, **10–12** – vnější adresová, datová a řídicí sběrnice. Horní část (2–5, 7) načítá instrukce z paměti, dolní (1, 6, 9) je vykonává.
@@ -2317,10 +2375,13 @@ Patice a čipset musí odpovídat generaci procesoru (kompatibilita!).
 | **FPU** | operace s čísly v plovoucí řádové čárce |
 | **Registry** | malá, **nejrychlejší paměť** přímo v CPU |
 | **Cache L1, L2, L3** | rychlá vyrovnávací paměť mezi CPU a RAM |
-| **MMU** | správa paměti – převod virtuálních adres na fyzické, ochrana |
+| **MMU** | správa paměti – převod virtuálních adres na fyzické, ochrana (program nemůže sáhnout do paměti jiného programu) |
 | **Řadič paměti (IMC)** | přímé připojení RAM |
 | **Řadič PCIe, iGPU, NPU** | linky pro GPU a SSD, integrovaná grafika, AI akcelerátor |
 | **Hodiny (takt)** | synchronizace činnosti |
+
+- **FPU** (Floating Point Unit) počítá s desetinnými čísly – fyzika ve hrách, 3D grafika, vědecké výpočty.
+- **iGPU** – integrovaná grafika přímo v procesoru, stačí na kancelář a video; **NPU** – jednotka pro umělou inteligenci (rozmazání pozadí ve videohovoru, rozpoznání řeči).
 
 ### Jak se procesor vyrábí
 Procesor je tvořen **miliardami tranzistorů MOSFET** na křemíkovém čipu. Vyrábí se **fotolitografií** – vzory obvodů se po vrstvách promítají ultrafialovým světlem na křemíkový wafer, vrstvy se leptají a dotují. Výroba probíhá v čistých prostorách (továrny TSMC, Intel, Samsung) a trvá několik měsíců. Z jednoho waferu vznikne stovky čipů, které se otestují, rozdělí podle kvality (frekvence) a zapouzdří. Dnes se často skládá více menších čipů (**chiplety**) do jednoho pouzdra.
@@ -2335,6 +2396,9 @@ Procesor je tvořen **miliardami tranzistorů MOSFET** na křemíkovém čipu. V
 | **SP** (ukazatel zásobníku) | vrchol zásobníku – volání funkcí, přerušení |
 | MAR, MDR | adresa a data pro přístup do paměti |
 | Vektorové registry | SIMD instrukce (SSE, AVX – 128–512 bitů) |
+
+- **Příznaky (flags)** jsou jednotlivé bity, které si procesor nastaví po každé operaci. Podmínka v programu („když se rovnají, skoč“) se vyhodnotí právě podle nich – např. porovnání odečte dvě čísla a když je výsledek nula, nastaví příznak Z.
+- **Zásobník (stack)** – oblast paměti fungující jako komínek talířů: co se uloží poslední, vezme se první. Při volání funkce se na něj uloží návratová adresa, aby se procesor uměl vrátit.
 
 ## Instrukční cyklus
 1. **Fetch (načtení)** – instrukce z adresy v PC se načte z paměti do IR, PC se zvýší
@@ -2355,6 +2419,8 @@ cmp eax, 8      ; porovnání → nastaví příznaky
 je  hotovo      ; skok, pokud se rovnají (příznak Z = 1)
 ~~~
 
+Význam: ukázka je v **assembleru** x86. Do registru se uloží 5, přičte se 3, výsledek se porovná s 8, a protože se rovnají, program skočí na návěští „hotovo“. Takto vypadá na nejnižší úrovni i obyčejný příkaz \`if (a + 3 == 8)\` z vyššího jazyka.
+
 ### Příklad – sečtení dvou čísel
 Program má sečíst proměnné a a b. Procesor načte instrukci „ulož a do registru“, řadič ji dekóduje, hodnota a se přenese z paměti (ideálně z cache) do registru. Stejně se načte b. Instrukce ADD pošle oba registry do **ALU**, výsledek se uloží do registru a nastaví se příznaky (výsledek nula, přetečení…). Nakonec instrukce STORE zapíše výsledek zpět do paměti. Každý krok řídí řadič podle taktu hodin.
 
@@ -2373,10 +2439,11 @@ Instrukční cyklus se rozdělí na fáze a **každá fáze zpracovává jinou i
 
 - Ideálně **1 instrukce za takt**; moderní CPU mají 14–20 fází
 - **Hazardy**: datové (instrukce čeká na výsledek předchozí), řídicí (**skoky**) → **predikce skoků**, spekulativní vykonávání
+- **Predikce skoků** – procesor u podmínky odhadne, kudy program půjde (podle toho, jak to dopadlo minule), a začne vykonávat instrukce dopředu. Pokud se trefí, nic se neztratí; když ne, rozpracované instrukce zahodí.
 - Chybná predikce = vyprázdnění pipeline → ztráta výkonu
 
 ## Techniky zvyšování výkonu
-- **Superskalarita** – několik výpočetních jednotek, více instrukcí za takt
+- **Superskalarita** – několik výpočetních jednotek, více instrukcí za takt (jako víc pokladen v obchodě)
 - **Out-of-order execution** – vykonání instrukcí mimo pořadí, když na sebe nečekají
 - **Vícejádrovost** – více nezávislých procesorů v jednom čipu
 - **SMT / Hyper-Threading** – jedno fyzické jádro zpracovává 2 vlákna (lepší využití jednotek)
@@ -2393,6 +2460,9 @@ Instrukční cyklus se rozdělí na fáze a **každá fáze zpracovává jinou i
 | RAM | GB | ~60–100 ns | mimo CPU |
 
 **Princip lokality** – program opakovaně přistupuje ke stejným (časová) a sousedním (prostorová) datům. **Cache hit** × **cache miss**.
+
+- **Cache hit** – požadovaná data jsou v cache, procesor je má hned; **cache miss** – nejsou, musí se načíst z pomalejší úrovně nebo RAM a procesor mezitím čeká.
+- Příklad: cyklus, který prochází pole čísel, čte sousední prvky (prostorová lokalita) a stále stejné instrukce cyklu (časová lokalita) – proto se běžně trefí do cache z více než 90 %.
 
 ## Parametry procesoru
 - **Frekvence** (GHz) – základní a **boost/turbo**; takt = 1/f
@@ -2426,6 +2496,7 @@ Instrukční cyklus se rozdělí na fáze a **každá fáze zpracovává jinou i
 - **Chlazení**: pasivní chladič, vzduchový (heatpipe + ventilátor), **vodní (AIO)**
 - **Teplovodivá pasta** mezi CPU a chladičem
 - **Throttling** – snížení frekvence při přehřátí (ochrana)
+- Teplovodivá pasta vyplní mikroskopické nerovnosti mezi procesorem a chladičem, kde by jinak byl vzduch, který teplo vede špatně. **Heatpipe** – měděná trubička s kapalinou, která se u procesoru odpaří a u žeber chladiče zkondenzuje, a tím rychle přenáší teplo.
 
 ## Historie procesorů
 | Rok | Procesor | Význam |
@@ -2468,13 +2539,15 @@ Přirovnání: ISA je jako **pravidla silničního provozu** – platí pro vše
 Důsledek pro praxi: program přeložený pro **x86-64** nespustíme přímo na **ARM** – musí se přeložit znovu nebo spustit přes **emulaci / překlad** (Apple Rosetta 2, Windows on ARM Prism), což stojí část výkonu.
 
 ## CISC vs. RISC
+> **Analogie:** CISC je jako kuchař s mnoha specializovanými přístroji – jedním povelem „udělej knedlíky“ se stane hodně práce, ale přístroje jsou složité. RISC je kuchař s pár jednoduchými noži – každý povel je malý („nakrájej“, „přendej“), povelů je víc, ale každý proběhne rychle a předvídatelně, což se dobře hodí pro pipeline.
+
 | | **CISC** (Complex Instruction Set) | **RISC** (Reduced Instruction Set) |
 |---|---|---|
 | Instrukce | mnoho, složité, **proměnná délka** | málo, jednoduché, **pevná délka** (výjimky: ARM Thumb, RISC-V C – 16/32 bit) |
 | Doba vykonání | více taktů | většinou **1 takt** |
 | Přístup do paměti | operandy přímo v paměti | jen **LOAD/STORE**, výpočty v registrech |
 | Registry | méně | **mnoho** |
-| Řadič | mikroprogramový | **obvodový** (hardwired) |
+| Řadič | mikroprogramový (instrukce se rozkládá podle uloženého „podprogramu“) | **obvodový** (hardwired – logika přímo zapojená v obvodu) |
 | Program | kratší kód | delší kód, víc práce překladače |
 | Spotřeba | vyšší | **nižší** |
 | Příklady | **x86 (Intel, AMD)** | **ARM**, RISC-V, MIPS, PowerPC, AVR |
@@ -2490,6 +2563,8 @@ Moderní x86 procesory jsou **hybrid**: instrukce x86 (CISC) **dekodér přelož
 | MIPS, PowerPC, SPARC | RISC | | historické, síťové prvky, konzole |
 
 - **Rozšíření ISA**: SSE, **AVX/AVX-512** (vektory), AES-NI (šifrování), VT-x / AMD-V (virtualizace); u ARM **NEON**, SVE
+- **Vektorové (SIMD) instrukce** – jedna instrukce provede stejnou operaci s mnoha čísly najednou, např. zesvětlí 16 pixelů současně. Proto výrazně zrychlují práci s videem, obrázky a AI.
+- Proč ARM licencuje: firma ARM čipy sama nevyrábí, prodává licenci na instrukční sadu nebo hotová jádra; Apple, Qualcomm či Samsung pak navrhují vlastní procesory.
 
 ## Prvky mikroarchitektury
 ![Superskalární pipeline: dvě instrukce v jednom taktu](img/spi/17-superskalar.svg)
@@ -2506,6 +2581,10 @@ Moderní x86 procesory jsou **hybrid**: instrukce x86 (CISC) **dekodér přelož
 | **Back-end – výpočetní jednotky** | několik ALU, FPU, jednotky load/store, vektorové jednotky |
 | **Šířka (width)** | kolik instrukcí zvládne za takt dekódovat/vykonat (4–8+) |
 | **Hierarchie cache** | L1/L2/L3, asociativita, přednačítání |
+
+- **Front-end** je „příjem a příprava zakázek“ (načíst a dekódovat instrukce), **back-end** je „dílna“, kde výpočetní jednotky instrukce skutečně provádějí.
+- **Out-of-order** – představa: v kuchyni čeká polévka na uvaření vody, kuchař mezitím krájí zeleninu na salát. Pořadí výsledků navenek ale zůstane stejné, jako by šlo vše popořadě – o to se stará **reorder buffer**.
+- **Přejmenování registrů** – programátor vidí jen 16 registrů, ale procesor jich má uvnitř stovky; když dvě nezávislé instrukce používají „stejný“ registr, dostanou ve skutečnosti každá jiný a mohou běžet souběžně.
 
 ### Proč tolik složitosti – příklad
 Procesor s frekvencí 5 GHz má takt 0,2 ns, ale přístup do RAM trvá asi 80 ns – tedy **400 taktů** čekání. Kdyby procesor jen čekal, většinu času by nic nedělal. Proto: **cache** drží často používaná data blízko, **přednačítání** je přinese dopředu, **out-of-order** mezitím vykoná jiné nezávislé instrukce a **predikce skoků** odhadne, kudy program půjde, aby pipeline nemusela stát. Většina tranzistorů moderního jádra neslouží k samotnému počítání, ale k tomu, aby výpočetní jednotky neměly prázdný běh.
@@ -2537,6 +2616,7 @@ Procesor s frekvencí 5 GHz má takt 0,2 ns, ale přístup do RAM trvá asi 80 n
 
 ## Bezpečnost mikroarchitektury
 - **Spectre a Meltdown** (2018) – zneužití **spekulativního vykonávání** a cache ke čtení cizích dat (side-channel útok)
+  - Princip: procesor spekulativně načte data, ke kterým program nemá přístup; výsledek sice zahodí, ale data zůstanou v cache. Útočník pak měřením času přístupu (co je v cache, je rychlejší) zjistí, jaká data to byla. **Side-channel** = únik informace „postranním kanálem“ (čas, spotřeba), ne přímým čtením.
 - Oprava: aktualizace mikrokódu, OS a překladačů, s malou ztrátou výkonu
 - **Mikrokód** – firmware procesoru, aktualizuje se přes UEFI nebo OS
 
@@ -2584,6 +2664,14 @@ Třetí cestou je **RISC-V** – otevřená instrukční sada bez licenčních p
       body: `
 > **Shrnutí:** **Vnitřní paměti** jsou přímo přístupné procesoru: **registry, cache, operační paměť (RAM)** a paměti firmwaru (**ROM/Flash**). Dělí se na **volatilní** (RAM – ztratí obsah po vypnutí) a **nevolatilní** (ROM, Flash). Operační paměť je **DRAM** v modulech **DIMM** – dnes **DDR5**; cache je ze **SRAM**. Čím blíž procesoru, tím rychlejší, menší a dražší paměť.
 
+> **Analogie:** Paměťová hierarchie je jako místa, kde máme věci při učení: v ruce (registry), na stole (cache), v knihovně v pokoji (RAM), ve sklepě (SSD/HDD) a v archivu na druhém konci města (záloha na pásce). Co potřebujeme často, držíme blízko; ale blízko je málo místa.
+
+### Základní pojmy
+- **Volatilní paměť** – po vypnutí napájení ztratí obsah (RAM); **nevolatilní** – data drží i bez napájení (Flash, ROM, disk).
+- **Přístupová doba (latence)** – jak dlouho trvá, než paměť začne vracet požadovaná data.
+- **Propustnost** – kolik dat paměť přenese za sekundu (GB/s).
+- **Adresa** – číslo paměťové buňky; procesor podle ní určí, kterou buňku chce číst nebo zapisovat.
+
 ## Paměťová hierarchie
 ![Paměťová hierarchie: rychlost a cena vs. kapacita](img/spi/18-hierarchie.svg)
 : Pyramida paměti shora dolů: **registry** procesoru, **cache**, **RAM**, **flash/USB**, **pevné disky** a **páskové zálohy**. Vlevo je velikost a kapacita (small size → very large capacity), vpravo rychlost a cena (very fast, very expensive → very slow, affordable), uprostřed jak dlouho data drží: horní tři úrovně jen pod napětím (power on), spodní i bez napájení (power off). Nahoře je to nejrychlejší a nejdražší, dole nejpomalejší a největší.
@@ -2602,7 +2690,7 @@ Proč hierarchie: ideální paměť by byla obrovská, rychlá, levná a nevolat
 
 ## Dělení pamětí
 - Podle **závislosti na napájení**: **volatilní** (RAM) × **nevolatilní** (ROM, Flash)
-- Podle **přístupu**: **RAM** (libovolný – Random Access), sekvenční (páska)
+- Podle **přístupu**: **RAM** (libovolný – Random Access), sekvenční (páska). Náhodný přístup znamená, že ke kterékoli buňce se dostaneme stejně rychle; u pásky je nutné „přetočit“ až k místu dat.
 - Podle **operací**: čtení i zápis (RAM) × jen čtení (ROM)
 
 ## SRAM vs. DRAM
@@ -2616,6 +2704,8 @@ Proč hierarchie: ideální paměť by byla obrovská, rychlá, levná a nevolat
 | Spotřeba | nízká v klidu | refresh spotřebovává energii |
 | Použití | **cache CPU**, registry | **operační paměť**, paměť GPU |
 
+- **Klopný obvod** – zapojení tranzistorů se dvěma stabilními stavy; jednou nastavený stav drží, dokud je napájení. Je rychlý, ale na jeden bit potřebuje 6 tranzistorů, proto SRAM zabírá hodně místa.
+
 ### Jak funguje buňka DRAM
 Bit je uložen jako **náboj v malém kondenzátoru** – nabitý = 1, vybitý = 0. Tranzistor slouží jako „dvířka“, která kondenzátor připojí k datovému vodiči při čtení nebo zápisu. Kondenzátor se samovolně vybíjí, proto ho řadič musí pravidelně **obnovovat (refresh)**. Čtení je navíc destruktivní – náboj se při něm spotřebuje a musí se zapsat znovu. Buňky jsou uspořádány do **matice řádků a sloupců** v bankách; nejdřív se otevře řádek, pak se čte sloupec – odtud parametry časování.
 
@@ -2624,6 +2714,9 @@ Bit je uložen jako **náboj v malém kondenzátoru** – nabitý = 1, vybitý =
 : Modul DDR4 DIMM pro stolní počítač s červeným hliníkovým chladičem, který zakrývá paměťové čipy. Dole je řada 288 zlacených kontaktů s výřezem, který je posunutý jinam než u DDR3 nebo DDR5 – modul proto nejde zasunout do nesprávného slotu. Chladič je u herních modulů hlavně kvůli vyšším frekvencím a vzhledu.
 
 **SDRAM** = synchronní DRAM (řízená hodinami sběrnice). **DDR** (Double Data Rate) přenáší data na **náběžné i sestupné hraně** hodin → dvojnásobná rychlost.
+
+- **MT/s (megatransfery za sekundu)** – počet přenosů za sekundu; u DDR je dvojnásobkem skutečné frekvence hodin (DDR5-6000 má hodiny 3000 MHz).
+- **PMIC** u DDR5 – napájecí obvod přímo na modulu; stabilnější napětí, deska nemusí paměť napájet sama.
 
 | Generace | Napětí | Rychlost (MT/s) | Poznámka |
 |---|---|---|---|
@@ -2642,6 +2735,7 @@ Bit je uložen jako **náboj v malém kondenzátoru** – nabitý = 1, vybitý =
 - **Efektivní frekvence (MT/s)** – DDR5-6000 = 6000 milionů přenosů za sekundu
 - **Propustnost** – modul DDR5-6000 přenese asi **48 GB/s**, ve dvoukanálovém režimu dvojnásobek
 - **Časování (latence)** – **CL** (CAS Latency), tRCD, tRP, tRAS – např. 30-36-36-76; nižší je lepší
+  - **CL** udává, kolik taktů uplyne od požadavku na sloupec v otevřeném řádku do doby, kdy paměť začne posílat data
   - CL se udává v taktech, proto má vyšší frekvence vyšší CL – skutečné zpoždění v nanosekundách zůstává u DDR4 i DDR5 podobné (asi 10 ns)
 - **Vícekanálový režim** – **dual channel** (2 moduly v správných slotech = dvojnásobná šířka), quad channel u HEDT/serverů
 - **ECC** – opravné kódy, opraví jednobitové chyby (servery)
@@ -2676,12 +2770,13 @@ Bit je uložen jako **náboj v malém kondenzátoru** – nabitý = 1, vybitý =
 
 ## Virtuální paměť
 - OS umožní programům používat více paměti, než je fyzicky k dispozici
-- Paměť rozdělená na **stránky** (4 kB), **MMU** převádí virtuální adresy na fyzické (tabulka stránek, **TLB**)
+- Paměť rozdělená na **stránky** (4 kB), **MMU** převádí virtuální adresy na fyzické (tabulka stránek, **TLB** – malá cache naposledy použitých převodů adres)
+- Každý program si „myslí“, že má celou paměť jen pro sebe a že začíná od adresy 0; teprve MMU určí, kde v RAM data skutečně leží. Jako když každý student píše do „svého sešitu“ s čísly stran od 1, ale v knihovně jsou listy uložené kdekoli.
 - Nepoužívané stránky se **odkládají na disk** (Windows **pagefile.sys**, Linux **swap**)
 - Výhody: izolace procesů (bezpečnost), větší adresní prostor; nevýhoda – zpomalení při nedostatku RAM
 
 ## Nové paměťové technologie
-- **3D XPoint (Optane)** – ukončeno; **MRAM**, **ReRAM**, **FeRAM** – nevolatilní a rychlé
+- **3D XPoint (Optane)** – ukončeno; **MRAM** (magnetická), **ReRAM** (změna odporu), **FeRAM** (feroelektrická) – nevolatilní a rychlé, zatím hlavně ve speciálních a vestavěných aplikacích
 - **CXL** – rozšíření paměti přes PCIe (servery)
 
 ## Příklad – volba RAM do PC
