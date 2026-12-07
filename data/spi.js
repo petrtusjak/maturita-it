@@ -1593,7 +1593,19 @@ Platí kompromis: **čím větší dosah a menší spotřeba, tím méně dat**.
 
 ## Regulační obvod
 ![Regulační smyčka se zpětnou vazbou](img/spi/12-smycka.svg)
-: **Reference** je žádaná hodnota (např. 21 °C). Od ní se odečte **naměřená hodnota** (Measured output) ze **snímače** (Sensor) a vznikne **regulační odchylka** (Measured error). **Regulátor** (Controller) podle odchylky nastaví akční veličinu (System input) pro **soustavu** (System), třeba topení. Výstup soustavy (System output) snímač znovu měří – proto zpětná vazba.
+: Smyčka na příkladu vytápění: termostat porovná nastavenou teplotu se změřenou, podle rozdílu řídí topení a teploměr výsledek znovu měří – měřená hodnota se vrací zpět na začátek (**zpětná vazba**), proto je smyčka **uzavřená**.
+
+| V obrázku | Český pojem | Co to je (vytápění) |
+|---|---|---|
+| **Reference** | **žádaná hodnota w** | co chceme – 21 °C nastavených na termostatu |
+| **+ / −** (kroužek) | **porovnávací člen** | odečte naměřenou hodnotu od žádané |
+| **Measured error** | **regulační odchylka e** | o kolik se skutečnost liší od přání (chci 21 °C, je 19 °C → e = 2 °C) |
+| **Controller** | **regulátor** | podle odchylky rozhodne, jak silně zasáhnout (termostat, PLC) |
+| **System input** | **akční veličina u** | zásah regulátoru – výkon kotle, otevření ventilu |
+| **System** | **regulovaná soustava** | to, co řídíme – místnost s topením |
+| **System output** | **regulovaná veličina y** | skutečná teplota v místnosti |
+| **Sensor** | **snímač** | teploměr, který teplotu měří |
+| **Measured output** | **naměřená hodnota** | údaj ze snímače, který jde zpět do porovnávacího členu |
 
 ~~~text
  w ──►(+)── e ──►[REGULÁTOR]── u ──►[AKČNÍ ČLEN]──►[REGULOVANÁ SOUSTAVA]──┬──► y
@@ -1601,35 +1613,54 @@ Platí kompromis: **čím větší dosah a menší spotřeba, tím méně dat**.
        └────────────────────[SNÍMAČ (měřicí člen)]◄──────────────────────┘
 ~~~
 
-| Značka | Veličina | Příklad (vytápění) |
-|---|---|---|
-| **w** | **žádaná hodnota** (setpoint) | 21 °C |
-| **y** | **regulovaná veličina** (skutečná) | teplota v místnosti |
-| **e = w − y** | **regulační odchylka** | 21 − 19 = 2 °C |
-| **u** | **akční veličina** | výkon kotle, poloha ventilu |
-| **z** | **porucha** | otevřené okno, venkovní teplota |
+| Značka | Veličina | Co znamená | Příklad (vytápění) |
+|---|---|---|---|
+| **w** | **žádaná hodnota** (setpoint) | hodnota, které chceme dosáhnout | 21 °C nastavených na termostatu |
+| **y** | **regulovaná veličina** | skutečná hodnota, kterou regulujeme a měříme | teplota v místnosti |
+| **e = w − y** | **regulační odchylka** | rozdíl mezi přáním a skutečností; regulátor se ji snaží srazit na nulu | 21 − 19 = 2 °C (je zima, topit) |
+| **u** | **akční veličina** | výstup regulátoru – jak silně zasahuje do soustavy | výkon kotle, otevření ventilu |
+| **z** | **porucha** | vnější vliv, který regulovanou veličinu mění bez našeho přání | otevřené okno, mráz venku |
 
-- **Záporná zpětná vazba** – odečítá se → stabilizuje (regulace)
-- **Kladná zpětná vazba** – přičítá se → zesiluje, rozkmitá (oscilátory, hystereze)
+### Bloky smyčky
+- **Regulátor** – „mozek“: z odchylky vypočítá zásah (termostat, PLC, mikrořadič).
+- **Akční člen** – „ruka“: zásah fyzicky provede (ventil, stykač topení, motor, frekvenční měnič).
+- **Regulovaná soustava** – řízený objekt nebo proces (místnost, nádrž, motor, auto).
+- **Snímač (měřicí člen)** – „oko“: měří regulovanou veličinu (teploměr Pt100, tlakoměr, enkodér).
+
+### Zpětná vazba
+- **Záporná zpětná vazba** – naměřená hodnota se od žádané **odečítá**. Když je teplo moc, regulátor ubere, když málo, přidá → systém se **uklidňuje**. Na ní je založena každá regulace.
+- **Kladná zpětná vazba** – výstup se k vstupu **přičítá**, takže se změna sama zesiluje („pískání“ mikrofonu u reproduktoru). V regulaci je nežádoucí; záměrně se používá v **oscilátorech** (generátory kmitů) a v **klopných obvodech s hysterezí**.
 
 ## Regulované soustavy
-- **Statická (s vyrovnáním)** – po změně vstupu se ustálí na nové hodnotě (ohřev místnosti)
-- **Astatická (bez vyrovnání)** – výstup roste stále (hladina v nádrži bez odtoku, poloha motoru)
-- **Dopravní zpoždění** – reakce přichází až po čase (dopravník, dlouhé potrubí) → obtížná regulace
-- Popis: **přechodová charakteristika** (odezva na skok), časová konstanta, zesílení
+**Soustava** je to, co regulujeme. Podle chování po změně vstupu je dělíme:
+- **Statická (s vyrovnáním)** – po změně vstupu se sama ustálí na nové hodnotě. Pustím topení na stálý výkon → místnost se ohřeje, ale jen na určitou teplotu, protože teplo zároveň uniká ven.
+- **Astatická (bez vyrovnání)** – při trvalém vstupu výstup **roste pořád**, sama se neustálí. Napouštím nádrž bez odtoku → hladina stoupá, dokud nepřeteče; motor se točí → poloha se mění bez konce.
+- **Dopravní zpoždění** – soustava zareaguje až **po nějaké době**, protože změna musí „dojet“ (teplá voda dlouhým potrubím, materiál po dopravníku). Regulátor mezitím nevidí účinek svého zásahu, a proto se taková soustava reguluje obtížně.
+
+Jak se soustava popisuje:
+- **Přechodová charakteristika** – graf, jak výstup reaguje na **skokovou změnu vstupu** (např. topení náhle zapnu naplno). Z ní se vyčtou další parametry.
+- **Zesílení (K)** – o kolik se nakonec změní výstup, když změním vstup o jednotku (kotel o 1 kW víc → místnost o 2 °C teplejší).
+- **Časová konstanta (T)** – jak rychle soustava reaguje; za dobu T výstup urazí asi **63 %** cesty k nové ustálené hodnotě. Velká T = pomalá soustava (velká místnost), malá T = rychlá (malý motor).
 
 ## Nespojité regulátory
-- **Dvoupolohový** – zapnuto/vypnuto (termostat žehličky, lednice, bojler)
-  - **Hystereze** – zapne při 20,5 °C, vypne při 21,5 °C → méně častého spínání
-  - Regulovaná veličina vždy **kmitá** kolem žádané hodnoty
-- **Třípolohový** – topení / vypnuto / chlazení, motor vpřed / stop / vzad
+Nespojitý regulátor nemá plynulý výstup, umí jen několik pevných stavů.
+- **Dvoupolohový** – jen **zapnuto / vypnuto** (termostat žehličky, lednice, bojler).
+  - **Hystereze** = rozdíl mezi bodem zapnutí a vypnutí. Termostat nastavený na 21 °C zapne topení při 20,5 °C a vypne až při 21,5 °C. Bez hystereze by kolem 21 °C cvakal stále dokola a relé by se rychle opotřebilo.
+  - Teplota proto nikdy nestojí přesně na 21 °C, ale stále **kolísá** mezi 20,5 a 21,5 °C – to je u dvoupolohové regulace normální.
+- **Třípolohový** – tři stavy: topení / vypnuto / chlazení, nebo motor vpřed / stop / vzad.
 
 ## Spojité regulátory
-| Složka | Zásah | Vlastnosti |
-|---|---|---|
-| **P (proporcionální)** | úměrný velikosti odchylky | rychlá reakce, úměrná odchylce; **trvalá odchylka** u statických soustav; velké K_P → kmitání |
-| **I (integrační)** | u ~ součet odchylky v čase | **odstraní trvalou odchylku**; pomalejší, zvyšuje sklon ke kmitání, **wind-up** |
-| **D (derivační)** | u ~ rychlost změny odchylky | „předvídá“, tlumí překmity, zrychluje; citlivý na šum, **nikdy samostatně** |
+Spojitý regulátor mění akční veličinu **plynule** (ventil otevře na 37 %, kotel jede na 60 %). Skládá se ze tří složek, každá reaguje na něco jiného:
+
+| Složka | Na co reaguje | Jednoduše | Vlastnosti |
+|---|---|---|---|
+| **P (proporcionální)** | **současná** velikost odchylky | „čím větší chyba, tím silnější zásah“ (u = K_P · e) | rychlá reakce; u statických soustav zůstane **trvalá odchylka**; příliš velké zesílení K_P → kmitání |
+| **I (integrační)** | **minulost** – součet odchylek v čase | „chyba trvá dlouho, tak přidávám dál“ | **odstraní trvalou odchylku**; je pomalejší a zvyšuje sklon ke kmitání; hrozí **wind-up** |
+| **D (derivační)** | **budoucnost** – jak rychle se odchylka mění | „blížím se k cíli rychle, tak už brzdím“ | tlumí překmity a zrychluje ustálení; zesiluje šum snímače, proto se **nikdy nepoužívá samostatně** |
+
+- **Zesílení (K_P, K_I, K_D)** – konstanty regulátoru, které určují, jak silně jednotlivé složky zasahují. Jejich nastavení se říká **seřízení regulátoru**.
+- **Trvalá (ustálená) regulační odchylka** – rozdíl, který zůstane i po uklidnění. Samotný P regulátor potřebuje nějakou odchylku, aby vůbec dával nenulový zásah (při e = 0 by topení vypnul), proto se na žádanou hodnotu nikdy úplně nedostane.
+- **Wind-up** – když je akční člen už na maximu (ventil otevřený naplno) a odchylka trvá, I složka dál „nasčítává“ obrovskou hodnotu. Až se odchylka otočí, trvá dlouho, než se to „odčítá“ → velký překmit. Řeší se **anti-wind-up** (zastavení integrace na mezi).
 
 ### Kombinace
 | Regulátor | Použití |
@@ -1654,11 +1685,12 @@ e_minule = e;
 - **D**: když rychlost rychle roste, regulátor plyn předem ubere, aby auto nepřejelo na 95 km/h (tlumí překmit).
 
 ## Kvalita regulace – přechodový děj
-Hodnotí se odezva regulované veličiny na skokovou změnu žádané hodnoty:
-- **Doba regulace** – za jak dlouho se ustálí (v pásmu ±2–5 %)
-- **Překmit** – o kolik přesáhne žádanou hodnotu (%)
-- **Trvalá regulační odchylka** – rozdíl po ustálení
-- **Doba náběhu**, počet kmitů
+**Přechodový děj** je to, co se děje mezi změnou (např. přenastavení termostatu) a novým ustáleným stavem. Kvalitu regulace hodnotíme podle něj:
+- **Doba náběhu** – za jak dlouho regulovaná veličina poprvé doroste k žádané hodnotě
+- **Překmit** – o kolik žádanou hodnotu „přestřelí“, v procentech (chci 22 °C, místnost se vyhřeje na 23 °C)
+- **Doba regulace (ustálení)** – za jak dlouho se veličina uklidní v toleranci kolem žádané hodnoty (obvykle ±2–5 %)
+- **Trvalá regulační odchylka** – rozdíl, který zůstane po ustálení
+- **Počet kmitů** – kolikrát veličina přejde přes žádanou hodnotu, než se uklidní
 
 ~~~text
   y │      překmit
@@ -1678,22 +1710,24 @@ Při skokové změně žádané hodnoty (např. termostat z 20 na 22 °C) sleduj
 Dobrý regulátor je **rychlý, s malým nebo žádným překmitem a bez trvalé odchylky** – tyto požadavky jdou často proti sobě a nastavení je kompromis.
 
 ## Stabilita
-**Stabilní systém** se po vychýlení (poruše, změně w) vrátí do ustáleného stavu.
-| Stav | Chování |
-|---|---|
-| **Stabilní (aperiodický)** | ustálí se bez překmitu – pomaleji |
-| **Stabilní (tlumené kmity)** | překmitne, kmity postupně zanikají – běžně optimální |
-| **Na mezi stability** | **netlumené kmity** stálé amplitudy |
-| **Nestabilní** | kmity nebo výstup **rostou** nade všechny meze |
+**Stabilní systém** se po vychýlení (poruše nebo změně žádané hodnoty) sám vrátí do klidu, do **ustáleného stavu**. Nestabilní systém se místo toho rozkmitá nebo „uteče“ – regulace pak nejen nepomáhá, ale škodí.
 
-- Příčiny nestability: **příliš velké zesílení**, velké **dopravní zpoždění**, příliš silná I složka
+| Stav | Chování | Příklad (sprcha) |
+|---|---|---|
+| **Stabilní, aperiodický** | ustálí se plynule **bez překmitu**, ale pomaleji (aperiodický = bez kmitů) | kohoutkem točím opatrně, voda se pomalu ohřeje přesně na správnou teplotu |
+| **Stabilní, tlumené kmity** | jednou dvakrát překmitne, kmity rychle **zanikají** – v praxi nejčastější kompromis | voda je chvíli moc teplá, pak trochu studená, pak správná |
+| **Na mezi stability** | kmitá **pořád stejně** (netlumené kmity stálé amplitudy) | voda je pořád střídavě horká a studená |
+| **Nestabilní** | kmity nebo výstup se **zvětšují** nade všechny meze | točím čím dál prudčeji, výkyvy jsou stále větší |
+
+- Příčiny nestability: **příliš velké zesílení** (regulátor zasahuje moc prudce), velké **dopravní zpoždění** (regulátor reaguje na starou informaci), příliš silná I složka
 - Stabilitu lze ověřit zkouškou – změnou žádané hodnoty nebo vyvolanou poruchou – a sledováním průběhu; prakticky se regulátor nastavuje s **rezervou**, aby kmitání nehrozilo ani při změně podmínek.
 
 ## Nastavení (seřízení) regulátoru
-- **Ziegler–Nichols** – zesílení P složky se zvyšuje, až regulace začne trvale kmitat (mez stability); podle tohoto zesílení a doby kmitu se z tabulky nastaví konstanty
-- Metoda podle přechodové charakteristiky soustavy
-- **Experimentálně** – nejdřív P, pak přidat I k odstranění odchylky, D na tlumení
-- **Autotuning** – moderní regulátory a PLC (blok PID_Compact) nastavují konstanty samy
+Seřídit regulátor znamená najít vhodné konstanty K_P, K_I, K_D pro konkrétní soustavu.
+- **Ziegler–Nichols** – I a D se vypnou a zesílení P se zvyšuje, dokud regulace nezačne trvale kmitat (**mez stability**). Z tohoto **kritického zesílení** a doby jednoho kmitu se podle tabulky spočítají konstanty P, I a D.
+- **Podle přechodové charakteristiky** – na soustavu se pustí skok, z grafu odezvy se odečte zesílení, časová konstanta a zpoždění, a z nich se konstanty vypočítají.
+- **Experimentálně** – nejdřív se nastaví P (rychlost bez kmitání), pak se přidá I (odstraní trvalou odchylku), nakonec D (utlumí překmit).
+- **Autotuning** – regulátor nebo PLC (blok PID_Compact u Siemens) si soustavu sám „osahá“ zkušebním zásahem a konstanty nastaví automaticky.
 
 ## Příklady regulace
 - **Teplota** – termostat (dvoupolohový), kotel s ekvitermní regulací (PI), hotend 3D tiskárny (PID)
@@ -1706,7 +1740,7 @@ Dobrý regulátor je **rychlý, s malým nebo žádným překmitem a bez trvalé
 - **Kompaktní (panelový) regulátor** – samostatný přístroj s displejem, vstupem pro čidlo (Pt100, termočlánek) a výstupem (relé, SSR, 4–20 mA); pece, sušárny, vstřikovací lisy.
 - **PLC** – regulace jako funkční blok (např. PID_Compact u Siemens) s autotuningem, často desítky regulačních smyček v jednom PLC.
 - **Mikrořadič** – PID v programu (3D tiskárna, dron, robot balancující na dvou kolech).
-- **Ekvitermní regulace** vytápění – kotel nastavuje teplotu vody podle **venkovní teploty**, prostorový termostat pak dolaďuje (kombinace řízení a regulace).
+- **Ekvitermní regulace** vytápění – kotel nastavuje teplotu vody v radiátorech podle **venkovní teploty** (čím větší mráz, tím teplejší voda), prostorový termostat pak dolaďuje. Část podle venkovní teploty je ovládání (místnost neměří), termostat je regulace – jde tedy o kombinaci obojího.
 - **Klimatizace serveroven** – regulace teploty a vlhkosti, otáčky ventilátorů řízené měničem.
 
 ## Typické chyby a problémy regulace
