@@ -2812,6 +2812,8 @@ Bit je uložen jako **náboj v malém kondenzátoru** – nabitý = 1, vybitý =
 - Při spuštění programu se jeho soubory **načtou z disku do RAM** a teprve tam s nimi pracuje procesor. Proto pomalý disk znamená pomalý start systému i aplikací, i když je procesor výkonný.
 - Různá média se hodí na různé úkoly: SSD pro systém a programy, HDD pro velké objemy dat, páska pro archivy, cloud pro sdílení a zálohu mimo budovu.
 
+> **Analogie:** RAM je pracovní stůl – rychle se na něm pracuje, ale večer se uklidí (vypnutí). Vnější paměť je knihovna nebo skříň: věci v ní zůstanou, ale než se s nimi dá pracovat, je nutné je přinést na stůl.
+
 ### Vnitřní × vnější paměť
 | Vlastnost | Vnitřní (registry, cache, RAM) | Vnější (SSD, HDD, páska, optika) |
 |---|---|---|
@@ -2834,7 +2836,8 @@ Bit je uložen jako **náboj v malém kondenzátoru** – nabitý = 1, vybitý =
 - **Přenosová rychlost** – sekvenční čtení/zápis (MB/s)
 - **Přístupová doba** a **IOPS** (náhodné operace za sekundu)
 - **Rozhraní** – SATA, NVMe (PCIe), USB, Thunderbolt
-- **Spolehlivost** – **MTBF**, **TBW** (zapsaná data za životnost SSD)
+- **Spolehlivost** – **MTBF** (Mean Time Between Failures – statistická střední doba mezi poruchami, např. 1 milion hodin; neznamená, že konkrétní disk vydrží tak dlouho, ale vyjadřuje poruchovost velkého množství kusů), **TBW** (Terabytes Written – kolik dat lze na SSD celkem zapsat během záruky)
+- **IOPS** (Input/Output Operations Per Second) – kolik malých čtení nebo zápisů zvládne médium za sekundu
 - Cena za GB, spotřeba, odolnost, rozměry
 
 ### Jak číst parametry v praxi
@@ -2854,7 +2857,8 @@ Data jsou zapsána jako **pity (prohlubně) a landy (plošky)** ve spirálové s
 | **DVD** | **4,7 GB** (dvouvrstvé 8,5 GB) | 650 nm (červený) | 1,385 MB/s |
 | **Blu-ray** | **25 GB** na vrstvu (50–128 GB) | **405 nm (modrofialový)** | 4,5 MB/s |
 
-- Kratší vlnová délka → menší stopa → **větší hustota záznamu**
+- Kratší vlnová délka → menší stopa → **větší hustota záznamu** (jako psaní tenčí tužkou – na stejný papír se vejde víc písmen)
+- **Barvivo (R)** – laser při zápisu barvivo v místě „spálí“, takže tam odráží jinak; je to nevratné. **Fázová změna (RW)** – materiál se laserem přepíná mezi krystalickým (lesklým) a amorfním (matným) stavem, a proto jde přepsat.
 - Typy: **ROM** (lisované), **R** (jednou zapisovatelné), **RW / RE** (přepisovatelné)
 - Životnost záznamu: běžné R desítky let, **M-Disc** až stovky let
 
@@ -2867,8 +2871,9 @@ Data jsou zapsána jako **pity (prohlubně) a landy (plošky)** ve spirálové s
 - Dnes se optické mechaniky do PC téměř nemontují – software se stahuje, filmy se streamují. Optika přežívá u herních konzolí, archivace (M-Disc) a ve starších systémech.
 
 ## Polovodičové paměti (Flash)
-- Buňka s **plovoucím hradlem** nebo **charge trap** uchovává náboj
+- Buňka s **plovoucím hradlem** nebo **charge trap** uchovává náboj – je to tranzistor s malou izolovanou „kapsou“, do které se při zápisu uzavřou elektrony; podle množství uzavřeného náboje tranzistor vede nebo nevede, a to se přečte jako 0 nebo 1. Díky izolaci náboj vydrží i bez napájení.
 - Typy buněk: **SLC** (1 bit), **MLC** (2), **TLC** (3), **QLC** (4 bity na buňku) → s více bity roste kapacita, klesá rychlost a životnost
+  - Více bitů v buňce znamená rozlišovat víc úrovní náboje (QLC 16 úrovní). Úrovně jsou blíž u sebe, takže zápis musí být přesnější (pomalejší) a menší opotřebení už vede k chybě.
 - **3D NAND** – buňky naskládané ve stovkách vrstev nad sebou
 - **USB flash disk** – USB 2.0 / 3.x, levné řadiče
 - **Paměťové karty**:
@@ -2891,7 +2896,8 @@ Při zápisu se do buňky „protlačí“ elektrony přes tenkou izolační vrs
 
 ## Magnetické pásky
 - **LTO** (Linear Tape-Open) – LTO-9: **18 TB** nativně (45 TB komprimovaně), LTO-10 větší
-- **Sekvenční přístup** – pomalé hledání, ale vysoká rychlost při zápisu celku
+- **Sekvenční přístup** – pomalé hledání, ale vysoká rychlost při zápisu celku (jako u kazety – pro poslední písničku je nutné přetočit celou pásku)
+- **Offline** znamená, že vyjmutá páska leží ve skříni bez spojení s počítačem – **ransomware** (vyděračský software, který zašifruje data) se k ní nedostane.
 - **Nejnižší cena za TB**, životnost 30 let, **offline uložení** (ochrana proti ransomwaru)
 - Použití: **archivace a zálohování** v datových centrech – pravidlo **3-2-1** (PSS 25)
 
@@ -2914,6 +2920,8 @@ Při zápisu se do buňky „protlačí“ elektrony přes tenkou izolační vrs
 | **ext4, Btrfs, XFS** | Linux | žurnálování; Btrfs snapshoty |
 | **APFS** | macOS | optimalizace pro SSD |
 
+- **Souborový systém** je „obsah a katalog knihovny“ – určuje, jak jsou na disku uložené soubory, složky, jejich názvy, velikosti a oprávnění, a kde přesně leží jejich data.
+- **Žurnál** – souborový systém si nejdřív zapíše, co se chystá změnit; když vypadne proud uprostřed zápisu, po startu podle žurnálu dokončí nebo vrátí změnu a disk zůstane konzistentní.
 - **Oddíly**: tabulka **MBR** (max 2 TB) nebo **GPT** (UEFI)
 - **Formátování** – rychlé (nová struktura) × úplné (kontrola sektorů / přepis)
 
@@ -2926,6 +2934,7 @@ Při zápisu se do buňky „protlačí“ elektrony přes tenkou izolační vrs
 ## Cloud a síťová úložiště
 - **NAS, SAN, iSCSI** – viz PSS 18
 - **Cloud** – OneDrive, Google Drive, Dropbox, S3; synchronizace × záloha
+- **Synchronizace není záloha**: když se soubor v počítači smaže nebo ho zašifruje ransomware, synchronizace změnu věrně přenese i do cloudu. Záloha naopak uchovává starší verze odděleně.
 - Výhoda: dostupnost a sdílení; nevýhoda: závislost na připojení, ochrana osobních údajů
 
 ## Volba média podle účelu
@@ -2965,6 +2974,8 @@ Při zápisu se do buňky „protlačí“ elektrony přes tenkou izolační vrs
 - Na disku jsou **všechna data uživatele** – porucha disku bez zálohy znamená jejich ztrátu.
 - HDD a SSD pracují na úplně jiném principu, a proto se jinak chovají, jinak se o ně pečuje a jinak se z nich mažou data.
 
+> **Analogie:** HDD je jako gramofon – deska (plotna) se točí a přenoska (hlava) se musí fyzicky přesunout na správné místo, což trvá. SSD je jako obrovská skříň se šuplíky, kde se do kteréhokoli šuplíku sáhne elektronicky okamžitě.
+
 ## Konstrukce HDD
 ![Otevřený pevný disk: plotna a čtecí hlava na raménku](img/spi/20-hdd.jpg)
 : Otevřený 2,5" disk z notebooku: velká lesklá **plotna** s magnetickou vrstvou, uprostřed osa motoru a vpravo **raménko** s čtecí a zápisovou hlavou, které je zrovna zaparkované mimo plotnu. Při práci hlava letí těsně nad povrchem na vzduchovém polštáři a raménko ji přesouvá mezi stopami. Prach nebo náraz může hlavu i plotnu poškodit, proto je disk normálně uzavřený.
@@ -2977,6 +2988,9 @@ Při zápisu se do buňky „protlačí“ elektrony přes tenkou izolační vrs
 | **Raménko a aktuátor** | vychyluje hlavy nad stopy (vystavovací cívka) |
 | **Elektronika (PCB)** | řadič, cache (64–512 MB), rozhraní SATA/SAS |
 | Hermetické pouzdro | u velkých disků **plněno heliem** (méně tření, víc ploten) |
+
+- Hlava letí nad plotnou ve vzdálenosti několika nanometrů – kdyby byla hlava velká jako letadlo, letěla by necelý centimetr nad zemí rychlostí stovek km/h. I zrnko prachu je pro ni balvan.
+- **Parkování hlav** – při vypnutí se hlavy odsunou mimo plotny na plastovou rampu, aby se plotny při rozjezdu ani otřesu nedotkly.
 
 ### Jak HDD čte a zapisuje
 1. Motor roztočí plotny na pracovní otáčky.
@@ -2993,11 +3007,11 @@ Hlava se nesmí dotknout plotny – náraz za chodu může způsobit **havárii 
 - **Cylindr** – stejné stopy na všech plotnách nad sebou
 - **Cluster (alokační jednotka)** – skupina sektorů, se kterou pracuje souborový systém
 - Adresování **LBA** (Logical Block Addressing) – sektory očíslované lineárně (dříve CHS)
-- **Fragmentace** – části souboru roztroušené po disku → zpomalení; řeší **defragmentace** (jen HDD!)
+- **Fragmentace** – části souboru roztroušené po disku → zpomalení; řeší **defragmentace** (jen HDD!). Hlava musí pro jeden soubor přeskakovat na různá místa plotny; defragmentace přeskládá části souboru za sebe.
 
 ### Technologie záznamu
 - **CMR/PMR** – kolmý záznam, standardní
-- **SMR** – překrývající se stopy (vyšší kapacita, pomalý přepis – nevhodné do RAID)
+- **SMR** – překrývající se stopy (vyšší kapacita, pomalý přepis – nevhodné do RAID). Stopy se překrývají jako tašky na střeše; při přepisu jedné stopy je nutné přepsat i sousední, proto je zápis pomalý.
 - **HAMR / MAMR** – zápis s ohřevem laserem / mikrovlnami → 30 TB+
 
 ### Rychlost HDD
@@ -3017,8 +3031,8 @@ Hlava se nesmí dotknout plotny – náraz za chodu může způsobit **havárii 
 
 ### Princip a správa SSD
 - Zápis po **stránkách** (4–16 kB), mazání jen po celých **blocích** (stovky stránek)
-- **Wear leveling** – rovnoměrné rozložení zápisů, aby se buňky opotřebovávaly stejně
-- **TRIM** – OS informuje SSD o smazaných blocích → udržuje výkon
+- **Wear leveling** – rovnoměrné rozložení zápisů, aby se buňky opotřebovávaly stejně (jako střídání pneumatik na autě, aby se nesjela jen jedna)
+- **TRIM** – OS informuje SSD o smazaných blocích → udržuje výkon. Bez TRIM by disk nevěděl, že data smazaného souboru už nejsou potřeba, a při úklidu by je zbytečně přesouval.
 - **Garbage collection** – řadič na pozadí uvolňuje bloky
 - **Over-provisioning** – rezervní kapacita pro výměnu opotřebených buněk
 - **Životnost** udávána v **TBW** (např. 600 TBW na 1 TB) nebo DWPD
@@ -3041,6 +3055,7 @@ Hlava se nesmí dotknout plotny – náraz za chodu může způsobit **havárii 
 | Serverové HDD | **SAS** | ~280 MB/s | datová centra |
 
 - **NVMe** – protokol navržený pro Flash: tisíce front, malá latence (oproti **AHCI** pro HDD)
+- **Rozhraní × protokol × formát**: M.2 je jen **tvar a konektor** modulu; po něm může vést rozhraní **SATA** (pomalejší) nebo **PCIe** a nad PCIe běží protokol **NVMe**. Proto dva stejně vypadající M.2 disky mohou mít rychlost 550 MB/s i 7000 MB/s.
 
 ### Na co si dát pozor při koupi a montáži
 - Slot **M.2** může podporovat jen SATA, jen NVMe nebo obojí – ověřit v manuálu desky. Odlišit se dají i podle zářezů (klíč **M** u NVMe, **B+M** u SATA).
@@ -3091,6 +3106,7 @@ Výsledek: start systému z minuty na několik sekund.
 
 ## Spolehlivost a diagnostika
 - **S.M.A.R.T.** – vnitřní monitorování stavu (realokované sektory, teplota, hodiny provozu, opotřebení SSD); nástroje CrystalDiskInfo, smartctl
+  - **Realokovaný sektor** – vadný sektor, který disk sám nahradil rezervním; rostoucí počet je varování, že disk dosluhuje a je čas zálohovat a vyměnit ho.
 - **MTBF** (střední doba mezi poruchami), AFR (roční poruchovost)
 - Typické poruchy HDD: **vadné sektory**, havárie hlav, motor; SSD: selhání řadiče, opotřebení
 - Ochrana: **RAID** (PSS 18) a hlavně **zálohy** – RAID není záloha!
@@ -3098,6 +3114,7 @@ Výsledek: start systému z minuty na několik sekund.
 ## Bezpečné mazání a šifrování
 - Prosté smazání / formátování **data neodstraní** – lze obnovit
 - HDD: **přepis** (nástroje shred, DBAN); SSD: **Secure Erase** příkazem řadiče, **kryptografické mazání**
+  - U SSD přepis souboru nestačí – řadič zapíše nová data jinam a stará mohou zůstat v neplatných blocích. **Kryptografické mazání**: disk data stále šifruje a při mazání jen zničí klíč, čímž se celý obsah stane nečitelným.
 - **Fyzická likvidace** – drcení (citlivá data)
 - **Šifrování disku**: **BitLocker** (Windows), **LUKS** (Linux), FileVault (macOS), samošifrovací disky (SED)
 
@@ -3130,6 +3147,13 @@ Při výměně HDD za SSD se systém **naklonuje** (Clonezilla, Macrium Reflect,
 | Vhodné úlohy | logika programu, OS, větvení | paralelní výpočty – pixely, matice, AI |
 | Přirovnání | několik profesorů | tisíce žáků počítajících jednoduché příklady |
 
+### Základní pojmy
+- **Pixel** – jeden bod obrazu se svou barvou; **rozlišení** = počet pixelů (Full HD 1920 × 1080, 4K 3840 × 2160).
+- **FPS** (frames per second) – kolik snímků za sekundu karta vytvoří; plynulý pohyb začíná kolem 60 FPS.
+- **VRAM** – paměť přímo na grafické kartě; jsou v ní textury (obrázky povrchů), 3D modely a hotové snímky.
+- **Framebuffer** – část VRAM, kde leží hotový snímek připravený k odeslání na monitor.
+- **Ovladač (driver)** – program, který překládá požadavky hry a systému do „jazyka“ konkrétní grafické karty.
+
 ## Integrovaná vs. dedikovaná grafika
 | | **Integrovaná (iGPU)** | **Dedikovaná (dGPU)** |
 |---|---|---|
@@ -3159,16 +3183,21 @@ Při výměně HDD za SSD se systém **naklonuje** (Clonezilla, Macrium Reflect,
 | **BIOS karty** | firmware GPU |
 
 ## Grafický řetězec (rendering pipeline)
+> **Analogie:** Vykreslení snímku připomíná výrobu fotky z makety: nejdřív se rozestaví modely a kamera (vrcholy, perspektiva), pak se scéna „vyfotí“ do mřížky bodů (rasterizace), každý bod se vybarví podle materiálu a světla (pixel shader) a nakonec se dořeší, co je vpředu a co schované za tím (Z-buffer).
+
 1. **Aplikace** (hra) posílá přes **API** a ovladač data scény – vrcholy, textury, příkazy
 2. **Vertex shader** – transformace vrcholů 3D modelů (pozice, kamera, perspektiva)
 3. **Geometrie / teselace** – zjemnění sítě trojúhelníků
 4. **Rasterizace** – převod trojúhelníků na **pixely (fragmenty)**
 5. **Pixel (fragment) shader** – barva pixelu: **textury, osvětlení, stíny**
 6. **ROP** – hloubkový test (Z-buffer), průhlednost, **antialiasing** → zápis do **framebufferu**
+   - **Shader** = malý program, který GPU spouští pro každý vrchol nebo pixel zvlášť – proto se hodí tisíce jader.
+   - **Z-buffer** si u každého pixelu pamatuje vzdálenost od kamery, aby bližší objekt překryl vzdálenější.
+   - **Antialiasing** vyhlazuje „zubaté“ šikmé hrany smícháním barev na okraji.
 7. Výstup na monitor
 
 ### Moderní technologie
-- **Ray tracing** – fyzikálně přesné **sledování paprsků** (odrazy, stíny, globální osvětlení); jednotky **RT cores**
+- **Ray tracing** – fyzikálně přesné **sledování paprsků** (odrazy, stíny, globální osvětlení); jednotky **RT cores**. Pro každý pixel se „vystřelí“ paprsek z kamery a sleduje se, od čeho se odrazí a odkud na místo dopadá světlo – výsledek je realistický, ale výpočetně velmi náročný.
 - **Upscaling** – hra se vykreslí v nižším rozlišení a dopočítá – **NVIDIA DLSS** a Intel XeSS (AI), **AMD FSR** (do verze 3 bez AI, FSR 4 s AI)
 - **Generování snímků (Frame Generation)** – vkládání dopočítaných mezisnímků (DLSS pomocí AI, FSR 3 bez AI)
 - **Tensor cores** – akcelerace maticových výpočtů (AI)
@@ -3186,8 +3215,11 @@ Hra pošle grafické kartě seznam objektů (postava, budovy, terén) složenýc
 | **Metal** | Apple |
 | **CUDA** (NVIDIA), **OpenCL**, ROCm (AMD) | **výpočty na GPU (GPGPU)** |
 
+- **API** (Application Programming Interface) – jednotné rozhraní, přes které hra řekne „nakresli tento trojúhelník s touto texturou“, aniž by musela znát konkrétní kartu. Ovladač výrobce pak požadavek převede pro svůj čip.
+- **GPGPU** – použití grafického čipu pro obecné výpočty mimo grafiku.
+
 ## Parametry grafické karty
-- **Výkon GPU** – počet jader (shaderů), **frekvence**, výkon v **TFLOPS**
+- **Výkon GPU** – počet jader (shaderů), **frekvence**, výkon v **TFLOPS** (biliony operací s desetinnými čísly za sekundu; jako orientační číslo, karty různých výrobců a generací se jím nedají přesně srovnat)
 - **Velikost VRAM** – 8 GB minimum pro hry, 12–16 GB pro 1440p/4K, 24–32 GB pro AI
 - **Propustnost paměti** – kolik dat stihne GPU přečíst z VRAM za sekundu; roste se **šířkou sběrnice** a **rychlostí pamětí** (stovky GB/s až přes 1 TB/s)
 - **TGP / TBP** – spotřeba celé karty → dimenzování zdroje
@@ -3282,11 +3314,16 @@ Hra pošle grafické kartě seznam objektů (postava, budovy, terén) složenýc
 : Červená křivka je původní analogový signál. Svislé čáry jsou **okamžiky vzorkování** (vzorkovací frekvence), modré body jsou naměřené vzorky. Svislá osa má 16 úrovní 0–15, tedy **4bitové kvantování**: každý vzorek se zaokrouhlí na nejbližší úroveň a uloží jako číslo. Čím víc úrovní (16 bitů = 65 536) a vzorků za sekundu, tím věrnější zvuk.
 
 - **Zvuk** = mechanické vlnění vzduchu; člověk slyší **20 Hz – 20 kHz**
+- **Frekvence** určuje výšku tónu (basy desítky Hz, výšky tisíce Hz), **amplituda** hlasitost. Hlasitost se udává v **decibelech (dB)** – logaritmická stupnice, +10 dB vnímáme zhruba jako dvojnásobnou hlasitost.
+- **Analogový** signál se mění plynule (napětí z mikrofonu přesně kopíruje tlak vzduchu), **digitální** je řada čísel naměřených v jednotlivých okamžicích.
+
+> **Analogie:** Digitalizace zvuku je jako natáčení filmu: kamera nezachytí pohyb plynule, ale nafotí 24 snímků za sekundu, a když se rychle promítnou, vypadá to plynule. Vzorkovací frekvence je „počet snímků“ zvuku za sekundu (44 100), bitová hloubka určuje, jak jemně se změří hodnota v každém snímku.
 - **Digitalizace** (pulzně kódová modulace, **PCM**):
   1. **Vzorkování** – hodnota signálu se měří v pravidelných intervalech (vzorkovací frekvence)
   2. **Kvantování** – každý vzorek se zaokrouhlí na jednu z 2ⁿ úrovní (bitová hloubka)
   3. **Kódování** – zápis vzorků jako binárních čísel
 - **Shannonův–Nyquistův teorém**: vzorkovací frekvence musí být **větší než dvojnásobek** nejvyšší frekvence signálu → **44,1 kHz** zachytí až 22 kHz; jinak vzniká **aliasing**
+  - **Aliasing** – příliš vysoký tón, který se vzorkuje málo často, se po převodu ozve jako jiný, nižší (falešný) tón. Stejný jev je vidět ve filmu, kde se kola rozjíždějícího se auta zdánlivě točí pozpátku. Proto je před A/D převodníkem filtr, který příliš vysoké frekvence odstraní.
 
 | Parametr | CD | Studio / video | Hi-Res |
 |---|---|---|---|
@@ -3306,7 +3343,7 @@ Hra pošle grafické kartě seznam objektů (postava, budovy, terén) složenýc
 |---|---|
 | **A/D převodník (ADC)** | analogový signál z mikrofonu/linky → digitální |
 | **D/A převodník (DAC)** | digitální → analogový pro reproduktory / sluchátka |
-| **DSP** (signálový procesor) | efekty, ekvalizér, prostorový zvuk, potlačení šumu |
+| **DSP** (signálový procesor) | efekty, ekvalizér, prostorový zvuk, potlačení šumu (čip specializovaný na rychlé matematické úpravy signálu) |
 | **Zesilovač** | **sluchátkový** zesilovač, předzesilovač mikrofonu |
 | **Kodek** | integrovaný čip s ADC + DAC (Realtek ALC) |
 | **Rozhraní** | k počítači – PCIe, USB, HD Audio (na desce) |
@@ -3344,11 +3381,13 @@ Hra pošle grafické kartě seznam objektů (postava, budovy, terén) složenýc
 | **TRRS jack 3,5 mm** | 4 kontakty | headset (sluchátka + mikrofon) |
 
 ## Parametry kvality
-- **SNR** (odstup signálu od šumu) – dB, čím víc, tím lépe (> 100 dB kvalitní)
+- **SNR** (odstup signálu od šumu) – dB, čím víc, tím lépe (> 100 dB kvalitní); udává, o kolik je užitečný zvuk silnější než šum, který karta přidává sama
 - **THD+N** (harmonické zkreslení + šum) – %, čím méně, tím lépe
 - **Frekvenční rozsah** – 20 Hz – 20 kHz s minimálním zvlněním
 - **Dynamický rozsah**, přeslech mezi kanály
-- **Latence** – zpoždění mezi vstupem a výstupem (důležité pro nahrávání – ovladače **ASIO**)
+- **Latence** – zpoždění mezi vstupem a výstupem (důležité pro nahrávání – ovladače **ASIO**). Zpěvák, který se slyší ve sluchátkách se zpožděním 50 ms, začne být rozhozený; ASIO obchází část zvukového systému Windows a zpoždění snižuje na jednotky ms.
+- **Symetrické (balanced) vedení** u XLR – signál jde dvěma vodiči v opačné fázi; rušení se do obou naindukuje stejně a na vstupu se odečte. Proto lze vést mikrofonní kabel desítky metrů bez brumu.
+- **Phantomové napájení 48 V** – napětí posílané po mikrofonním kabelu; potřebují ho kondenzátorové mikrofony, které mají uvnitř elektroniku.
 - **Výstupní impedance** a výkon pro sluchátka (vysokoimpedanční sluchátka potřebují zesilovač)
 
 ## Prostorový zvuk
@@ -3365,6 +3404,9 @@ Hra pošle grafické kartě seznam objektů (postava, budovy, terén) složenýc
 | **AAC, Opus, Ogg Vorbis** | ztrátová | streamování, lepší kvalita při stejném toku |
 
 **Ztrátová komprese** odstraní složky, které člověk neslyší (maskování), **bezeztrátová** zachová původní data.
+
+- **Maskování** – hlasitý zvuk „přehluší“ tišší zvuk o podobné frekvenci, který znějí současně nebo těsně po něm; ucho ho stejně nevnímá, takže ho kodér nemusí ukládat. Na tomto **psychoakustickém modelu** stojí MP3 i AAC.
+- **Bezeztrátová** komprese funguje jako ZIP – po rozbalení jsou data bit po bitu stejná jako originál, jen se ušetří méně místa.
 
 ## Historie zvuku v PC
 - **1981** – IBM PC měl jen **PC speaker** (jednoduché pípání).
@@ -3441,9 +3483,10 @@ Mikrofon s konektorem XLR se připojí do externího **USB audio rozhraní**, kt
 ~~~text
 [podsvícení LED] → [polarizátor] → [tekuté krystaly + TFT tranzistory] → [barevné filtry RGB] → [polarizátor] → oko
 ~~~
+- **Polarizace** – světlo kmitá v různých směrech; polarizační filtr propustí jen kmity v jednom směru (podobně jako plot ze svislých latěk propustí jen švihadlo kmitající nahoru a dolů). Dva filtry otočené o 90° světlo zastaví úplně.
 - Krystaly samy nesvítí – **natáčejí polarizaci** podle napětí → propustí víc nebo méně světla
-- Každý subpixel řídí **tranzistor TFT** (aktivní matice)
-- Podsvícení: **Edge-lit** (LED po okraji), **Direct-lit**, **Mini-LED** s **lokálním stmíváním (FALD)**
+- Každý subpixel řídí **tranzistor TFT** (aktivní matice) – tenkovrstvý tranzistor přímo na skle, který drží napětí subpixelu po celou dobu snímku; Full HD panel jich má přes 6 milionů
+- Podsvícení: **Edge-lit** (LED po okraji), **Direct-lit**, **Mini-LED** s **lokálním stmíváním (FALD)** – podsvícení je rozdělené na stovky až tisíce zón a v tmavých částech obrazu se zóny ztlumí, takže černá je tmavší
 - Černá nikdy není úplně černá – podsvícení prosvítá (**blooming**, **backlight bleeding**)
 
 ### Zjednodušeně
@@ -3456,11 +3499,15 @@ LCD funguje jako **okenice před lampou**: podsvícení svítí stále a tekuté
 | **VA** (Vertical Alignment) | střední (smazávání v tmavých scénách) | **vysoký (3000–5000:1)** | dobré barvy | střední | filmy, zakřivené monitory |
 | **IPS** (In-Plane Switching) | rychlá (moderní 1 ms) | střední (1000:1), **IPS glow** | **nejlepší barvy a úhly (178°)** | střední–vyšší | grafika, kancelář, hry |
 
+- Panely se liší tím, **jak se krystaly natáčejí**: u TN se šroubovitě zkrucují, u VA stojí svisle a sklápějí se, u IPS se otáčejí v rovině displeje. Natáčení v rovině (IPS) způsobuje, že se barvy při pohledu ze strany téměř nemění.
+- **IPS glow** – slabé světlé zabarvení rohů tmavého obrazu při pohledu z blízka nebo ze strany.
+
 ## OLED
 - Každý subpixel je samostatná organická LED → **dokonalá černá** (pixel zhasne), **nekonečný kontrast**
 - **Odezva ~0,03 ms**, široké úhly, tenké a ohebné displeje
 - Varianty: **WOLED** (LG – bílé subpixely + filtry), **QD-OLED** (Samsung – kvantové tečky, sytější barvy)
 - Nevýhody: **vypalování (burn-in)** statických prvků, nižší jas na celé ploše, cena
+  - **Burn-in** – organický materiál stárne tím rychleji, čím víc svítí. Když je na obrazovce dlouho stále stejný prvek (logo stanice, hlavní panel), jeho subpixely zestárnou víc a obrys zůstane slabě vidět. Monitory se brání posouváním obrazu o pár pixelů a údržbou panelu ve vypnutém stavu.
 - Mobily (AMOLED), televize, herní monitory
 
 ### LCD × OLED – shrnutí
@@ -3489,6 +3536,10 @@ LCD funguje jako **okenice před lampou**: podsvícení svítí stále a tekuté
 | **Pozorovací úhly** | změna obrazu při pohledu ze strany | 178° IPS |
 | Input lag | zpoždění vstupu | ms |
 
+- **cd/m² (nit)** – jednotka jasu, tedy kolik světla vyzařuje plocha; v kanceláři stačí 250–350 nitů, HDR potřebuje výrazně víc.
+- **Gamut** – „paleta“ barev, kterou monitor umí zobrazit; **sRGB** je základ pro web a kancelář, **DCI-P3** pro filmy a HDR, **Adobe RGB** pro tiskovou grafiku. Údaj „100 % sRGB“ znamená, že monitor pokryje celou tuto paletu.
+- **GtG (gray-to-gray)** – doba, za kterou pixel přejde z jednoho odstínu šedi na jiný.
+
 ### Na co parametry v praxi mají vliv
 - **Úhlopříčka a rozlišení** spolu souvisí: 27" Full HD má viditelné pixely a neostrý text, 27" QHD je ostrý. U 4K na malém monitoru je nutné **škálování** (125–150 %).
 - **Obnovovací frekvence** – kolikrát za sekundu se obraz překreslí. 144 Hz je oproti 60 Hz znát i při běžném pohybu myší, ve hrách je obraz plynulejší.
@@ -3497,8 +3548,10 @@ LCD funguje jako **okenice před lampou**: podsvícení svítí stále a tekuté
 
 ## Technologie a funkce
 - **Adaptivní synchronizace** – **G-Sync** (NVIDIA), **FreeSync** (AMD), VESA AdaptiveSync → frekvence monitoru se přizpůsobí FPS grafické karty → **bez trhání obrazu (tearing)** a zasekávání
+  - **Tearing** vzniká, když grafika pošle nový snímek v době, kdy monitor ještě vykresluje předchozí – horní část obrazu je ze starého snímku, dolní z nového a na rozhraní je vidět „trhlina“. Adaptivní synchronizace nechá monitor počkat na hotový snímek.
 - **HDR** (High Dynamic Range) – vyšší jas a kontrast; certifikace **VESA DisplayHDR 400–1400**, HDR10, Dolby Vision
 - **Flicker-free** (bez blikání PWM podsvícení), **filtr modrého světla**
+  - Levnější monitory snižují jas podsvícení rychlým blikáním (PWM, viz SPI 10); oko ho vědomě nevidí, ale může způsobovat únavu a bolest hlavy. Flicker-free monitory regulují jas plynulou změnou proudu.
 - **Kalibrace** barev (kolorimetr) – profesionální grafika
 - **Matný × lesklý** povrch
 - **Ergonomie** – nastavení výšky, náklonu, otočení (pivot), **VESA** úchyt (75/100 mm)
@@ -3521,7 +3574,7 @@ LCD funguje jako **okenice před lampou**: podsvícení svítí stále a tekuté
 | **USB-C / Thunderbolt** | DP Alt Mode | notebooky |
 
 ## Výpočet a výběr
-- Datový tok roste s rozlišením × frekvencí × barevnou hloubkou → 4K@144 Hz potřebuje HDMI 2.1 nebo DP 1.4 s DSC
+- Datový tok roste s rozlišením × frekvencí × barevnou hloubkou → 4K@144 Hz potřebuje HDMI 2.1 nebo DP 1.4 s DSC (**Display Stream Compression** – vizuálně bezeztrátová komprese obrazu v kabelu)
 - **Kancelář**: 24–27" IPS, Full HD/QHD, 60–100 Hz, ergonomický stojan
 - **Hry**: 27" QHD, 144–240 Hz, IPS/OLED, adaptivní synchronizace
 - **Grafika / foto**: IPS 4K, pokrytí Adobe RGB/DCI-P3, kalibrace, 10 bit
@@ -3590,6 +3643,8 @@ LCD funguje jako **okenice před lampou**: podsvícení svítí stále a tekuté
 - **Formát**: plná (100 %), TKL (bez numerické části), 75 %, 60 %
 - **Princip snímání**: **matice** řádků a sloupců, řadič zjistí stisknutou klávesu a pošle **scan kód**
 - **Anti-ghosting, N-key rollover** – správné rozpoznání více kláves současně
+  - **Ghosting** – při stisku tří kláves v rozích „obdélníku“ matice proud proteče oklikou a řadič uvidí i čtvrtou, nestisknutou klávesu. Klávesnice to řeší diodou u každého spínače nebo zablokováním podezřelé kombinace. **N-key rollover** = správně se rozpozná libovolný počet současně stisknutých kláves.
+- **Debouncing** – kontakt spínače při stisku několikrát „zakmitá“; řadič proto stav chvíli ověřuje, aby jeden stisk nenapsal více znaků
 - **Polling rate** – jak často posílá stav (125 Hz – 8000 Hz)
 - Ergonomické klávesnice (dělené), podsvícení
 
@@ -3614,9 +3669,9 @@ Proto stejná klávesa může napsat „z“ nebo „y“ podle nastaveného jaz
 Optický senzor pořizuje **tisíce snímků za sekundu** a z posunu textury povrchu vypočítá pohyb.
 
 ### Parametry myši
-- **DPI / CPI** – citlivost: počet bodů na palec pohybu (800–30 000)
-- **Polling rate** – frekvence hlášení PC (125 / 1000 / 8000 Hz)
-- **IPS a zrychlení** – max. rychlost sledování
+- **DPI / CPI** – citlivost: počet bodů na palec pohybu (800–30 000); při 1600 DPI se kurzor po posunu myši o 2,54 cm posune o 1600 pixelů. Vyšší DPI neznamená automaticky lepší myš – většina hráčů používá 400–1600.
+- **Polling rate** – frekvence hlášení PC (125 / 1000 / 8000 Hz); při 1000 Hz posílá myš polohu každou milisekundu
+- **IPS a zrychlení** – max. rychlost sledování (IPS zde znamená *inches per second*, tedy palce za sekundu, nesouvisí s IPS panely monitorů)
 - Hmotnost, ergonomie (pro praváky, symetrická), počet tlačítek, **kolečko** (rolování)
 - Připojení: USB kabel, **2,4 GHz přijímač** (nízká latence – hry), **Bluetooth** (bez přijímače)
 
@@ -3653,6 +3708,10 @@ Pod myší je **LED** nebo **laser**, který osvětluje povrch, a malá **kamera
 | Použití | starší průmyslové panely, terminály | **mobily, tablety, notebooky** |
 | Odolnost a citlivost | levná, méně citlivá | citlivá, kvalitní sklo |
 
+- **Kapacitní dotyk – zjednodušeně**: pod sklem je mřížka průhledných vodičů s malým elektrickým polem. Lidské tělo je vodivé, takže prst pole v místě dotyku „odsaje“ a řadič podle změny v řádcích a sloupcích spočítá polohu – i více prstů najednou. Rukavice prst izoluje, proto nefunguje.
+- **Hallova sonda** – snímač magnetického pole; v joysticku nebo klávesnici měří polohu magnetu bez kontaktu, takže se neopotřebovává (na rozdíl od potenciometru, jehož jezdec se časem otře a joystick „ujíždí“).
+- **Grafický tablet** – mřížka cívek v tabletu vysílá elektromagnetické pole, které pero bez baterie napájí a pero odpoví signálem s informací o tlaku a poloze.
+
 ## Ostatní vstupní zařízení
 - **Skener** – plochý (CCD/CIS snímač), dokumentový s podavačem (ADF), 3D skener; **OCR** převede obraz na text; rozlišení v **DPI** (300–1200)
 - **Čtečky kódů** – **čárový kód** (EAN), **QR kód**, **RFID / NFC** čipy
@@ -3663,7 +3722,7 @@ Pod myší je **LED** nebo **laser**, který osvětluje povrch, a malá **kamera
 - **Senzory** – akcelerometr, gyroskop, GPS (mobily)
 
 ## Rozhraní pro připojení
-- **USB** – třída **HID** (Human Interface Device) – funguje bez speciálních ovladačů
+- **USB** – třída **HID** (Human Interface Device) – funguje bez speciálních ovladačů. Standard přesně popisuje, jak zařízení oznámí „jsem klávesnice“ a v jakém tvaru posílá data, takže operační systém má jeden univerzální ovladač pro všechny klávesnice a myši.
 - Historicky **PS/2** (fialová klávesnice, zelená myš), sériový port
 - **Bluetooth** (HID profil), **2,4 GHz** proprietární přijímače (Logitech Unifying/Bolt)
 
@@ -3725,6 +3784,7 @@ Pod myší je **LED** nebo **laser**, který osvětluje povrch, a malá **kamera
 - **Bezdotykové (nonimpact)** – inkoustové, laserové, termální, sublimační
 - **Úhozové (impact)** – jehličkové; tisknou úderem přes pásku → umí **průpisy**
 - **Podle barev**: černobílé × barevné (**CMYK** – azurová, purpurová, žlutá, černá; subtraktivní míchání)
+- Odstíny a šedé tóny tiskárna vytváří **rastrováním** – barva je buď nanesená, nebo není, a světlejší místo vznikne z řidších teček (stejně jako novinová fotka pod lupou).
 - **Multifunkční zařízení (MFP)** – tisk + sken + kopírování (+ fax)
 
 ### RGB × CMYK
@@ -3746,6 +3806,8 @@ Pod myší je **LED** nebo **laser**, který osvětluje povrch, a malá **kamera
 Levná inkoustová tiskárna za 1 500 Kč má cartridge na ~200 stran za 500 Kč, tedy **2–3 Kč za stránku**. Laserová tiskárna za 4 000 Kč má toner na ~3 000 stran za 1 500 Kč, tedy **asi 50 haléřů za stránku**. Kdo tiskne 300 stran měsíčně, laserová tiskárna se mu vyplatí za několik měsíců. Kdo tiskne pár fotek ročně, vystačí s inkoustovou nebo tankovou – u inkoustové ale hrozí **zaschnutí trysek**, když se dlouho netiskne.
 
 ## Laserová tiskárna – fáze tisku
+> **Analogie:** Princip je podobný, jako když se nabitým balonkem přitahují papírky: válec se elektricky nabije, laser „nakreslí“ obraz změnou náboje a jemný prášek (toner) se přichytí jen tam, kam má. Pak se prášek přenese na papír a teplem se do něj zažehlí.
+
 1. **Nabití** – válec (fotoválec) se nabije
 2. **Osvit** – **laser** vybije místa podle obrazu → vznikne elektrostatický obraz
 3. **Vyvolání** – **toner** (prášek) ulpí na vybitých místech
@@ -3760,7 +3822,8 @@ Levná inkoustová tiskárna za 1 500 Kč má cartridge na ~200 stran za 500 Kč
 - **Měsíční zatížení (duty cycle)**
 - **Formát** – A4, A3; **oboustranný tisk (duplex)**
 - **Připojení** – USB, **Ethernet**, **Wi-Fi**, Wi-Fi Direct, AirPrint, cloudový tisk
-- Jazyk tiskárny: **PCL**, **PostScript**, PDF
+- Jazyk tiskárny: **PCL**, **PostScript**, PDF – popis stránky, který ovladač tiskárně posílá (kde je jaký text, písmo, obrázek); tiskárna si podle něj stránku sama „vykreslí“
+- **Tiskový server a fronta** – počítače posílají úlohy na server, ten je řadí do fronty a postupně předává tiskárně; správce vidí, kdo co tiskne, a může úlohy rušit
 - Síťová tiskárna – tiskový server, fronta, správa (PSS 9 – rezervace IP)
 
 ### Instalace síťové tiskárny – postup
@@ -3791,6 +3854,8 @@ Levná inkoustová tiskárna za 1 500 Kč má cartridge na ~200 stran za 500 Kč
 | **DMLS / SLM** | spékání kovového prášku | kovy | letectví, medicína |
 
 - Postup: **3D model (CAD, STL/3MF)** → **slicer** (PrusaSlicer, Cura) rozřeže na vrstvy → **G-code** → tisk
+  - **STL** popisuje povrch tělesa sítí trojúhelníků; **slicer** („kráječ“) model rozřeže na tenké vodorovné vrstvy a spočítá dráhu trysky; **G-code** je textový seznam příkazů typu „jeď na souřadnici X, Y rychlostí… a vytlač tolik plastu“ – stejný jazyk používají CNC frézky.
+- **Podpory** – pomocné sloupky pod převisy, protože plast nelze tisknout „do vzduchu“; po tisku se odlomí. **Výplň (infill)** – vnitřek výtisku není plný, ale vyplněný mřížkou (např. 20 %), což šetří materiál i čas.
 - Parametry: výška vrstvy (0,1–0,3 mm), výplň (infill), podpory, teplota trysky a podložky
 - Mechanika: **krokové motory** (SPI 7), řízení mikrořadičem (SPI 8)
 
@@ -3820,6 +3885,10 @@ Levná inkoustová tiskárna za 1 500 Kč má cartridge na ~200 stran za 500 Kč
 |---|---|---|
 | **LCD** | 3 LCD panely (R, G, B) | dobré barvy, levnější |
 | **DLP** | čip **DMD s mikrozrcátky**, barevný kotouč | vysoký kontrast, ostrost, efekt duhy |
+
+- **DMD** – čip s miliony mikroskopických zrcátek (jedno na pixel), která se tisíckrát za sekundu naklápějí a odrážejí světlo do objektivu nebo mimo něj. Barvy vznikají rychle se točícím barevným kotoučem; citlivější lidé mohou při pohybu očí vidět barevné záblesky (**efekt duhy**).
+- **ANSI lumen** – měřený světelný tok projektoru; do zatemněné třídy stačí ~2500 lm, do světlé místnosti 4000 lm a víc.
+- **Projekční poměr** – vzdálenost od plátna / šířka obrazu; poměr 0,5 znamená, že z 1 m vznikne obraz široký 2 m.
 | **LCoS** | tekuté krystaly na křemíku | vysoká kvalita, drahé |
 
 - Zdroj světla: výbojka (životnost ~5 000 h) × **LED** / **laser** (20 000 h+)
@@ -3829,6 +3898,7 @@ Levná inkoustová tiskárna za 1 500 Kč má cartridge na ~200 stran za 500 Kč
 ## Zvukové výstupy
 - **Reproduktory** – pasivní / aktivní (vlastní zesilovač), soustavy 2.0, 2.1, 5.1
 - **Sluchátka** – uzavřená / otevřená, **ANC** (aktivní potlačení hluku), bezdrátová Bluetooth
+  - **ANC** – mikrofony snímají okolní hluk a sluchátka k němu přehrávají stejný zvuk s opačnou fází; vlny se navzájem odečtou. Nejlépe to funguje u stálého hluku (motor letadla, vlak).
 - Princip reproduktoru: cívka v magnetickém poli rozkmitá **membránu**
 
 ## Ekologie a provoz
@@ -3857,6 +3927,8 @@ Levná inkoustová tiskárna za 1 500 Kč má cartridge na ~200 stran za 500 Kč
 - Technik IT řeší hlavně **webkamery**, **IP kamery** pro kamerové systémy, přenos a ukládání fotek a videí a **formáty souborů**.
 - Princip je stejný jako u každého snímání: světlo → elektrický signál → **A/D převod** → čísla → zpracování a komprese.
 
+> **Analogie:** Fotoaparát je podobný oku: **objektiv** je čočka, **clona** je zornice (zúží se na světle), **závěrka** je víčko, **snímač** je sítnice a **obrazový procesor** je mozek, který z vjemů složí výsledný obraz.
+
 ## Cesta obrazu
 ~~~text
 scéna → [OBJEKTIV] → [CLONA] → [ZÁVĚRKA] → [SNÍMAČ CMOS + Bayerova maska]
@@ -3879,6 +3951,8 @@ scéna → [OBJEKTIV] → [CLONA] → [ZÁVĚRKA] → [SNÍMAČ CMOS + Bayerova 
 - Pixel (fotodioda) měří jen **intenzitu** světla → barvu dodá **Bayerova maska** (filtry R-G-G-B, 50 % zelených), chybějící barvy se dopočítají (**demozaikování**)
 - **BSI** (podsvícený) a **stacked** (vrstvený) CMOS → více světla, rychlejší čtení
 - **Rolling shutter** – čtení po řádcích → deformace rychle se pohybujících objektů; **global shutter** čte vše najednou
+  - Příklad: vrtule letadla nebo projíždějící auto vyfocené mobilem vypadá zakřiveně, protože horní řádky se přečetly o několik milisekund dřív než dolní.
+- **Fotodioda** – polovodičová součástka, ve které dopadající světlo uvolní elektrony; čím víc světla, tím větší náboj se během expozice nasbírá.
 
 ### Velikost snímače
 | Formát | Rozměr | Crop faktor | Použití |
@@ -3900,6 +3974,11 @@ Jednotlivý pixel snímače měří jen **množství světla**, ne jeho barvu. P
 | **Clona (f-číslo)** – f/1,8 … f/16 | velikost otvoru → množství světla | **hloubka ostrosti**: malé f-číslo = **rozmazané pozadí** |
 | **Čas závěrky** – 1/4000 s … 30 s | doba osvitu | **pohybová neostrost**: krátký čas zmrazí pohyb, dlouhý rozmaže |
 | **ISO** – 100 … 25 600+ | **citlivost** (zesílení signálu) | vyšší ISO = **víc šumu** |
+
+> **Analogie:** Expozice je jako napouštění kbelíku vodou. **Clona** je šířka kohoutku, **čas** je doba, po kterou voda teče, a **ISO** je jako dodatečné „dolití“ – kbelík se naplní, ale přimíchá se nečistota (šum). Stejného výsledku lze dosáhnout širokým kohoutkem nakrátko nebo úzkým nadlouho.
+
+- **Hloubka ostrosti** – jak velká část scény před a za zaostřeným místem je ostrá; portréty s rozmazaným pozadím mají malou hloubku ostrosti, krajinky velkou.
+- **Šum** – náhodné barevné a jasové tečky, vzniklé zesílením slabého signálu snímače spolu s jeho elektrickým „šuměním“.
 
 - Menší f-číslo = **větší** otvor (f/2 propustí 4× víc světla než f/4)
 - **1 EV** (stupeň expozice) = dvojnásobek / polovina světla
@@ -3935,7 +4014,7 @@ Fotograf chce ostrého běžce. Zvolí **krátký čas** (1/500 s), aby pohyb ne
 | **TIFF, PNG** | bezeztrátové | tisk, archivace |
 
 - **EXIF** – metadata snímku: čas, clona, ISO, objektiv, **GPS poloha** (pozor na soukromí)
-- **Vyvážení bílé (WB)** – korekce barevné teploty světla (K)
+- **Vyvážení bílé (WB)** – korekce barevné teploty světla (K); žárovka svítí do oranžova (~2700 K), denní světlo ~5500 K, stín do modra (~7000 K). Oko si barvy přizpůsobí samo, fotoaparát musí přepočítat barvy tak, aby bílá vyšla bílá.
 
 ### JPEG × RAW v praxi
 - **JPEG** – fotoaparát fotku sám upraví (barvy, ostrost, šum) a **ztrátově zkomprimuje**. Soubor je malý a hned použitelný.
@@ -3947,6 +4026,7 @@ Fotograf chce ostrého běžce. Zvolí **krátký čas** (1/500 s), aby pohyb ne
 - **Snímková frekvence (fps)**: 24 (film), 25/30, 50/60, 120+ (zpomalené záběry)
 - **Kodeky**: **H.264 (AVC)**, **H.265 (HEVC)** – poloviční velikost, **AV1**; profesionální ProRes, RAW video
 - **Kontejnery**: MP4, MOV, MKV
+- **Kodek × kontejner**: kodek určuje, *jak* je obraz a zvuk zkomprimovaný; kontejner je „obálka“ (soubor), která obsahuje video, zvuk, titulky a metadata pohromadě. Soubor .mp4 tak může obsahovat video H.264 i H.265.
 - **Datový tok** (Mb/s), **bitová hloubka** 8/10 bit, **barevné profily** (Log pro střih)
 - Typy: videokamery, **webkamery** (USB, UVC), **IP kamery** (dohled – PoE, RTSP, NVR), akční kamery, drony
 
@@ -3979,6 +4059,7 @@ Každý snímek Full HD má přes 2 miliony pixelů, každý pixel 3 bajty barvy
 
 ## IP kamery a kamerové systémy
 - **IP kamera** posílá video po síti; napájí se přes **PoE** a jedním kabelem tak dostane data i proud.
+- **UVC** (USB Video Class) u webkamer – podobně jako HID u klávesnic: standardní třída USB, díky které webkamera funguje bez instalace ovladačů.
 - Záznam ukládá **NVR** (síťový videorekordér) na HDD – vhodné jsou disky pro nepřetržitý zápis (SPI 20).
 - Obraz se přenáší protokolem **RTSP**, kamery se často dodávají s výchozím heslem – nutné ho změnit a kamery oddělit do **vlastní VLAN** (PSS 21), aby nebyly přístupné z internetu.
 - Funkce: noční vidění (IR přisvícení), detekce pohybu, rozpoznání osob a SPZ.
