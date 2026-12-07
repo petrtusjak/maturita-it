@@ -155,13 +155,6 @@ U multimode se paprsky po různých drahách dostanou k cíli v různém čase (
 - Notebooky a telefony se připojují přes **Wi-Fi přístupové body**, které jsou napájené přes **PoE**.
 - Do internetu vede přípojka od ISP (optika nebo bezdrátový spoj) → WAN.
 
-## Typické otázky komise
-- Jaký je rozdíl mezi fyzickou a logickou topologií? (kabely vs. tok dat, příklad hub)
-- Proč se dnes nepoužívá sběrnice? (kolize, jediný bod selhání, nízká rychlost)
-- Proč je kroucená dvojlinka kroucená? (potlačení přeslechů a rušení)
-- Kdy zvolíte optiku místo metaliky? (vzdálenost nad 100 m, rušení, propojení budov, vysoká rychlost)
-- Rozdíl singlemode a multimode? (průměr jádra, zdroj světla, dosah, cena)
-
 ## Souhrn k zapamatování
 - Rozloha: **PAN < LAN < MAN < WAN**, internet = síť sítí
 - Dnes nejčastěji **rozšířená hvězda** na UTP Cat6/6a, mezi budovami a v páteři **optika**
@@ -217,7 +210,6 @@ Pomůcka (od 1. vrstvy): **„Please Do Not Throw Sausage Pizza Away“** – Ph
 - **6. Prezentační vrstva** – převádí data do společného formátu: **kódování znaků** (ASCII, UTF-8), **komprese**, **šifrování** (TLS), formáty obrázků a videa.
 - **7. Aplikační vrstva** – protokoly, které přímo využívají aplikace: web (HTTP), e-mail (SMTP, IMAP), překlad jmen (DNS), přenos souborů (FTP). Není to aplikace samotná (prohlížeč), ale její síťové rozhraní.
 
-
 ## Model TCP/IP (4 vrstvy)
 Vznikl v 70. letech na objednávku amerického ministerstva obrany (**DARPA**) pro síť **ARPANET**, předchůdce internetu. Je pojmenovaný podle dvou hlavních protokolů – **TCP** a **IP**. Na rozdíl od OSI nejdřív vznikly fungující protokoly a teprve potom model, který je popisuje. Standardy se vydávají jako dokumenty **RFC**.
 
@@ -262,7 +254,6 @@ Linka:      [ MAC hlavička | IP | TCP | DATA | FCS ]       → rámec
 Fyzická:    1011001110…                                    → bity
 ~~~
 
-
 Každá vrstva komunikuje **logicky se stejnou vrstvou** u protějšku (peer-to-peer komunikace vrstev) a **fyzicky jen se sousední vrstvou** na stejném zařízení.
 
 Cestou přes síť se mění jen část hlaviček:
@@ -306,13 +297,6 @@ Při hledání závady se postupuje po vrstvách (zdola nahoru nebo shora dolů)
 | 3 | IP adresa, maska, brána, směrování | \`ipconfig\`, \`ping\`, \`tracert\` |
 | 4 | otevřené porty, firewall | \`netstat\`, \`telnet\`/\`Test-NetConnection\` |
 | 7 | DNS, služba aplikace | \`nslookup\`, prohlížeč, logy |
-
-## Typické otázky komise
-- Na které vrstvě pracuje switch, router, hub? (2, 3, 1)
-- Jaké jsou PDU jednotlivých vrstev? (bit, rámec, paket, segment, data)
-- Proč TCP/IP nemá relační a prezentační vrstvu? (řeší je aplikace)
-- Co se mění na paketu při průchodu routerem? (MAC adresy a TTL, IP adresy zůstávají)
-- Kdy použít UDP místo TCP? (rychlost a nízká latence důležitější než spolehlivost)
 `
     },
     {
@@ -341,7 +325,6 @@ Při hledání závady se postupuje po vrstvách (zdola nahoru nebo shora dolů)
 Příklad: prohlížeč na PC 192.168.1.20 otevře spojení ze zdrojového portu 51544 na server 93.184.216.34:443. Odpověď serveru přijde zpět na port 51544, a tím systém pozná, které záložce prohlížeče patří. Díky tomu může mít jedno PC současně mnoho spojení na stejný server.
 
 TCP služby navazují spojení (3-way handshake) a ručí za doručení; UDP služby posílají krátké zprávy bez navázání spojení (DNS, DHCP, NTP) – hodí se pro jednoduché dotazy a odpovědi.
-
 
 ## Přehled standardních služeb
 | Služba | Port | Protokol | K čemu slouží |
@@ -448,13 +431,6 @@ U nešifrovaných protokolů může útočník v síti odposlechnout hesla i obs
 - **nslookup / dig** – test DNS
 - **curl -I https://server** – test webového serveru a jeho odpovědi
 - Logy služby a stav služby (\`systemctl status\`, Správce služeb ve Windows)
-
-## Typické otázky komise
-- Jaký je rozdíl mezi POP3 a IMAP?
-- Proč DNS používá UDP a kdy TCP?
-- Co je socket a jak počítač pozná, ke které aplikaci data patří?
-- Jak se liší SFTP a FTPS?
-- Proč nepoužívat Telnet a jak zjistit, které porty jsou na serveru otevřené?
 `
     },
     {
@@ -485,7 +461,6 @@ Pro komunikaci jsou potřeba všechny: jméno přeloží **DNS** na IP adresu, I
 - Typy: **unicast** (jedno zařízení), **multicast** (skupina, 01:00:5E…), **broadcast** **FF:FF:FF:FF:FF:FF** (všichni v segmentu)
 - Switch se podle zdrojových MAC adres učí, na kterém portu které zařízení je (**MAC tabulka**).
 - Zjištění: \`ipconfig /all\` (Windows), \`ip link\` (Linux), \`show mac address-table\` (switch Cisco)
-
 
 ### ARP
 **ARP** (Address Resolution Protocol) zjistí MAC adresu k známé IP adrese v lokální síti:
@@ -557,7 +532,6 @@ Typy komunikace: **unicast, broadcast, multicast** (IPv6 navíc **anycast**, nem
 3. Resolver se ptá **iterativně**: kořenového serveru („zeptej se serverů .cz“) → TLD serveru .cz („zeptej se serverů example.cz“) → **autoritativního serveru** domény, který vrátí IP adresu.
 4. Resolver odpověď uloží do **cache** na dobu **TTL** a pošle ji klientovi. Další dotaz na stejné jméno je okamžitý.
 
-
 ### Záznamy DNS
 | Záznam | Význam | Příklad |
 |---|---|---|
@@ -597,7 +571,6 @@ Jak funguje PAT – router si vede **překladovou tabulku**:
 
 Odchozímu paketu router přepíše zdrojovou adresu (a případně port) na svou veřejnou. Když přijde odpověď na port 1026, podle tabulky ji pošle zpět na 192.168.1.11.
 
-
 Výhody NAT: úspora adres, vnitřní adresy nejsou zvenku vidět. Nevýhody: porušuje princip end-to-end (zvenku se nelze připojit bez port forwardingu), komplikuje VoIP, VPN, hry a hostování serverů, režie na routeru. NAT **není firewall**, i když vedlejším efektem blokuje nevyžádaná příchozí spojení.
 
 ### Podsíťování a CIDR
@@ -622,13 +595,6 @@ Bez VLSM by všechny podsítě musely mít stejnou velikost (např. /25) a adres
 - **DHCP** s krátkou dobou zápůjčky – adresy nepřítomných zařízení se vracejí do poolu
 - **Proxy** servery – klienti přistupují do internetu přes jeden server
 - **Přechod na IPv6** – 128 bitů, prakticky neomezený počet adres; přechodové mechanismy **dual stack** (IPv4 i IPv6 současně), **tunelování** (IPv6 zabalené v IPv4) a **NAT64/DNS64** (IPv6 klient se dostane na IPv4 server)
-
-## Typické otázky komise
-- Proč potřebujeme MAC i IP adresu? (MAC – doručení v segmentu, IP – směrování mezi sítěmi)
-- Co se stane, když PC nedostane adresu z DHCP? (APIPA 169.254.x.x)
-- Spočítejte adresu sítě a broadcast pro zadanou adresu s prefixem.
-- Jaký je rozdíl mezi NAT a PAT? Je NAT bezpečnostní prvek?
-- Jak probíhá překlad jména na IP adresu a co je TTL v DNS?
 `
     },
     {
@@ -787,14 +753,6 @@ Jiné přístupy: **shora dolů** (top-down – začnu u aplikace), **rozděl a 
 4. \`ping 8.8.8.8\` – funguje? Pak spojení do internetu je v pořádku.
 5. \`ping www.google.com\` nefunguje, ale ping na IP ano → problém s **DNS** (\`nslookup\`, nastavení DNS serveru).
 6. Funguje vše, ale konkrétní web ne → \`tracert\`, firewall, proxy, problém na straně serveru.
-
-## Typické otázky komise
-- Proč je horizontální kabeláž omezena na 90 m a celý kanál na 100 m?
-- Jaký je rozdíl mezi testerem propojení a certifikačním měřením?
-- Kdy použít optiku místo metaliky v páteřní kabeláži?
-- Co znamená zkratka U/UTP, F/UTP, S/FTP?
-- Jak postupujete při hledání závady, když uživatel nemá připojení?
-- Jaký je rozdíl mezi ping a tracert a co znamená adresa 169.254.x.x?
 `
     },
     {
@@ -945,13 +903,6 @@ Proč buňky: rádiové spektrum je omezené. Kdyby celou zemi pokrýval jeden s
 - **SIM swap** – útočník přesvědčí operátora, aby vydal novou SIM na cizí číslo, a přebírá SMS kódy (proto je SMS jako druhý faktor slabší).
 - **Falešná základnová stanice (IMSI catcher)** – zachytí telefony v okolí, u 2G může odposlouchávat. 4G a 5G mají lepší ochranu (vzájemné ověření, skrytá identita v 5G).
 - Ochrana: PIN na SIM, eSIM, aplikace pro dvoufázové ověření místo SMS.
-
-## Typické otázky komise
-- Proč se pro mobilní sítě používají buňky a co je handover a roaming?
-- Jaký je rozdíl mezi Bluetooth Classic a BLE a kde se BLE používá?
-- K čemu slouží SIM karta, IMSI a IMEI?
-- Co přinesla 4G a 5G oproti GSM?
-- Proč má vyšší frekvence menší dosah a proč se 5G vysílá i na nízkých pásmech?
 `
     },
     {
@@ -1075,14 +1026,6 @@ Proč ne CSMA/CD jako v Ethernetu: rádio při vysílání „přehluší“ sam
 - **Výhody:** mobilita, žádná kabeláž (levná instalace i ve starých budovách), snadné připojení mnoha zařízení, rychlé rozšíření.
 - **Nevýhody:** sdílené médium a nižší skutečná propustnost, vyšší latence a kolísání rychlosti, rušení, omezený dosah, nutnost zabezpečení, signál zasahuje i mimo budovu.
 - Pro pevná pracoviště, servery a tiskárny je proto lepší kabel, Wi-Fi pro mobilní zařízení.
-
-## Typické otázky komise
-- Proč se v pásmu 2,4 GHz používají jen kanály 1, 6 a 11?
-- Jaký je rozdíl mezi 2,4 a 5 GHz a kdy zvolíte které?
-- Proč Wi-Fi používá CSMA/CA a co je problém skrytého uzlu?
-- Jaký je rozdíl mezi WPA2-Personal a WPA2-Enterprise?
-- Proč skrytí SSID a filtrování MAC nejsou zabezpečení?
-- Co přinesla Wi-Fi 6 (OFDMA, MU-MIMO, TWT)?
 `
     },
     {
@@ -1239,14 +1182,6 @@ Příkaz **ipv6 unicast-routing** zapne směrování IPv6 a rozesílání RA –
 - **ipconfig** / **ip -6 addr** – zobrazení adres
 - **ping -6 2001:4860:4860::8888**, **tracert -6**
 - Cisco: **ipv6 unicast-routing**, **ipv6 address 2001:db8:1::1/64**, **show ipv6 interface brief**
-
-## Typické otázky komise
-- Proč vznikla IPv6 a proč ještě nenahradila IPv4?
-- Zkraťte adresu 2001:0db8:0000:0000:0001:0000:0000:0001 (→ 2001:db8::1:0:0:1).
-- K čemu slouží link-local adresa a kdy ji zařízení má?
-- Čím IPv6 nahrazuje ARP a broadcast?
-- Proč není v IPv6 potřeba NAT a co to znamená pro bezpečnost?
-- Jaké přechodové mechanismy znáte a který se používá nejčastěji?
 `
     },
     {
@@ -1421,16 +1356,6 @@ Konfigurace klienta (rozhraní routeru jako DHCP klient): **ip address dhcp**.
 3. Je server v jiné síti? Je na routeru **ip helper-address** a vede k serveru trasa?
 4. Neblokuje DHCP **DHCP snooping** (server za portem, který není trusted) nebo firewall?
 5. Ve Wiresharku ověřit, které zprávy DORA se objevily a která chybí.
-
-## Typické otázky komise
-- Proč DHCP používá broadcast a proč je REQUEST také broadcast?
-- Co se stane, když DHCP server přestane fungovat? (klient používá adresu do konce zápůjčky, nový klient dostane APIPA)
-- K čemu slouží DHCP relay a příkaz ip helper-address?
-- Jak zajistíte, aby tiskárna dostávala vždy stejnou adresu?
-- Jak se bránit podvrženému DHCP serveru?
-- Popište stavy DHCP klienta a co se děje po uplynutí T1 a T2.
-- Jak server pozná, z jakého rozsahu má přidělit adresu klientovi za relay agentem?
-- Jaké jsou výhody a nevýhody DHCP oproti ručnímu nastavení?
 `
     },
     {
@@ -1609,17 +1534,6 @@ Ověření: **show ipv6 dhcp binding**, **show ipv6 dhcp pool**, na klientovi **
 - Klient má adresu, ale nefunguje DNS → zkontrolovat příznak **O** a pool stateless DHCPv6, nebo volbu RDNSS.
 - Stateful DHCPv6 nefunguje → příznak **M**, binding na serveru, relay na routeru.
 - Užitečné příkazy: \`show ipv6 interface g0/0\` (zobrazí, jaké příznaky router posílá), \`debug ipv6 nd\`, \`ipconfig /all\`, \`netsh interface ipv6 show address\`, na Linuxu \`ip -6 addr\` a \`rdisc6\`.
-
-## Typické otázky komise
-- Jak si zařízení vytvoří IPv6 adresu bez DHCP serveru?
-- Jaký je rozdíl mezi stateless a stateful DHCPv6?
-- Co znamenají příznaky A, O a M v Router Advertisement?
-- Odkud klient zjistí výchozí bránu v IPv6?
-- Vytvořte ID rozhraní metodou EUI-64 z dané MAC adresy.
-- Proč systémy používají náhodné ID rozhraní místo EUI-64?
-- Jak vypadá konfigurace notebooku krok za krokem od připojení kabelu po získání DNS?
-- Jaké stavy může mít IPv6 adresa a proč existují dvě doby platnosti?
-- Co je DHCPv6 Prefix Delegation a kde se používá?
 `
     },
     {
@@ -1813,17 +1727,6 @@ Koncová zařízení mají nastavenou jen **jednu výchozí bránu**. Když tent
 - **show ip route ospf** – jen trasy naučené z OSPF
 - **show cdp neighbors** – sousední zařízení Cisco
 - Typické chyby: zapomenuté \`no shutdown\`, chybějící zpětná trasa (paket dojde, odpověď se nevrátí), chybějící výchozí trasa, špatná maska ve wildcard v příkazu \`network\`.
-
-## Typické otázky komise
-- Co se děje s paketem při průchodu routerem (TTL, MAC, IP)?
-- Jak router vybírá trasu (longest prefix match, AD, metrika)?
-- Jaký je rozdíl mezi statickým a dynamickým směrováním a kdy použít které?
-- Rozdíl distance-vector a link-state? Proč je OSPF lepší než RIP?
-- K čemu slouží výchozí trasa a plovoucí statická trasa?
-- Jaké paměti má router a co je v nich uloženo?
-- Popište cestu paketu přes několik routerů – co se mění a co zůstává?
-- Co je směrovací smyčka a jak jí distance-vector protokoly brání?
-- Jak zajistit, aby síť nepřišla o spojení při výpadku výchozí brány?
 `
     },
     {
@@ -1905,7 +1808,6 @@ Proč je poslední míle problém: páteř je sdílena miliony zákazníků, tak
 - **GPON** (2,5 / 1,25 Gb/s sdíleno), **XGS-PON** (10/10 Gb/s)
 - Alternativa **Active Ethernet / P2P** – každý zákazník vlastní vlákno
 
-
 - Na jednom vlákně se dopředný a zpětný směr oddělí **různými vlnovými délkami** světla.
 - Data od OLT dostávají všechny ONT na splitteru, proto je provoz **šifrován**; v opačném směru se ONT střídají v přidělených časových úsecích (**TDMA**).
 - ONT se u nás často dodává jako samostatná krabička, za kterou se připojí vlastní Wi-Fi router.
@@ -1977,17 +1879,6 @@ Dostupnost v lokalitě, **rychlost a symetrie**, **latence** (hry, VoIP), **agre
 - **Byt ve městě** – FTTH nebo kabelový internet, případně VDSL.
 - **Rodinný dům na vesnici bez optiky** – lokální bezdrátový ISP, 5G FWA nebo Starlink.
 - **Firma s pobočkami** – optika se SLA a veřejnými IP adresami, propojení poboček přes VPN nebo MPLS, záložní linka LTE/5G s automatickým přepnutím (SD-WAN).
-
-## Typické otázky komise
-- Co je poslední míle a proč je nejdražší částí sítě?
-- Proč rychlost ADSL klesá se vzdáleností od ústředny?
-- Jaký je rozdíl mezi FTTC, FTTB a FTTH?
-- Jak funguje GPON a proč se jmenuje pasivní?
-- Proč má geostacionární satelit velkou latenci a čím se liší Starlink?
-- Co je symetrická a asymetrická přípojka a co znamená agregace?
-- Co je demarkační bod a jaká zařízení má zákazník doma u různých přípojek?
-- Jaké parametry kromě rychlosti určují kvalitu připojení a jak je změříte?
-- Proč zákazník mobilního internetu často nemá veřejnou IPv4 adresu?
 `
     },
     {
@@ -2140,17 +2031,6 @@ Postup: zkontrolovat rychlost a duplex na obou koncích, vyměnit patch kabel, o
 - **Výhody:** levný, rozšířený a otevřený standard, vysoké rychlosti (až 400 Gb/s), stabilní nízká latence, zpětná kompatibilita (stejný rámec od 10 Mb/s), napájení přes PoE, snadná diagnostika.
 - **Nevýhody:** nutná kabeláž (omezená mobilita), dosah metaliky jen 100 m, bez QoS a VLAN neodděluje provoz, bezpečnostní slabiny 2. vrstvy (MAC flooding, ARP spoofing – viz PSS 23).
 - **Ethernet vs. Wi-Fi:** kabel je stabilnější, rychlejší a bezpečnější, Wi-Fi je pohodlnější. Proto se stacionární zařízení (PC, servery, tiskárny, AP) připojují kabelem a mobilní bezdrátově.
-
-## Typické otázky komise
-- Proč se dnes CSMA/CD nepoužívá a v jaké situaci by se ještě uplatnilo?
-- Proč Wi-Fi nepoužívá CSMA/CD?
-- Co znamená zápis 1000BASE-T a 10GBASE-LR?
-- Jaká je minimální a maximální velikost rámce a proč je minimum 64 B?
-- Kolik je kolizních a broadcastových domén v dané topologii?
-- Co je MTU a k čemu slouží pole EtherType a FCS?
-- Proč gigabitový Ethernet potřebuje všechny čtyři páry kabelu?
-- Jaký je rozdíl mezi unicastem, broadcastem a multicastem na úrovni MAC adres?
-- Jak poznáte duplex mismatch a jak ho odstraníte?
 `
     },
     {
@@ -2303,16 +2183,6 @@ Výhody hierarchického modelu: **škálovatelnost** (přidám další přístup
 | Patra | **přístupové PoE switche** | připojení PC, napájení AP a telefonů |
 | Učebny, chodby | **AP** řízené kontrolérem | Wi-Fi pro žáky, učitele a hosty |
 | Servery | síťové karty 10 Gb/s | rychlé připojení serverů |
-
-## Typické otázky komise
-- Jaký je rozdíl mezi hubem, switchem a routerem?
-- Na které vrstvě OSI pracuje který prvek a co rozděluje (kolizní, broadcastové domény)?
-- Jak se switch učí MAC adresy a co dělá s neznámou cílovou adresou?
-- K čemu slouží L3 switch a čím se liší od routeru?
-- Co je hierarchický model sítě a proč se používá?
-- Co je stohování switchů a jaké má výhody?
-- Jak spočítáte, zda PoE switch utáhne všechna připojená zařízení?
-- Jak zabezpečíte správu aktivních prvků?
 `
     },
     {
@@ -2490,17 +2360,6 @@ V praxi se kombinují: **optika** pro páteř mezi rozvaděči a budovami, **met
 | Smíchané kategorie | trasa splní jen nejnižší kategorii | jednotný systém jednoho výrobce |
 | Znečištěný optický konektor | vysoký útlum, výpadky | čištění, kontrola mikroskopem |
 | Chybějící dokumentace | nelze najít, kam kabel vede | značení a dokumentace |
-
-## Typické otázky komise
-- Jaký je rozdíl mezi aktivním a pasivním prvkem? Uveďte příklady.
-- Co znamená U/UTP a S/FTP a kdy použít stíněný kabel?
-- Jaký je rozdíl mezi drátem a lankem a kde se který používá?
-- Jaké znáte optické konektory a co znamená UPC a APC?
-- Co je 19" rozvaděč, jednotka U a k čemu slouží patch panel?
-- Proč se kabely vedou odděleně od silových rozvodů?
-- Jak se liší zapojení T568A a T568B a kdy je potřeba křížený kabel?
-- Jakými nástroji zakončíte a otestujete kabel?
-- Kdy zvolíte optiku místo metalického kabelu?
 `
     },
     {
@@ -2669,17 +2528,6 @@ Skenovat se smí jen vlastní síť nebo síť, kde k tomu máme **písemné pov
 - Konkrétní pravidla **nad** obecnými
 - Omezit přístup ke správě firewallu (jen z management sítě, MFA)
 - Zálohovat konfiguraci, aktualizovat firmware a signatury
-
-## Typické otázky komise
-- Jaký je rozdíl mezi bezstavovým a stavovým firewallem?
-- Co je DMZ a proč do ní dáváme veřejné servery?
-- Co znamená implicit deny a proč se pravidla řadí od konkrétních po obecná?
-- Jaký je rozdíl mezi IDS a IPS a co přidává NGFW?
-- Jak zjistíte, že provoz blokuje firewall a ne chyba služby?
-- Je NAT firewall?
-- Co znamenají stavy open, closed a filtered ve výsledku skenování portů?
-- Jak bezpečně zpřístupníte vnitřní server z internetu?
-- Proti jakým hrozbám firewall nepomůže?
 `
     },
     {
@@ -2818,18 +2666,6 @@ Dnes běží na jednom fyzickém serveru desítky **virtuálních strojů** – 
 - 2× 10 Gb/s SFP+ (LACP), 1 port pro **iDRAC/iLO** v management VLAN
 - Hypervisor (Hyper-V nebo Proxmox) s VM: doménový řadič, souborový server, účetní systém, tiskový server
 - Zálohy na samostatný **NAS** a kopie mimo firmu (pravidlo 3-2-1)
-
-## Typické otázky komise
-- Čím se liší serverový hardware od běžného PC a proč?
-- Co je ECC paměť a proč se používá?
-- K čemu slouží BMC (iDRAC, iLO) a proč patří do oddělené sítě?
-- Co znamená hot-swap a redundantní zdroj? Co je SPOF?
-- Jaký je rozdíl mezi rack, tower a blade serverem?
-- Kolik minut výpadku ročně znamená dostupnost 99,99 %?
-- Jaké výhody přináší virtualizace serverů?
-- Jak byste postupovali při návrhu serveru pro konkrétní firmu?
-- Jaké operační systémy se na serverech používají a jak se servery spravují?
-- K čemu se v serverech používají GPU?
 `
     },
     {
@@ -2849,7 +2685,6 @@ Dnes běží na jednom fyzickém serveru desítky **virtuálních strojů** – 
 : Bloky A1–A4 jsou na **Disk 0** i **Disk 1** úplně stejné – každý zápis jde na oba disky. Když jeden disk odejde, data jsou celá na druhém. Využitelná kapacita je jen polovina součtu disků.
 ![RAID 5: data a rozložená parita na více discích](img/pss/18-raid5.svg)
 : Čtyři disky (Disk 0–3), každý řádek A, B, C, D je jeden pruh dat. V každém pruhu jsou tři datové bloky (např. A1, A2, A3) a jeden blok **parity** označený malým p (Ap, Bp, Cp, Dp). Parita je v každém řádku na jiném disku, aby žádný disk nebyl přetížený. Po výpadku jednoho disku se jeho obsah dopočítá z ostatních; kapacita jednoho disku padne na paritu.
-
 
 Způsoby rozložení dat:
 - **Striping (prokládání)** – data se dělí na bloky a zapisují střídavě na více disků → rychlost
@@ -2974,17 +2809,6 @@ Souborový systém **ZFS** (TrueNAS, Proxmox) spojuje správu disků a souborov�
 - Diskové pole má SSD v **RAID 10** pro databáze a HDD v **RAID 6** pro souborová data, k tomu hot spare disk.
 - Uživatelé ukládají dokumenty na **NAS** se snapshoty každou hodinu (rychlé obnovení smazaného souboru).
 - Zálohy se dělají na jiný NAS v jiné budově a do cloudu – **RAID ani snapshoty nenahrazují zálohu**.
-
-## Typické otázky komise
-- Jaký je rozdíl mezi RAID 0, 1, 5, 6 a 10? Spočítejte využitelnou kapacitu.
-- Proč RAID není záloha?
-- Co je hot spare a rebuild a proč je RAID 5 u velkých disků riskantní?
-- Jaký je rozdíl mezi NAS a SAN (souborový vs. blokový přístup)?
-- Co je LUN, initiator a target?
-- Kdy zvolit Fibre Channel a kdy iSCSI?
-- Jaký je rozdíl mezi snapshotem, replikací a zálohou?
-- Co se stane s polem RAID 5 při výpadku jednoho disku a jak postupujete?
-- Co je thin provisioning a deduplikace?
 `
     },
     {
@@ -3181,17 +3005,6 @@ monitor session 1 destination interface f0/24
 - správa v oddělené **management VLAN**, ne ve VLAN 1
 - vypnout nepoužívané porty, **port security**, **DHCP snooping**, **BPDU Guard** (PSS 23)
 - aktualizovat IOS, zálohovat konfiguraci, logovat na syslog
-
-## Typické otázky komise
-- Jak se switch učí MAC adresy a co udělá s rámcem pro neznámou MAC?
-- Jaký je rozdíl mezi store-and-forward a cut-through?
-- Jaký je rozdíl mezi running-config a startup-config?
-- Proč potřebuje switch IP adresu a výchozí bránu, když pracuje na 2. vrstvě?
-- Jak nastavíte vzdálenou správu přes SSH?
-- Jaký je rozdíl mezi access a trunk portem?
-- Jak probíhá start switche a co se stane, když nemá uloženou konfiguraci?
-- Jak byste na switchi zachytili provoz jiného počítače pro analýzu?
-- Popište postup prvotního nastavení nového switche.
 `
     },
     {
@@ -3345,17 +3158,6 @@ interface g0/1
 - PortFast na portu mezi switchi → riziko smyčky. PortFast **jen na portech ke koncovým zařízením**, vždy s BPDU Guard.
 - Vypnutí STP „protože zdržuje“ → při první smyčce padá celá síť. STP **nikdy nevypínat**.
 - Různé verze STP na switchích → pomalejší konvergence, sjednotit na Rapid PVST+ nebo MSTP.
-
-## Typické otázky komise
-- Proč vzniká broadcastová bouře a proč ji neomezí TTL?
-- Jak se volí root bridge a jak ho nastavíte ručně?
-- Jaký je rozdíl mezi root, designated a alternate portem?
-- Proč trvá konvergence klasického STP až 50 s a čím to řeší RSTP?
-- K čemu slouží PortFast a BPDU Guard?
-- Proč EtherChannel nevadí STP?
-- Proč je RSTP rychlejší než klasické STP?
-- Jak lze s PVST+ využít obě redundantní linky?
-- Podle čeho poznáte, že v síti vznikla smyčka, a jak postupujete?
 `
     },
     {
@@ -3533,17 +3335,6 @@ Studenti se nedostanou do sítě učitelů ani do management VLAN, ale internet 
 - **VTP** (VLAN Trunking Protocol, Cisco) – automatická distribuce databáze VLAN mezi switchi. Je riskantní (switch s vyšším číslem revize může smazat VLAN v celé síti), proto se často nastavuje režim **transparent** nebo se vypíná.
 - **VXLAN** – rozšíření VLAN pro datová centra a cloud: rámce se zabalí do UDP a přenesou přes IP síť, identifikátor má **24 bitů** (asi 16 milionů sítí místo 4094).
 - **802.1X** a dynamické přiřazení VLAN – viz výše, používá se ve firmách a na školách s přihlašováním přes RADIUS.
-
-## Typické otázky komise
-- Co je VLAN a proč se používá?
-- Jaký je rozdíl mezi access a trunk portem? Co je nativní VLAN?
-- Jak vypadá tag 802.1Q a kolik VLAN lze vytvořit?
-- Proč spolu nemohou komunikovat zařízení v různých VLAN bez routeru?
-- Popište router-on-a-stick a L3 switch se SVI – výhody a nevýhody.
-- Jak zabezpečíte VLAN proti VLAN hoppingu?
-- Popište krok za krokem cestu paketu z jedné VLAN do druhé přes L3 switch.
-- Jak omezíte, které VLAN spolu mohou komunikovat?
-- Co je VTP a proč je s ním potřeba opatrnost?
 `
     },
     {
@@ -3681,17 +3472,6 @@ Group  Port-channel  Protocol    Ports
 - **Stack / VSS / StackWise Virtual** – dva switche jako jeden logický → EtherChannel vede do dvou fyzických switchů
 - **MLAG / vPC** (Cisco Nexus) – agregace přes dva nezávislé switche, redundance i výpadku celého switche
 - Linux **bonding** režimy (802.3ad, active-backup, balance-alb), Windows **NIC Teaming**
-
-## Typické otázky komise
-- Proč nestačí propojit dva switche dvěma kabely bez EtherChannelu?
-- Jaký je rozdíl mezi PaGP a LACP a jaké mají režimy?
-- Které kombinace režimů vytvoří kanál a které ne?
-- Proč jedno spojení nepřekročí rychlost jedné linky?
-- Jaké podmínky musí porty splnit, aby se spojily do kanálu?
-- Jak ověříte stav EtherChannelu?
-- Je lepší EtherChannel ze čtyř gigabitových linek, nebo jedna 10G linka?
-- Co znamenají příznaky SU, P a s ve výpisu show etherchannel summary?
-- Proč je LACP bezpečnější než statický režim on?
 `
     },
     {
@@ -3859,17 +3639,6 @@ Když broadcasty překročí 5 % kapacity portu, switch nadbytečné zahodí a p
 5. **Root Guard** na portech, kde nesmí být root, **storm control**.
 6. Bezpečná správa (SSH, AAA, management VLAN), logování a zálohy konfigurace.
 7. Ideálně **802.1X** – do sítě se dostane jen ověřené zařízení.
-
-## Typické otázky komise
-- Proč nestačí firewall na hranici sítě a zabezpečuje se i switch?
-- Jak funguje MAC flooding a jak ho zastaví port security?
-- Jaký je rozdíl mezi režimy protect, restrict a shutdown?
-- Popište VLAN hopping (switch spoofing, double tagging) a obranu.
-- Jak funguje DHCP snooping a proč na něm závisí DAI a IP Source Guard?
-- Co je ARP spoofing a MITM útok?
-- Jaké role vystupují v 802.1X a jak probíhá ověření?
-- Proč může DAI zablokovat tiskárnu se statickou adresou a jak to vyřešíte?
-- K čemu slouží storm control?
 `
     },
     {
@@ -4037,17 +3806,6 @@ Konkrétní ceny se mění, u maturity je podstatné umět zdůvodnit, **na čem
 - Wi-Fi plánovaná jen na pokrytí, ne na počet klientů → přetížené AP v učebnách.
 - Chybějící dokumentace → po odchodu správce nikdo neví, jak síť funguje.
 - Jediný prvek bez zálohy (core switch, internet) bez povědomí o riziku.
-
-## Typické otázky komise
-- Jaké informace zjišťujete při analýze požadavků?
-- Proč síť rozdělíte do VLAN a jak navrhnete adresní plán?
-- Jak zajistíte, aby se hosté nedostali do vnitřní sítě?
-- Jaké zabezpečení Wi-Fi zvolíte pro zaměstnance a jaké pro hosty?
-- Kde v návrhu zajistíte redundanci?
-- Co obsahuje dokumentace sítě?
-- Jak zajistíte konfigurací, že se hosté dostanou jen do internetu?
-- Jak se liší návrh pro malou kancelář a pro školu?
-- Na čem byste při omezeném rozpočtu nešetřili a proč?
 `
     },
     {
@@ -4209,18 +3967,6 @@ Externí disky, **NAS**, **páskové mechaniky (LTO)**, cloud (Backblaze, Azure,
 - Opatrnost u odkazů a příloh, kontrola adresy webu, ověřování podezřelých žádostí jiným kanálem (telefonem).
 - Záloha fotek a dokumentů do cloudu a na externí disk.
 - Na veřejné Wi-Fi používat jen šifrovaná spojení (HTTPS, VPN).
-
-## Typické otázky komise
-- Co je triáda CIA? Uveďte příklad narušení každého pilíře.
-- Jaký je rozdíl mezi virem, červem a trojským koněm?
-- Jak se bránit ransomwaru a phishingu?
-- Co je MFA a jaké faktory znáte?
-- Vysvětlete pravidlo 3-2-1 a rozdíl mezi úplnou, rozdílovou a přírůstkovou zálohou.
-- Co znamená RPO a RTO?
-- Co ukládá GDPR a kdo dohlíží na kybernetickou bezpečnost v ČR?
-- Jaký je rozdíl mezi symetrickým a asymetrickým šifrováním a k čemu slouží hash?
-- Jak postupujete, když zjistíte napadení počítače ransomwarem?
-- Jaké jsou zásady bezpečnosti pro běžného uživatele?
 `
     }
   ]

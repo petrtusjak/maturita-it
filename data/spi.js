@@ -71,7 +71,6 @@ Odpor vodiče roste s jeho **délkou**, klesá s **průřezem** a závisí na **
 - **Elektrolýza a galvanické pokovování**, železnice a tramvaje (např. 600 V, 3 kV DC).
 - **HVDC** – přenos velkých výkonů na tisíce kilometrů nebo podmořskými kabely.
 
-
 ### Jednoduchý obvod – co platí
 - **Sériové zapojení** (za sebou): všemi součástkami teče **stejný proud**, napětí zdroje se mezi ně **dělí**. Odpory se sčítají. Když jedna součástka přeruší obvod, nefunguje nic (staré vánoční řetězy).
 - **Paralelní zapojení** (vedle sebe): na všech je **stejné napětí**, proud se **dělí** do větví. Spotřebiče v domácnosti jsou zapojeny paralelně – každý má 230 V a fungují nezávisle.
@@ -100,7 +99,6 @@ Příklad z praxe: LED potřebuje asi 2 V a 20 mA. Když ji připojíme na 5 V, 
 - Zásuvka má **fázi** (L, nebezpečná), **nulový vodič** (N) a **ochranný vodič** (PE, žlutozelený – uzemnění kovových krytů).
 - Cívky a kondenzátory se ve střídavém obvodu chovají jinak než v DC: kondenzátor stejnosměrný proud nepropustí, střídavý ano; cívka střídavému proudu brání tím víc, čím vyšší je frekvence. Toho využívají **filtry** a výhybky reproduktorů.
 - U spotřebičů s cívkami a kondenzátory (motory, zdroje) se část energie jen přelévá tam a zpět – **jalový výkon**. Poměr užitečného výkonu k celkovému je **účiník**; proto mají UPS a zdroje uvedený výkon ve **VA** i ve **W** a zdroje PC mají **PFC** (korekci účiníku).
-
 
 ### Proč se v síti používá AC
 - **Transformátor** umí velmi jednoduše a s malými ztrátami měnit velikost střídavého napětí – se stejnosměrným proudem nefunguje.
@@ -148,15 +146,6 @@ Příklad – cesta energie k procesoru: elektrárna (AC) → přenosová sousta
 - **Bezpečné malé napětí** je do **50 V AC** a **120 V DC** (v suchém prostředí) – proto je elektronika uvnitř PC bezpečná, ale zdroj PC obsahuje síťové napětí a kondenzátory nabité i po odpojení.
 - Ochrany: **izolace**, **jistič** (chrání vedení před přetížením a zkratem), **proudový chránič (RCD)** – při úniku proudu (např. přes člověka) obvod do zlomku sekundy vypne, **ochranné uzemnění** kovových krytů.
 - Práce na elektrických zařízeních vyžaduje **kvalifikaci** podle vyhlášky (dříve „paragrafy“ podle vyhlášky 50/1978 Sb., dnes nařízení vlády č. 194/2022 Sb.).
-
-## Typické otázky komise
-- Co je elektrický proud a jaký je rozdíl mezi DC a AC?
-- Jak vzniká stejnosměrný proud v baterii a jak střídavý v elektrárně?
-- Proč se v rozvodné síti používá střídavý proud a vysoké napětí?
-- Co znamená údaj 230 V / 50 Hz? Jaký je rozdíl mezi 230 V a 400 V?
-- Jak se převádí AC na DC a naopak? Kde je to v počítači?
-- Jak se zapojuje voltmetr a ampérmetr?
-- Proč je elektrický proud nebezpečný a jak se proti němu chráníme?
 `
     },
     {
@@ -292,18 +281,6 @@ V praxi se ochrany **kombinují kaskádově** – hrubou ochranu (bleskojistka, 
 | LED | propustný směr + rezistor | proud, napětí, barva |
 | Transil | paralelně, závěrný směr | průrazné napětí, špičkový výkon |
 | Optočlen | LED na vstupu, tranzistor na výstupu | izolační napětí, CTR |
-
-## Typické otázky komise
-- Co je polovodič a jak vzniká vodivost typu P a N?
-- Jak funguje PN přechod v propustném a závěrném směru?
-- Popište VA charakteristiku diody.
-- Jaké znáte druhy diod a k čemu se používají?
-- Proč musí mít LED předřadný rezistor?
-- K čemu slouží transil a jak se zapojuje?
-- Co je optočlen a proč se používá galvanické oddělení?
-- Jak byste ověřili multimetrem, že je dioda v pořádku?
-- Jak se liší transil, varistor a bleskojistka a proč se kombinují?
-- Kde v počítači a v síťových zařízeních najdeme diody a optočleny?
 `
     },
     {
@@ -437,18 +414,6 @@ Bez opotřebení, **vysoká frekvence spínání** (PWM), tichý chod, malé roz
 - **Výstupy PLC a MCU (SPI 10)** – tranzistorové, reléové a triakové výstupy.
 - **Elektrické pohony (SPI 7)** – H-můstek z MOSFETů, frekvenční měnič z IGBT.
 - **Napájecí zdroje (SPI 14)** – spínaný zdroj je postaven na rychlém spínání MOSFETů.
-
-## Typické otázky komise
-- Proč se tranzistor jako spínač málo hřeje? Kdy vznikají největší ztráty?
-- Jaký je rozdíl mezi bipolárním tranzistorem a MOSFETem?
-- K čemu slouží nulová dioda u relé?
-- Co je IGBT a kde se používá?
-- Jak se zapíná a vypíná tyristor?
-- Jak funguje fázová regulace s triakem a diakem?
-- Jaké jsou výhody a nevýhody polovodičového spínače oproti relé?
-- Jakou součástku byste zvolili pro spínání LED pásku, motoru 230 V a topení přes PWM?
-- Jaké chyby se nejčastěji dělají při spínání zátěže z mikrořadiče?
-- Kde v počítači nebo v serverovně najdeme výkonové tranzistory?
 `
     },
     {
@@ -601,17 +566,6 @@ Klopné obvody: **bistabilní** (paměť 1 bitu), **monostabilní** (impulz dan�
 - Při převodu do dvojkové soustavy se **zbytky čtou odspodu**.
 - Šestnáctková číslice odpovídá **přesně 4 bitům**, osmičková 3 bitům.
 - Kilobajt (1000 B) a kibibajt (1024 B) – proto má „1 TB“ disk ve Windows asi 931 GB.
-
-## Typické otázky komise
-- Jaký je rozdíl mezi analogovým a číslicovým signálem?
-- Převeďte číslo mezi desítkovou, dvojkovou a šestnáctkovou soustavou.
-- Popište základní hradla a jejich pravdivostní tabulky.
-- Proč jsou NAND a NOR univerzální hradla? Co říkají De Morganovy zákony?
-- Jaký je rozdíl mezi kombinačním a sekvenčním obvodem? Uveďte příklady.
-- Jak funguje klopný obvod D a k čemu se používá?
-- Proč disk o kapacitě 1 TB ukazuje ve Windows méně místa?
-- Co je zákmit tlačítka a jak se řeší?
-- Jak se v síti využívá operace AND při práci s maskou podsítě?
 `
     },
     {
@@ -764,18 +718,6 @@ Na lince je tlačítko START, STOP a nouzové zastavení. Program v příčkové
 | bezpečnost lidí při nebezpečné práci | závislost na technice a dodávkách dílů |
 | sběr dat, optimalizace výroby | nové bezpečnostní riziko – kybernetické útoky |
 | úspora energie a materiálu | menší flexibilita u malých sérií (zlepšují roboti a koboti) |
-
-## Typické otázky komise
-- Jaký je rozdíl mezi ovládáním a regulací?
-- Z jakých prvků se skládá automatizovaný systém?
-- Co je PLC, z čeho se skládá a jak probíhá jeho cyklus?
-- Jaké jsou programovací jazyky PLC podle IEC 61131-3?
-- Popište automatizační pyramidu (snímače – PLC – SCADA – MES – ERP).
-- Proč se používá signál 4–20 mA?
-- Jak se v průmyslu zajišťuje bezpečnost strojů a kybernetická bezpečnost?
-- Jaké je postavení PLC v automatizační pyramidě a s čím komunikuje?
-- Proč se odděluje výrobní síť (OT) od kancelářské (IT)?
-- Jak se vyvíjela automatizace od reléových rozvaděčů k Průmyslu 4.0?
 `
     },
     {
@@ -902,18 +844,6 @@ Pro monitorování serverovny se používají digitální snímače teploty a vl
 - **Počítač**: teplotní čidla v CPU a GPU (řízení ventilátorů), snímač otáček ventilátoru (Hallova sonda), optický snímač v myši.
 - **Auto**: parkovací senzory (ultrazvuk), lidar a radar asistentů, snímač otáček kol (ABS), lambda sonda.
 - **Chytrá domácnost**: PIR pohybové čidlo, magnetický kontakt na dveřích, kouřový hlásič, termostat.
-
-## Typické otázky komise
-- Jaký je rozdíl mezi senzorem, snímačem a převodníkem?
-- Podle čeho snímače dělíme? Co je aktivní a pasivní snímač?
-- Jaký je rozdíl mezi indukčním, kapacitním a optickým snímačem?
-- Jaké znáte snímače teploty a čím se liší?
-- Jak funguje inkrementální a absolutní enkodér?
-- Jaké parametry snímače sledujeme při výběru?
-- Jak se snímač připojuje k PLC nebo mikrořadiči?
-- Proč se v průmyslu používá proudová smyčka 4–20 mA a ne 0–20 mA?
-- Jaký snímač zvolíte pro detekci hladiny vody v plastové nádrži a proč?
-- Jaký je rozdíl mezi snímačem s výstupem PNP a NPN?
 `
     },
     {
@@ -1048,18 +978,6 @@ Jmenovitý výkon (kW), napětí, proud, **otáčky**, **moment** (N·m), účin
 
 ## Energetická účinnost
 Elektromotory spotřebují zhruba **polovinu elektrické energie v průmyslu**. Proto existují třídy účinnosti **IE1 až IE5** a EU vyžaduje u nových motorů minimálně IE3. Největší úsporu přinese **frekvenční měnič** u čerpadel a ventilátorů – místo škrcení ventilem se jen sníží otáčky.
-
-## Typické otázky komise
-- Na jakém principu pracuje elektromotor? Co je stator a rotor?
-- Jaký je rozdíl mezi kartáčovým DC motorem a BLDC?
-- Jak funguje PWM a H-můstek?
-- Proč se asynchronní motor jmenuje asynchronní a proč je v průmyslu nejrozšířenější?
-- Jak se řídí otáčky asynchronního motoru? Co je frekvenční měnič?
-- Jaký je rozdíl mezi krokovým motorem a servomotorem?
-- Jak změníte směr otáčení trojfázového motoru?
-- Proč se u ventilátorů a čerpadel vyplatí frekvenční měnič?
-- Jaký motor zvolíte pro 3D tiskárnu, ventilátor serveru a výtah? Zdůvodněte.
-- Jaké ochrany potřebuje trojfázový asynchronní motor?
 `
     },
     {
@@ -1213,18 +1131,6 @@ Domácí spotřebiče, **automobily** (desítky MCU – ABS, motor, okna), **IoT
 
 ## Bezpečnost firmwaru
 Připojená zařízení potřebují **zabezpečené aktualizace (OTA)** s podpisem firmwaru, **secure boot**, zákaz ladicího rozhraní ve výrobě a šifrování uložených klíčů – jinak je útočník může přeprogramovat nebo z nich vyčíst hesla k Wi-Fi.
-
-## Typické otázky komise
-- Jaký je rozdíl mezi mikroprocesorem a mikrořadičem?
-- Jaké bloky obsahuje mikrořadič a k čemu slouží?
-- Jaký je rozdíl mezi harvardskou a von Neumannovou architekturou?
-- Porovnejte rozhraní UART, SPI a I²C.
-- Jak se program do mikrořadiče nahraje a jak se ladí?
-- K čemu slouží watchdog?
-- Jaký je rozdíl mezi Arduinem a Raspberry Pi?
-- Jaký je rozdíl mezi I²C a SPI a kdy použijete které?
-- Jak dosáhnout toho, aby bateriový senzor vydržel rok na jednu baterii?
-- Co je watchdog a proč se používá?
 `
     },
     {
@@ -1388,18 +1294,6 @@ Přirovnání: student píše úkol (hlavní program). Zazvoní telefon (přeru�
 - Operační systém v PC používá **přerušení od klávesnice, síťové karty a disku** – stejný princip jako u mikrořadiče.
 - **Plánovač procesů** v OS se spouští přerušením systémového časovače a přepíná mezi úlohami.
 - Síťové prvky počítají pakety **čítači** (statistiky rozhraní) a používají **časovače** (STP, ARP cache, DHCP lease).
-
-## Typické otázky komise
-- Jaký je rozdíl mezi časovačem TON, TOF a TP? Nakreslete časový průběh.
-- Uveďte praktické použití čítače v PLC.
-- Proč se pro enkodér používají rychlé čítače?
-- Jak funguje hardwarový časovač v mikrořadiči a co je předdělička?
-- Co je přerušení a jak probíhá jeho obsluha?
-- Jaký je rozdíl mezi přerušením a pollingem?
-- Proč má být obsluha přerušení co nejkratší a co znamená volatile?
-- Proč je v programu pro mikrořadič nevhodné používat funkci delay()?
-- Kdy použijete dotazování a kdy přerušení?
-- K čemu slouží watchdog a jak funguje?
 `
     },
     {
@@ -1530,18 +1424,6 @@ ESP32 podle vlhkosti půdy zapíná **čerpadlo 12 V** přes **logic-level MOSFE
 - Přímé připojení relé nebo motoru na pin mikrořadiče (přetížení, zničení).
 - Chybějící nulová dioda u cívky a společná zem silové a řídicí části bez filtrace (resetování mikrořadiče rušením).
 - Překročení **celkového proudu** všech výstupů (každý pin zvládne např. 20 mA, ale celý čip jen 100–200 mA).
-
-## Typické otázky komise
-- Jaké typy digitálních výstupů má PLC a čím se liší?
-- Kdy použijete reléový a kdy tranzistorový výstup?
-- Proč nelze zátěž připojit přímo na pin mikrořadiče? Jaké budiče znáte?
-- Co je PWM a k čemu se používá?
-- Jaký je rozdíl mezi push-pull a open-drain výstupem?
-- Proč dáváme diodu paralelně k cívce relé?
-- Co je galvanické oddělení a jak se realizuje?
-- Jaký je rozdíl mezi zdrojovým (PNP) a spotřebičovým (NPN) výstupem?
-- Jak zajistíte, aby výstupy po výpadku nebo chybě přešly do bezpečného stavu?
-- Proč nelze připojit relé přímo na výstup mikrořadiče?
 `
     },
     {
@@ -1690,18 +1572,6 @@ Platí kompromis: **čím větší dosah a menší spotřeba, tím méně dat**.
 - Mnoho zařízení podporuje jen **2,4 GHz Wi-Fi** (větší dosah, nižší spotřeba).
 - Obrovský počet zařízení je jedním z hlavních důvodů pro **IPv6**.
 - Firewall by měl zakázat přístup zařízení z internetu; vzdálený přístup přes **VPN**, ne přes přesměrování portů.
-
-## Typické otázky komise
-- Co je IoT a jaké má vrstvy architektury?
-- Jaký je rozdíl mezi IoT a IIoT?
-- Porovnejte Wi-Fi, Bluetooth LE, Zigbee a LoRaWAN. Co je LPWAN?
-- Jak funguje MQTT (broker, topic, publish/subscribe, QoS)?
-- Co je edge computing a proč se používá?
-- Jaká jsou bezpečnostní rizika IoT a jak je omezit?
-- Uveďte příklady využití IoT v domácnosti, městě a průmyslu.
-- Co je edge computing a proč se data nezpracovávají jen v cloudu?
-- Jak byste zabezpečili IoT zařízení v domácí nebo firemní síti?
-- Jaké nástroje byste použili pro sběr a zobrazení dat ze senzorů?
 `
     },
     {
@@ -1868,18 +1738,6 @@ Dobrý regulátor je **rychlý, s malým nebo žádným překmitem a bez trvalé
 - **Klimatizace serverovny** – regulace teploty a vlhkosti.
 - **Napájecí zdroj** – zpětnovazební regulace výstupního napětí.
 - **Síťové protokoly** – TCP mění rychlost odesílání podle ztrát paketů (řízení zahlcení), což je také zpětná vazba.
-
-## Typické otázky komise
-- Jaký je rozdíl mezi ovládáním a regulací? Uveďte příklady.
-- Nakreslete regulační obvod a popište veličiny w, y, e, u, z.
-- Jak funguje dvoupolohový regulátor a proč má hysterezi?
-- Jaký je význam složek P, I a D? Proč se D nepoužívá samostatně?
-- Podle čeho hodnotíme kvalitu regulace?
-- Co je stabilita a co může způsobit nestabilitu?
-- Jak se regulátor seřizuje v praxi?
-- Proč samotný P regulátor nedosáhne přesně žádané hodnoty?
-- Jaké regulační obvody najdeme v počítači nebo serverovně?
-- Popište přechodový děj a podle čeho hodnotíme kvalitu regulace.
 `
     },
     {
@@ -2027,18 +1885,6 @@ Při výkladu je dobré postupovat od obecného ke konkrétnímu: co je počíta
 - **Bit, bajt**, slovo (32/64 bitů), adresa, instrukce.
 - **Taktovací frekvence** – kolik cyklů procesor provede za sekundu (GHz = miliardy).
 - **Ovladač (driver)** – program, přes který OS komunikuje s hardwarem.
-
-## Typické otázky komise
-- Popište von Neumannovu architekturu a její principy.
-- Jaký je rozdíl mezi von Neumannovou a harvardskou architekturou?
-- Jak probíhá instrukční cyklus procesoru?
-- Jaké sběrnice počítač má a co přenášejí?
-- Proč má „1 TB“ disk ve Windows méně než 1 TB?
-- Jaké jsou generace počítačů a čím se lišily?
-- Co ovlivňuje výkon počítače?
-- Jaký je rozdíl mezi von Neumannovou a harvardskou architekturou a kde se která používá?
-- Co je von Neumannovo úzké hrdlo a jak se řeší?
-- Jaký je rozdíl mezi hardwarem, softwarem a firmwarem?
 `
     },
     {
@@ -2189,18 +2035,6 @@ Kvalitní zdroj při poruše (zkrat, přetížení) **bezpečně vypne** výstup
 - **Diody a spínací součástky (SPI 2, 3)** – usměrňovač, MOSFETy, optočlen ve zpětné vazbě.
 - **Základní deska (SPI 15)** – VRM převádí 12 V na napětí procesoru.
 - **PoE (PSS)** – switch napájí zařízení po datovém kabelu, musí mít dostatečně výkonný zdroj (PoE budget).
-
-## Typické otázky komise
-- Jaká napětí zdroj dodává a co jimi napájí?
-- Jaký je rozdíl mezi lineárním a spínaným zdrojem a proč se v PC používá spínaný?
-- Co znamená certifikace 80 PLUS a proč je důležitá účinnost?
-- Jak určíte potřebný výkon zdroje?
-- Jaké ochrany má kvalitní zdroj?
-- Jaké jsou typy UPS a kdy kterou použít?
-- Co je VRM a proč je na základní desce?
-- Jak otestujete, zda je zdroj počítače funkční?
-- Jaký je rozdíl mezi modulárním a nemodulárním zdrojem?
-- Proč mají servery redundantní zdroje a jak fungují?
 `
     },
     {
@@ -2334,18 +2168,6 @@ Patice a čipset musí odpovídat generaci procesoru (kompatibilita!).
 2. Vložit **I/O štítek** a distanční sloupky do skříně, desku přišroubovat.
 3. Připojit napájení 24pin a CPU 8pin, ventilátory, přední panel (power SW, LED, USB, audio).
 4. Osadit M.2 disk a grafickou kartu, první spuštění, kontrola v UEFI (teploty, rozpoznané komponenty, XMP/EXPO profil pamětí).
-
-## Typické otázky komise
-- Jaké formáty základních desek znáte?
-- Popište hlavní části základní desky.
-- Jaký je rozdíl mezi paticemi LGA, PGA a BGA?
-- K čemu slouží čipset a jak se změnil oproti northbridge a southbridge?
-- Jak funguje sběrnice PCIe a co znamená x16?
-- Jaký je rozdíl mezi BIOS a UEFI, MBR a GPT?
-- Popište proces startu počítače a POST.
-- Co je IPMI/BMC a proč se používá u serverů?
-- Jaké bezpečnostní funkce nabízí UEFI a k čemu je TPM?
-- Jak se změnila role čipsetu, když se řadič paměti přesunul do procesoru?
 `
     },
     {
@@ -2496,19 +2318,6 @@ Instrukční cyklus se rozdělí na fáze a **každá fáze zpracovává jinou i
 - **Číslicová technika (SPI 4)** – ALU, registry a čítače jsou logické obvody.
 - **Paměti (SPI 18)** – cache a RAM zásobují procesor daty.
 - **Virtualizace (PSS 17)** – procesory podporují virtualizaci hardwarově (Intel VT-x, AMD-V).
-
-## Typické otázky komise
-- Z jakých částí se skládá procesor a co dělají?
-- Jaké registry procesor má a k čemu slouží čítač instrukcí a stavový registr?
-- Popište instrukční cyklus.
-- Co je pipelining a jaké problémy přináší? Co je predikce skoků?
-- Jak funguje cache a proč má více úrovní?
-- Jaký je rozdíl mezi jádrem a vláknem (Hyper-Threading)?
-- Jaký je rozdíl mezi CISC a RISC?
-- Které parametry určují výkon procesoru?
-- Jaký je rozdíl mezi jádrem a vláknem procesoru?
-- Co je throttling a jak ho odstraníte?
-- Proč se od roku 2005 přestala výrazně zvyšovat frekvence procesorů?
 `
     },
     {
@@ -2637,18 +2446,6 @@ Třetí cestou je **RISC-V** – otevřená instrukční sada bez licenčních p
 ## Výhody a nevýhody složité mikroarchitektury
 - **Výhody:** vyšší výkon bez zvyšování frekvence, zpětná kompatibilita se starými programy.
 - **Nevýhody:** větší spotřeba a plocha čipu, složitý návrh, **bezpečnostní chyby** spekulativního vykonávání (Spectre, Meltdown).
-
-## Typické otázky komise
-- Jaký je rozdíl mezi instrukční sadou a mikroarchitekturou?
-- Porovnejte CISC a RISC. Proč jsou dnešní x86 procesory uvnitř „RISC“?
-- Jaké instrukční sady znáte a kde se používají? Co je RISC-V?
-- Co je predikce skoků, spekulativní a out-of-order vykonávání?
-- Proč se přestala zvyšovat frekvence a co se dělá místo toho?
-- Co jsou chiplety a hybridní architektura (P- a E-jádra)?
-- Co byly útoky Spectre a Meltdown?
-- Jaké jsou výhody a nevýhody architektury ARM oproti x86?
-- Co jsou čiplety a proč je výrobci používají?
-- K čemu slouží NPU a další specializované akcelerátory v procesoru?
 `
     },
     {
@@ -2776,18 +2573,6 @@ Bit je uložen jako **náboj v malém kondenzátoru** – nabitý = 1, vybitý =
 | Hry, programování | 16–32 GB |
 | Střih videa, virtuální stroje | 32–64 GB |
 | Servery, virtualizace, databáze | stovky GB s ECC |
-
-## Typické otázky komise
-- Popište paměťovou hierarchii a proč existuje.
-- Jaký je rozdíl mezi SRAM a DRAM? Kde se používají?
-- Co znamená DDR a jak se liší generace DDR4 a DDR5?
-- Jaké parametry má operační paměť? Co je dual channel a časování CL?
-- Jaký je rozdíl mezi ROM, EEPROM a Flash?
-- Co je virtuální paměť a stránkovací soubor?
-- K čemu slouží ECC paměť?
-- Co je ECC paměť a kde se používá?
-- Jak zjistíte, že je vadná operační paměť, a jak ji otestujete?
-- Proč nelze vložit modul DDR4 do slotu pro DDR5?
 `
     },
     {
@@ -2942,18 +2727,6 @@ Při zápisu se do buňky „protlačí“ elektrony přes tenkou izolační vrs
 | HDD | 3–6 let provozu | mechanické opotřebení, data v klidu vydrží déle |
 | SSD / flash bez napájení | roky | náboj v buňkách se ztrácí, hlavně při vysoké teplotě |
 | **Páska LTO** | 15–30 let | uložení v klimatizovaném prostředí |
-
-## Typické otázky komise
-- Proč potřebujeme vnější paměti, když máme RAM?
-- Jak dělíme vnější paměti podle principu záznamu? Uveďte příklady.
-- Proč má Blu-ray větší kapacitu než DVD?
-- Co znamenají zkratky SLC, MLC, TLC a QLC a jaký mají vliv na životnost?
-- Proč se ve firmách stále používají magnetické pásky?
-- Jaký souborový systém zvolíte pro flash disk, který chcete používat ve Windows i macOS?
-- Proč systém ukazuje u 1TB disku jen 931 GB?
-- Jaké médium zvolíte pro dlouhodobou archivaci a proč?
-- Vysvětlete pravidlo zálohování 3-2-1.
-- Proč není vhodné nechat SSD nebo flash disk léta bez napájení jako jedinou zálohu?
 `
     },
     {
@@ -3111,19 +2884,6 @@ Výsledek: start systému z minuty na několik sekund.
 
 ## Klonování a migrace
 Při výměně HDD za SSD se systém **naklonuje** (Clonezilla, Macrium Reflect, nástroje výrobce) nebo nainstaluje čistě. Po klonování ověřit **zarovnání oddílů**, zapnutý režim **AHCI** a funkci **TRIM**.
-
-## Typické otázky komise
-- Popište konstrukci HDD a postup čtení dat.
-- Co je stopa, sektor, cylindr a cluster?
-- Proč je SSD rychlejší než HDD? Čím se liší přístupová doba?
-- Co je wear leveling, TRIM a garbage collection?
-- Proč se SSD nedefragmentuje?
-- Jaký je rozdíl mezi M.2 SATA a M.2 NVMe?
-- Jak bezpečně smazat data z HDD a jak z SSD?
-- Co je S.M.A.R.T. a k čemu slouží?
-- Jaký disk zvolíte do NAS a proč ne běžný desktopový?
-- Jak převedete systém ze starého HDD na nový SSD?
-- Proč RAID nenahrazuje zálohu?
 `
     },
     {
@@ -3278,18 +3038,6 @@ Hra pošle grafické kartě seznam objektů (postava, budovy, terén) složenýc
 - Ovladače stahovat od výrobce čipu (NVIDIA, AMD, Intel); při problémech čistá reinstalace (DDU).
 - Sledovat teploty a otáčky (MSI Afterburner, GPU-Z), čistit chladič od prachu.
 - U serverů pro AI se řeší chlazení, napájení a propojení více GPU (NVLink).
-
-## Typické otázky komise
-- Jaký je rozdíl mezi CPU a GPU a proč je GPU vhodné pro paralelní výpočty?
-- Jaký je rozdíl mezi integrovanou a dedikovanou grafikou?
-- Z jakých částí se skládá grafická karta a k čemu slouží VRAM?
-- Popište zjednodušeně, jak GPU vykreslí snímek.
-- Co je ray tracing a DLSS / FSR?
-- Proč se GPU používá pro umělou inteligenci?
-- Na co si dát pozor při montáži grafické karty?
-- Proč se GPU využívají pro umělou inteligenci a vědecké výpočty?
-- Jaké jsou výhody a nevýhody integrované grafiky?
-- Jak se vyvíjely grafické karty od VGA po ray tracing?
 `
     },
     {
@@ -3432,17 +3180,6 @@ Mikrofon s konektorem XLR se připojí do externího **USB audio rozhraní**, kt
 - **Integrovaný kodek** – zdarma, pro běžné použití dostačuje; nevýhodou je možný šum z ostatních komponent desky.
 - **Interní karta (PCIe)** – lepší převodníky a stínění, ale omezená nabídka.
 - **Externí USB rozhraní** – nejlepší oddělení od rušení, mikrofonní předzesilovače, phantomové napájení 48 V; nevýhodou je cena.
-
-## Typické otázky komise
-- K čemu slouží A/D a D/A převodník?
-- Popište digitalizaci zvuku – vzorkování, kvantování, kódování.
-- Proč má CD vzorkovací frekvenci 44,1 kHz?
-- Jaký je rozdíl mezi integrovanou a externí zvukovou kartou?
-- Jaký je rozdíl mezi ztrátovou a bezeztrátovou kompresí? Uveďte formáty.
-- Jaké konektory najdete u zvukové karty a jaké mají barvy?
-- Jak se vyvíjel zvuk v PC od PC speakeru po HD Audio?
-- Proč u Bluetooth sluchátek vzniká zpoždění a jaké kodeky znáte?
-- Kdy byste doporučili externí zvukovou kartu místo integrované?
 `
     },
     {
@@ -3593,18 +3330,6 @@ LCD funguje jako **okenice před lampou**: podsvícení svítí stále a tekuté
 ## Více monitorů a kalibrace
 - **Více monitorů** zvyšuje produktivitu (programování, správa sítí, dohled); zapojení přes více výstupů grafiky, **DisplayPort MST** nebo dokovací stanici.
 - **Kalibrace** pomocí kolorimetru nastaví věrné barvy – nutné pro grafiky a fotografy; výsledkem je **ICC profil**.
-
-## Typické otázky komise
-- Jak vzniká barevný obraz z pixelů a subpixelů?
-- Vysvětlete princip LCD. Proč potřebuje podsvícení?
-- Jaký je rozdíl mezi panely TN, VA a IPS?
-- Jaké jsou výhody a nevýhody OLED?
-- Co znamená obnovovací frekvence a doba odezvy?
-- Jaký monitor doporučíte grafikovi a jaký hráči?
-- Co je adaptivní synchronizace a HDR?
-- Jak správně umístit monitor z hlediska ergonomie?
-- Jaký typ panelu doporučíte grafikovi, hráči a do kanceláře?
-- Jak připojíte k notebooku dva externí monitory?
 `
     },
     {
@@ -3748,17 +3473,6 @@ Pod myší je **LED** nebo **laser**, který osvětluje povrch, a malá **kamera
 | **USB kabel** | spolehlivé, bez baterií, nejnižší zpoždění | kabel na stole |
 | **2,4 GHz přijímač** | nízké zpoždění, dosah | zabírá USB port, nutné baterie |
 | **Bluetooth** | bez přijímače, více zařízení | vyšší zpoždění, párování, rušení |
-
-## Typické otázky komise
-- Jak klávesnice pozná, která klávesa byla stisknuta?
-- Jaký je rozdíl mezi membránovou a mechanickou klávesnicí?
-- Jak funguje optická myš? Co znamená DPI a polling rate?
-- Jaký je rozdíl mezi rezistivním a kapacitním dotykovým displejem?
-- Co znamená USB HID a proč klávesnice nepotřebuje ovladač?
-- Jaká vstupní zařízení se používají v obchodě nebo ve výrobě?
-- Co je keylogger a útok BadUSB a jak se proti nim bránit?
-- Jaké jsou výhody a nevýhody bezdrátových vstupních zařízení?
-- Jak se vyvíjela myš od kuličkové po optickou?
 `
     },
     {
@@ -3905,18 +3619,6 @@ Levná inkoustová tiskárna za 1 500 Kč má cartridge na ~200 stran za 500 Kč
 | **Jehličková** | propisovací kopie, levný provoz | hlučná, nízká kvalita |
 | **Termální** | rychlá, tichá, bez inkoustu | blednutí tisku, speciální papír |
 | **3D tiskárna** | rychlé prototypy, výroba náhradních dílů | pomalá, omezené materiály a přesnost |
-
-## Typické otázky komise
-- Jak dělíme tiskárny? Jaký je rozdíl mezi úhozovou a bezdotykovou tiskárnou?
-- Popište fáze tisku u laserové tiskárny.
-- Jaký je rozdíl mezi inkoustovou a laserovou tiskárnou z hlediska provozních nákladů?
-- Proč tiskárny používají CMYK a monitory RGB?
-- Kde se dodnes používají jehličkové a termální tiskárny?
-- Jak probíhá 3D tisk metodou FDM? Co je slicer a G-code?
-- Jak zprovozníte síťovou tiskárnu ve firmě?
-- Jak zajistíte bezpečný tisk ve firmě?
-- Kterou tiskárnu doporučíte do kanceláře, domácnosti a do skladu na štítky?
-- Proč se dodnes používají jehličkové tiskárny?
 `
     },
     {
@@ -4068,18 +3770,6 @@ Každý snímek Full HD má přes 2 miliony pixelů, každý pixel 3 bajty barvy
 - Fotografie obsahují **metadata EXIF** (datum, model, často **GPS polohu**) – před zveřejněním je vhodné je odstranit.
 - Kamerový systém zaznamenávající osoby podléhá **GDPR** – nutná informační cedule, účel, omezená doba uchování záznamů a zabezpečený přístup.
 - IP kamery patří do oddělené VLAN, se změněným výchozím heslem a aktualizovaným firmwarem.
-
-## Typické otázky komise
-- Popište cestu obrazu od objektivu po uložený soubor.
-- Jaký je rozdíl mezi snímači CMOS a CCD? Co je Bayerova maska?
-- Proč rozhoduje velikost snímače víc než počet megapixelů?
-- Vysvětlete expoziční trojúhelník – čas, clona, ISO.
-- Jaký je rozdíl mezi JPEG a RAW?
-- Proč je u videa nutná komprese? Co jsou kodeky H.264 a H.265?
-- Jak zapojíte a zabezpečíte IP kameru?
-- Jaký je rozdíl mezi snímači CCD a CMOS?
-- Co obsahují metadata EXIF a proč na ně dávat pozor?
-- Na co musí firma myslet z hlediska GDPR při instalaci kamerového systému?
 `
     }
   ]
