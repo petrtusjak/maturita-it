@@ -234,7 +234,7 @@ R = (Uzdroje − ULED) / ILED. Např. 5 V, červená LED 2 V, 20 mA → R = 3 / 
 ## Transil (TVS dioda)
 - **Transient Voltage Suppressor** – speciální lavinová dioda pro **ochranu proti přepětí**
 - Zapojuje se **paralelně** k chráněnému obvodu (v závěrném směru)
-- Při překročení napětí se během **pikosekund** otevře a přepětí svede, krátkodobě zvládne velký špičkový výkon
+- Při překročení napětí se velmi rychle (katalogově **< 1 ns**) otevře a přepětí svede, krátkodobě zvládne velký špičkový výkon
 - **Jednosměrný** (DC obvody) a **obousměrný** (AC, datové linky)
 - Použití: ochrana vstupů proti **ESD** (USB, Ethernet), napájení, automotive, průmysl
 - Srovnání ochran: **varistor** (pomalejší, větší energie, síť 230 V), **bleskojistka** (výboj v plynu), transil (nejrychlejší)
@@ -256,7 +256,7 @@ R = (Uzdroje − ULED) / ILED. Např. 5 V, červená LED 2 V, 20 mA → R = 3 / 
 ## Srovnání ochran proti přepětí
 | Ochrana | Rychlost | Energie | Typické použití | Nevýhoda |
 |---|---|---|---|---|
-| **Transil (TVS)** | pikosekundy | malá až střední | datové linky, USB, Ethernet, napájení elektroniky | nesvede velký výboj blesku |
+| **Transil (TVS)** | < 1 ns | malá až střední | datové linky, USB, Ethernet, napájení elektroniky | nesvede velký výboj blesku |
 | **Varistor** | nanosekundy | velká | přepěťové ochrany v zásuvkových lištách, zdroje 230 V | stárne, po velkých přepětích degraduje |
 | **Bleskojistka (plynová)** | mikrosekundy | velmi velká | vstupy telefonních a datových vedení, antény | pomalá, po zapálení drží výboj |
 | **Zenerova dioda** | rychlá | malá | stabilizace a omezení napětí na signálu | malý výkon |
@@ -657,7 +657,7 @@ Na lince je tlačítko START, STOP a nouzové zastavení. Program v příčkové
 
 ## Hierarchie řízení – automatizační pyramida
 ![Automatizační pyramida](img/spi/05-pyramida.svg)
-: Pyramida řízení ve firmě, odspodu: **Sensor/Actuator IO** – snímače a akční členy, **Control PLC** – řízení strojů, **SCADA** – vizualizace a dispečink, **MES** – řízení výroby, **ERP** – podnikový systém (objednávky, sklad, účetnictví). Čárkovaná čára dělí **OT** (provozní technologie, dole) a **IT** (informační technologie, nahoře). Dole je rychlá reakce v milisekundách a hodně dat, nahoře zpracování souhrnných dat pro rozhodování.
+: Pyramida řízení ve firmě, odspodu: **Sensor/Actuator IO** – snímače a akční členy, **Control PLC** – řízení strojů, **SCADA** – vizualizace a dispečink, **MES** – řízení výroby, **ERP** – podnikový systém (objednávky, sklad, účetnictví). Čárkovaná čára má dělit **OT** (provozní technologie, dole) a **IT** (informační technologie, nahoře). V obrázku je nakreslená pod SCADA, ale podle modelu Purdue/ISA-95 patří SCADA (úroveň 2) do OT – hranice je mezi SCADA a MES. Dole je rychlá reakce v milisekundách a hodně dat, nahoře zpracování souhrnných dat pro rozhodování.
 
 | Úroveň | Název | Systémy |
 |---|---|---|
@@ -905,7 +905,7 @@ Mikrořadič nedokáže motor napájet přímo (výstup dá jen desítky mA). Me
 
 ## Krokový motor
 ![Krokový motor: postupné spínání cívek otáčí rotorem po krocích](img/spi/07-krokovy.gif)
-: Uprostřed je ozubený rotor, kolem něj cívky statoru. Číslo nahoře udává aktuální krok. Vždy je napájená jen určitá cívka (zvýrazněná), ta přitáhne nejbližší zub rotoru a rotor se pootočí o jeden krok. Postupným přepínáním cívek se rotor otáčí; počet kroků určuje přesnou polohu bez snímače.
+: Uprostřed je ozubený rotor, kolem něj cívky statoru očíslované 1–4 (1 nahoře, 2 vpravo, 3 dole, 4 vlevo). Vždy je napájená jen určitá cívka (zeleně zvýrazněná), ta přitáhne nejbližší zub rotoru a rotor se pootočí o jeden krok. Postupným přepínáním cívek se rotor otáčí; počet kroků určuje přesnou polohu bez snímače.
 
 - Otáčí se po **krocích** (např. 200 kroků = 1,8° na krok, mikrokrokování až 1/256)
 - Řízení pulzy z **driveru** (A4988, TMC2209) – počet pulzů = úhel, frekvence = rychlost
@@ -1312,7 +1312,7 @@ Přirovnání: student píše úkol (hlavní program). Zazvoní telefon (přeru�
 | Typ | Princip | Spínané napětí | Rychlost | Životnost | Použití |
 |---|---|---|---|---|---|
 | **Reléový** | mechanický kontakt | **AC i DC** (230 V AC, 24 V DC), až jednotky A | pomalý (ms) | omezená (opotřebení kontaktů, 10⁵–10⁶ sepnutí) | stykače, univerzální spínání |
-| **Tranzistorový** | polovodičový tranzistor (MOSFET) | **jen DC** (24 V), 0,5–2 A | **velmi rychlý** (kHz) | prakticky neomezená | ventily, signálky, **pulzy pro krokové motory, PWM** |
+| **Tranzistorový** | polovodičový tranzistor (MOSFET) | **jen DC** (24 V), typicky 0,5 A | **velmi rychlý** (kHz) | prakticky neomezená | ventily, signálky, **pulzy pro krokové motory, PWM** |
 | **Triakový** | triak (polovodič) | **jen AC** | střední | neomezená | střídavé zátěže, topení |
 
 - Reléové výstupy jsou **galvanicky odděleny** kontaktem; tranzistorové **optočlenem**
@@ -1372,7 +1372,7 @@ Přirovnání: student píše úkol (hlavní program). Zazvoní telefon (přeru�
 - Digitální výstup se rychle zapíná a vypíná, **střída (duty cycle)** = poměr doby zapnutí k periodě
 - **Střední hodnota napětí** = U · střída → 5 V při 25 % = 1,25 V
 - Použití: **jas LED**, **otáčky DC motoru**, ovládání **serva** (pulz 1–2 ms), zvuk, spínané zdroje
-- Parametry: **frekvence** (LED > 100 Hz kvůli blikání, motory 1–20 kHz kvůli pískání) a **rozlišení** (8 bit = 0–255)
+- Parametry: **frekvence** (LED > 100 Hz kvůli blikání, motory ≥ 20 kHz, nad hranicí slyšitelnosti, aby nepískaly) a **rozlišení** (8 bit = 0–255)
 
 ~~~cpp
 analogWrite(9, 64);   // Arduino: PWM se střídou 64/255 ≈ 25 %
@@ -1395,7 +1395,7 @@ Proč to funguje: LED bliká tak rychle, že oko vnímá jen průměrný jas; mo
 | Vlastnost | Reléový | Tranzistorový | Triakový |
 |---|---|---|---|
 | Spínané napětí | AC i DC | jen DC (typicky 24 V) | jen AC |
-| Proud | až jednotky A | stovky mA | stovky mA až 1 A |
+| Proud | až jednotky A | typicky 0,5 A | stovky mA až 1 A |
 | Rychlost spínání | pomalá (jednotky Hz) | velmi rychlá (kHz, PWM) | střední (podle sítě 50 Hz) |
 | Životnost | omezená (opotřebení kontaktů) | prakticky neomezená | prakticky neomezená |
 | Galvanické oddělení | ano (kontakt) | optočlen | optotriak |
@@ -1894,8 +1894,8 @@ Při výkladu je dobré postupovat od obecného ke konkrétnímu: co je počíta
 > **Shrnutí:** **Počítačový zdroj (PSU)** převádí střídavé síťové napětí **230 V AC** na stejnosměrná napětí **+12 V, +5 V, +3,3 V** pro komponenty. Dnešní zdroje jsou **spínané** – lehké a účinné (certifikace **80 PLUS**). Hlavní parametry: **výkon (W)**, **účinnost**, rozdělení výkonu na větve (hlavně 12 V), **konektory** a ochrany. Výpadkům sítě brání **UPS**.
 
 ## Výstupní napětí
-![Počítačový zdroj s kabeláží a konektory (menší formát pro slim PC)](img/spi/14-zdroj.jpg)
-: Zdroj v kovovém krytu s ventilačními otvory, ze kterého vede svazek kabelů zakončený konektory. Tento kus je menší proprietární formát z kompaktního počítače, princip je ale stejný jako u ATX: z 230 V AC vyrábí stejnosměrná napětí 12 V, 5 V a 3,3 V. Barvy vodičů: žlutá 12 V, červená 5 V, oranžová 3,3 V, černá zem. Na boku je štítek s výkonem a proudy na jednotlivých větvích.
+![Počítačový zdroj s kabeláží a konektory (menší formát z all-in-one PC)](img/spi/14-zdroj.jpg)
+: Zdroj v kovovém krytu s ventilačními otvory, ze kterého vede svazek kabelů zakončený konektory. Tento kus je menší proprietární formát z all-in-one počítače Acer Aspire Z5763, princip je ale stejný jako u ATX: z 230 V AC vyrábí stejnosměrná napětí 12 V, 5 V a 3,3 V. Barvy vodičů: žlutá 12 V, červená 5 V, oranžová 3,3 V, černá zem. Nálepka na boku je produktová nálepka počítače (Windows 7, Core i5, NVIDIA…), štítek s výkonem a proudy zdroje na fotce vidět není.
 
 | Napětí | Barva vodiče | Napájí |
 |---|---|---|
@@ -2178,7 +2178,7 @@ Patice a čipset musí odpovídat generaci procesoru (kompatibilita!).
 
 ## Vnitřní struktura procesoru
 ![Blokové schéma procesoru Intel 8086](img/spi/16-8086.svg)
-: Blokové schéma je jen s čísly. **1** – obecné registry AX, BX, CX, DX (AH/AL…), SP, BP, SI, DI, **2** – segmentové registry CS, DS, SS, ES a registr IP, **3** – sčítačka adres, **4** – vnitřní adresová sběrnice, **5** – fronta instrukcí (6 bajtů; u 8088 4 bajty), **6** – řadič, **7** – jednotka rozhraní sběrnice, **8** – vnitřní datová sběrnice, **9** – ALU s registrem příznaků F, **10–12** – vnější adresová, datová a řídicí sběrnice. Horní část (2–5, 7) načítá instrukce z paměti, dolní (1, 6, 9) je vykonává.
+: Blokové schéma je jen s čísly. **1** – obecné registry AX, BX, CX, DX (AH/AL…), SP, BP, SI, DI, **2** – segmentové registry CS, DS, SS, ES a registr IP, **3** – sčítačka adres, **4** – vnitřní adresová sběrnice, **5** – fronta instrukcí (6 bajtů; u 8088 4 bajty – obrázek ji zjednodušeně kreslí se 4 sloty), **6** – řadič, **7** – jednotka rozhraní sběrnice, **8** – vnitřní datová sběrnice, **9** – ALU s registrem příznaků F, **10–12** – vnější adresová, datová a řídicí sběrnice. Horní část (2–5, 7) načítá instrukce z paměti, dolní (1, 6, 9) je vykonává.
 
 | Blok | Funkce |
 |---|---|
@@ -3089,7 +3089,7 @@ Hra pošle grafické kartě seznam objektů (postava, budovy, terén) složenýc
 
 ## Typy zvukových karet
 ![Zvukový čip C-Media CMI8738 pro interní zvukové karty PCI](img/spi/22-karta.jpg)
-: Detail čipu CMI8738 – jednočipový zvukový řadič, ze kterého se stavěly levné interní zvukové karty do slotu PCI. Obsahuje převodníky A/D a D/A a podporu prostorového zvuku. Kolem pouzdra jsou vývody (nožičky), přes které je připojený k desce.
+: Detail čipu CMI8738 (varianta s HSP56 softmodemem – zvuk + modem) – jednočipový zvukový řadič, ze kterého se stavěly levné interní zvukové karty do slotu PCI. Obsahuje převodníky A/D a D/A a podporu prostorového zvuku. Kolem pouzdra jsou vývody (nožičky), přes které je připojený k desce.
 
 | Typ | Popis | Použití |
 |---|---|---|

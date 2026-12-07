@@ -40,7 +40,7 @@ Základní pojmy:
 - **Přenosové médium** – kabel, optické vlákno nebo vzduch (rádiové vlny)
 - **Protokol** – dohodnutá pravidla komunikace (formát zpráv, pořadí, reakce na chyby)
 - **Šířka pásma (bandwidth)** – maximální přenosová rychlost spoje v **b/s** (bitech za sekundu)
-- **Propustnost (throughput)** – skutečně dosažená rychlost, je vždy nižší než šířka pásma
+- **Propustnost (throughput)** – skutečně dosažená rychlost, nejvýše rovna šířce pásma, v praxi kvůli režii a ztrátám nižší
 - **Latence** – zpoždění, doba průchodu dat sítí (ms)
 
 ## Druhy sítí podle rozlohy
@@ -257,7 +257,7 @@ Fyzická:    1011001110…                                    → bity
 Každá vrstva komunikuje **logicky se stejnou vrstvou** u protějšku (peer-to-peer komunikace vrstev) a **fyzicky jen se sousední vrstvou** na stejném zařízení.
 
 Cestou přes síť se mění jen část hlaviček:
-- **switch** čte jen MAC hlavičku (L2) a rámec nemění
+- **switch** čte jen MAC hlavičku (L2) a data rámce nemění (výjimkou je přidání/odebrání tagu 802.1Q, po kterém přepočítá FCS)
 - **router** rámec rozbalí, podle cílové **IP adresy** vybere cestu, sníží **TTL** a paket zabalí do **nového rámce** s novými MAC adresami
 - **IP adresy** a **porty** zůstávají od zdroje k cíli stejné (pokud do toho nevstoupí NAT)
 
@@ -497,7 +497,7 @@ Postup: zjistím, v kterém oktetu končí síťová část (/26 → 4. oktet), 
 ### Třídy (historické) a speciální rozsahy
 | Třída | 1. oktet | Výchozí maska |
 |---|---|---|
-| A | 1–126 | /8 |
+| A | 1–126 (formálně 0–127, 0 a 127 rezervované) | /8 |
 | B | 128–191 | /16 |
 | C | 192–223 | /24 |
 | D | 224–239 | multicast |
@@ -549,7 +549,7 @@ Typy komunikace: **unicast, broadcast, multicast** (IPv6 má navíc **anycast** 
 
 ## Techniky využití omezeného počtu IPv4
 ![NAT: překlad privátních adres na veřejnou adresu routeru](img/pss/04-nat.jpg)
-: Tři počítače s privátními adresami 192.168.100.x jsou za routerem s NAT, který má veřejnou adresu 145.12.131.7. **Krok 1 (Step 1):** počítač 192.168.100.3 pošle požadavek z portu 3855 na webový server (port 80). **Krok 2:** router si do tabulky NAT (NAT Translation Table) zapíše dvojici privátní adresa:port ↔ veřejná adresa:port. **Krok 3:** paket odchází do internetu už s veřejnou adresou 145.12.131.7 a portem 6282. Odpověď se podle tabulky vrátí správnému počítači.
+: Tři počítače s privátními adresami 192.168.100.x jsou za routerem s NAT, který má veřejnou adresu 145.12.131.7. **Krok 1 (Step 1):** počítač 192.168.100.3 pošle požadavek z portu 3855 na webový server (port 80). **Krok 2:** router si do tabulky NAT (NAT Translation Table) zapíše dvojici privátní adresa:port ↔ veřejná adresa:port. **Krok 3:** paket odchází do internetu už s veřejnou adresou 145.12.131.7 a portem 6282. Odpověď se podle tabulky vrátí správnému počítači. (Brána 192.168.1.1 uvedená v obrázku je chyba – brána musí být ve stejné podsíti jako počítače, např. 192.168.100.1.)
 
 Adres IPv4 je 2^32 ≈ **4,3 miliardy** a část z nich je rezervovaná. Regionální registry (**RIPE NCC** pro Evropu) volné adresy postupně vyčerpaly (APNIC 2011, RIPE NCC poslední blok /8 v roce 2012 a úplně v roce 2019, ARIN 2015), dnes se adresy jen přeprodávají. Řešení:
 
@@ -638,7 +638,7 @@ Na plášti je natištěn typ (U/UTP, F/UTP, S/FTP), kategorie, výrobce a tří
 | Subsystém | Popis | Médium |
 |---|---|---|
 | **Vstupní prostor (EF)** | místo vstupu kabelů poskytovatele do budovy | optika, metalika |
-| **Hlavní rozvaděč (MC / BD)** | serverovna, centrální bod budovy | – |
+| **Hlavní rozvaděč (ISO BD, v TIA MC; kampusový ISO CD)** | serverovna, centrální bod budovy | – |
 | **Páteřní (vertikální) kabeláž** | propojení hlavního a patrových rozvaděčů, mezi budovami | **optika**, Cat6a |
 | **Patrový rozvaděč (FD, v TIA HC / TR)** | rozvaděč na patře, switche a patch panely | – |
 | **Horizontální kabeláž** | od patch panelu k zásuvce, **max. 90 m** | UTP/FTP Cat6/6a |
@@ -675,7 +675,7 @@ Zdrojem je **PoE switch** nebo **PoE injektor**. Switch nejprve ověří, zda za
 ## Zapojení RJ-45
 
 ![Konektor RJ-45 (8P8C) s osmi kontakty](img/pss/05-rj45.png)
-: Detail konektoru zezadu proti světlu: je vidět osm pozlacených kontaktů očíslovaných 1–8. Na každý kontakt jde jeden vodič ze čtyř kroucených párů. Pořadí barev určuje norma T568A nebo T568B. Při pohledu na kontakty se západkou dole je pin 1 vlevo.
+: Šikmý pohled na stranu konektoru s kontakty: je vidět osm pozlacených kontaktů očíslovaných 1–8. Na každý kontakt jde jeden vodič ze čtyř kroucených párů. Pořadí barev určuje norma T568A nebo T568B. Při pohledu na kontakty se západkou dole je pin 1 vlevo.
 
 | Pin | **T568A** | **T568B** |
 |---|---|---|
@@ -807,7 +807,7 @@ Společné rysy WPAN: **krátký dosah** (jednotky až desítky metrů), **nízk
 ### Jak probíhá spojení
 1. **Vyhledávání (inquiry)** – zařízení v režimu viditelnosti odpoví na dotaz a sdělí svou adresu a jméno.
 2. **Párování (pairing)** – zařízení se navzájem ověří a vymění si **dlouhodobý klíč**. Dnes metodou **Secure Simple Pairing** – porovnání čísla na displejích, zadání PINu, nebo „Just Works“ (sluchátka bez displeje, nejméně bezpečné).
-3. **Připojení (bonding)** – spárovaná zařízení se příště spojí automaticky a komunikace je **šifrovaná**.
+3. **Připojení** – zařízení navážou spojení, komunikace je **šifrovaná**. Pokud si při párování klíče uložila (**bonding**), příště se spojí automaticky bez nového párování.
 
 ### Klasický Bluetooth vs. BLE
 | | **Bluetooth Classic (BR/EDR)** | **Bluetooth Low Energy (BLE)** |
@@ -889,7 +889,7 @@ Proč buňky: rádiové spektrum je omezené. Kdyby celou zemi pokrýval jeden s
 
 ### LTE (4G) – co přinesla
 - Celá síť je **paketová (IP)** – hovory jdou jako data (**VoLTE**), dříve se hovor přepínal do 2G/3G.
-- Modulace **OFDMA**, technologie **MIMO** (více antén), **agregace nosných** (sloučení více pásem pro vyšší rychlost).
+- Modulace **OFDM** (QPSK, 16/64/256-QAM), přístup **OFDMA** v downlinku a **SC-FDMA** v uplinku, technologie **MIMO** (více antén), **agregace nosných** (sloučení více pásem pro vyšší rychlost).
 - Zjednodušená architektura: základnová stanice **eNodeB** a jádro sítě **EPC**.
 
 ## Srovnání
@@ -1377,7 +1377,7 @@ Každé IPv6 rozhraní si po zapnutí **samo** vytvoří **link-local adresu fe8
 
 ## Zprávy ICMPv6 (NDP)
 - **RS (Router Solicitation)** – klient na ff02::2 (všechny routery): „Jsou tu routery?“
-- **RA (Router Advertisement)** – router na ff02::1 (všechny uzly), periodicky (podle RFC 4861 náhodně 200–600 s, Cisco výchozí 200 s) nebo jako odpověď na RS
+- **RA (Router Advertisement)** – router na ff02::1 (všechny uzly), periodicky (podle RFC 4861 náhodně asi 198–600 s, Cisco výchozí 200 s) nebo jako odpověď na RS
   - obsahuje **prefix** a jeho délku, **výchozí bránu** (zdrojová link-local adresa), MTU, hop limit
   - a **příznaky** určující metodu konfigurace
 
@@ -1412,7 +1412,7 @@ Každé IPv6 rozhraní si po zapnutí **samo** vytvoří **link-local adresu fe8
 2. Pošle **RS**, router odpoví **RA** s prefixem (např. 2001:db8:acad:1::/64)
 3. Klient doplní **64bitové ID rozhraní**:
    - **EUI-64** – z MAC adresy: rozdělí ji na půlky, vloží **FFFE** a invertuje 7. bit (U/L bit)
-   - **náhodné ID** (privacy extensions, RFC 4941/7217) – kvůli soukromí, dnes výchozí ve Windows, Androidu i macOS
+   - **náhodné ID** (privacy extensions, RFC 8981, dříve 4941; stabilní ID RFC 7217) – kvůli soukromí, dnes výchozí ve Windows, Androidu i macOS
 4. Ověří jedinečnost pomocí **DAD** (Neighbor Solicitation na vlastní adresu)
 5. Výchozí brána = link-local adresa routeru
 
@@ -1445,7 +1445,7 @@ Každá adresa vytvořená automaticky prochází stavy, které jsou vidět nap�
 
 ### Stálá a dočasná adresa – soukromí
 - Adresa vytvořená přes **EUI-64** obsahuje MAC adresu, takže zařízení by šlo **sledovat** napříč sítěmi (doma, ve škole, v kavárně má stále stejné ID rozhraní).
-- Proto systémy vytvářejí **stálou** adresu se stabilním, ale neprozrazujícím ID (RFC 7217 – odvozeno z prefixu a tajného klíče) pro příchozí spojení a k ní **dočasnou** náhodnou adresu (RFC 4941) pro odchozí spojení do internetu.
+- Proto systémy vytvářejí **stálou** adresu se stabilním, ale neprozrazujícím ID (RFC 7217 – odvozeno z prefixu a tajného klíče) pro příchozí spojení a k ní **dočasnou** náhodnou adresu (RFC 8981, dříve RFC 4941) pro odchozí spojení do internetu.
 - Dočasná adresa se pravidelně obměňuje, staré přecházejí do stavu deprecated.
 - Pro správce to znamená, že jedno zařízení má **několik adres** současně a bez stateful DHCPv6 nebo sběru tabulek sousedů ze switchů se špatně dohledává.
 
@@ -1770,7 +1770,7 @@ Proč je poslední míle problém: páteř je sdílena miliony zákazníků, tak
 | Technologie | Médium | Typická rychlost (down/up) | Poznámka |
 |---|---|---|---|
 | **ADSL2+** | telefonní dvojlinka | do 24 / 1 Mb/s | asymetrická, klesá se vzdáleností |
-| **VDSL2** | telefonní dvojlinka | do 100 / 40 Mb/s (s vectoringem až 250) | krátké vzdálenosti od ústředny / skříně |
+| **VDSL2** | telefonní dvojlinka | do 100 / 40 Mb/s (profil 17a s vectoringem ~100, supervectoring 35b až 250–300) | krátké vzdálenosti od ústředny / skříně |
 | **Kabelová TV (DOCSIS 3.0/3.1)** | koaxiál (HFC) | stovky Mb/s až 1 Gb/s | sdílené médium v segmentu |
 | **FTTH (GPON / XGS-PON)** | optika až do domu | 1 Gb/s – 10 Gb/s | nejlepší kvalita a latence |
 | **Wi-Fi / mikrovlnné spoje** | rádio 5 / 10 / 60 GHz | desítky až stovky Mb/s | rychlá výstavba, nutná přímá viditelnost |
@@ -2074,7 +2074,7 @@ Proč hub nahradil switch – příklad: na 8portovém hubu 100 Mb/s si všech 8
 
 ## Switch (přepínač)
 ![Switche a patch panely v 19" rozvaděči](img/pss/14-switche.jpg)
-: Typické zapojení v racku: nahoře a mezi switchi jsou **patch panely**, do kterých je zezadu napevno zakončená kabeláž z místností. Krátké šedé patch kabely vedou z patch panelu do portů switchů. Organizéry po stranách drží kabely v pořádku. Díky tomu se zařízení dá přepojit bez zásahu do pevné kabeláže.
+: Typické zapojení v racku: nahoře jsou tři **patch panely**, do kterých je zezadu napevno zakončená kabeláž z místností. Mezi switchi je kabelový organizér. Šedé patch kabely vedou z patch panelu do portů switchů, delší kabely jsou stočené do smyček. Úplně dole je router Cisco řady 800. Díky tomu se zařízení dá přepojit bez zásahu do pevné kabeláže.
 
 - Pracuje s **MAC adresami** – vede **tabulku MAC adres (CAM)**: MAC ↔ port ↔ VLAN
 - **Učení** podle zdrojové MAC, **předávání** podle cílové MAC; neznámá cílová MAC nebo broadcast → **flooding** na všechny porty ve VLAN
@@ -2419,7 +2419,7 @@ Typický provoz mezi zónami:
 | internet → DMZ | jen konkrétní služby (443 na webserver, 25 na mail) |
 | internet → LAN | **zakázáno** (kromě odpovědí na spojení zevnitř) |
 | DMZ → LAN | zakázáno, výjimky jen pro nutné služby (např. databáze) |
-| LAN → DMZ | správa serverů jen z management sítě |
+| LAN → DMZ | jen potřebné služby (web, mail); správa serverů (SSH/RDP) jen z management sítě |
 | hosté → LAN | zakázáno, jen internet |
 
 Když útočník ovládne server v DMZ, firewall mu stále brání v přístupu do vnitřní sítě.
@@ -2517,8 +2517,8 @@ PORT     STATE     SERVICE
 3389/tcp filtered  ms-wbt-server
 ~~~
 - **open** – služba naslouchá a firewall ji propouští (odpověď SYN/ACK).
-- **closed** – firewall paket propustil, ale na portu nic neběží (odpověď RST).
-- **filtered** – nepřišla žádná odpověď, paket **zahodil firewall**.
+- **closed** – přišla odpověď RST: na portu nic neběží (nebo RST poslal firewall s akcí reject).
+- **filtered** – nepřišla žádná odpověď nebo přišlo ICMP unreachable, paket **zahodil/odmítl firewall**.
 
 Skenovat se smí jen vlastní síť nebo síť, kde k tomu máme **písemné povolení** – skenování cizích systémů může být trestné.
 
@@ -2561,7 +2561,7 @@ Podle služby, kterou poskytují: **souborový, doménový řadič (Active Direc
 
 ## Provedení serverů
 ![Rackové servery v datovém centru](img/pss/17-rack.jpg)
-: Otevřený 19" rozvaděč se šesti rackovými servery nad sebou, každý zabírá 1–2U. Nahoře je patch panel. Na předních panelech jsou šachty pro disky vyměnitelné za chodu (hot-swap) a stavové LED. Vzadu bývají dva zdroje a síťové porty.
+: Otevřený 19" rozvaděč se šesti rackovými servery nad sebou, jde o Dell PowerEdge 2850, každý zabírá 2U. Nahoře je aktivní prvek s LED (nejspíš KVM přepínač). Šachty pro disky vyměnitelné za chodu (hot-swap) jsou schované za perforovaným čelním krytem. Vzadu bývají dva zdroje a síťové porty.
 
 - **Tower** – samostatně stojící, malé firmy, tichý
 - **Rack** – do 19" rozvaděče, výška **1U, 2U, 4U**; nejběžnější
@@ -3050,7 +3050,7 @@ STP navrhla **Radia Perlman** v roce **1985** ve firmě DEC. Úkolem bylo, aby m
 
 ## Algoritmus STP – krok za krokem
 1. **Volba root bridge** – vyhrává switch s **nejnižším Bridge ID** (nejnižší priorita, při shodě nejnižší MAC). Všechny jeho porty jsou designated.
-2. **Root porty** – každý ostatní switch zvolí **jeden port s nejnižší cenou cesty k rootu** (při shodě nejnižší BID souseda, pak nejnižší port ID)
+2. **Root porty** – každý ostatní switch zvolí **jeden port s nejnižší cenou cesty k rootu** (při shodě nejnižší BID souseda, pak nejnižší port ID souseda – odesílatele BPDU)
 3. **Designated porty** – na každém segmentu jeden port, který má nejnižší cenu k rootu a předává provoz do segmentu
 4. **Zbývající porty** se **zablokují** (alternate / blocking)
 
@@ -3115,13 +3115,13 @@ U klasického STP s jednou instancí by jedna z linek stála nevyužitá.
 - **Loop Guard**, **BPDU Filter**, **UplinkFast / BackboneFast** (Cisco, starší)
 
 ### Jak BPDU fungují
-Root bridge každé 2 s posílá BPDU, ostatní switche je přeposílají dál s připočtenou cenou své linky. Když BPDU přestanou chodit (po **max age 20 s**) nebo přijde **TCN** (Topology Change Notification), switche přepočítají strom a zkrátí dobu uchování MAC adres v tabulce, aby se rychle naučily nové cesty.
+Root bridge každé 2 s posílá BPDU, ostatní switche je přeposílají dál s připočtenou cenou své linky. Když BPDU přestanou chodit (po **max age 20 s**) switche přepočítají strom. Když přijde **TCN** (Topology Change Notification), strom se nepřepočítává – switche jen zkrátí dobu uchování MAC adres v tabulce (na 15 s), aby se rychle naučily nové cesty.
 
 ## Konfigurace (Cisco)
 ~~~cisco
 spanning-tree mode rapid-pvst
 spanning-tree vlan 1,10,20 root primary
-spanning-tree vlan 1,10,20 priority 4096
+! nebo místo root primary ručně: spanning-tree vlan 1,10,20 priority 4096
 !
 interface range f0/1 - 20
  spanning-tree portfast
@@ -3584,7 +3584,7 @@ interface g0/1
 Útočník (IP 10.0.0.66, MAC AA) posílá oběti opakovaně ARP odpovědi „IP 10.0.0.1 (brána) má MAC AA“ a bráně „IP oběti má MAC AA“. Obě strany si přepíší ARP tabulku a posílají provoz útočníkovi, který ho čte a přeposílá dál – oběť nic nepozná. DAI porovná ARP odpověď s tabulkou DHCP snoopingu: IP 10.0.0.1 k MAC AA nepatří → zpráva se zahodí a zaloguje.
 
 ## IP Source Guard
-Na portu povolí jen provoz se **zdrojovou IP (a MAC)**, kterou zařízení dostalo z DHCP → brání podvržení adresy.
+Na portu povolí jen provoz se **zdrojovou IP**, kterou zařízení dostalo z DHCP → brání podvržení adresy. Kontrola i **MAC** vyžaduje \`ip verify source port-security\` (se zapnutým port-security).
 ~~~cisco
 interface f0/1
  ip verify source
@@ -3822,7 +3822,7 @@ Konkrétní ceny se mění, u maturity je podstatné umět zdůvodnit, **na čem
 
 ## Triáda CIA
 ![Triáda CIA: důvěrnost, integrita a dostupnost](img/pss/25-cia.svg)
-: Uprostřed je chráněná **informace** (Information). Kolem ní trojúhelník **CIA**: Confidentiality = důvěrnost, Integrity = integrita, Availability = dostupnost. Další kruh ukazuje, kde informace žije: Hardware, Software, Communication (komunikace). Vnější kruhy jsou vrstvy ochrany: **fyzická** (Physical security), **personální** (Personal security) a **organizační** (Organizational security).
+: Uprostřed je chráněná **informace** (Information). Kolem ní trojúhelník **CIA**: Confidentiality = důvěrnost, Integrity = integrita, Availability = dostupnost. Další kruh ukazuje, kde informace žije: Hardware, Software, Communication (komunikace). Vnější kruhy jsou vrstvy ochrany: **fyzická** (Physical security), **personální** (Personnel security; v obrázku chybně „Personal“) a **organizační** (Organizational security).
 
 | Pilíř | Význam | Prostředky |
 |---|---|---|
