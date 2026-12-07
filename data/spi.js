@@ -33,7 +33,7 @@ window.MATURITA_DATA.spi = {
 | **Odpor** | R | ohm (Ω) | jak moc vodič brání průchodu proudu |
 | **Výkon** | P | watt (W) | kolik energie spotřebič odebírá za sekundu |
 | **Energie** | W | joule (J), kilowatthodina (kWh) | spotřebovaná práce – podle ní se platí elektřina |
-| **Frekvence** | f | hertz (Hz) | kolikrát za sekundu střídavý proud změní směr tam a zpět |
+| **Frekvence** | f | hertz (Hz) | počet period za sekundu (při 50 Hz změní proud směr 100×) |
 | Kapacita | C | farad (F) | schopnost kondenzátoru uchovat náboj |
 
 Základní vztahy, které stačí znát:
@@ -87,7 +87,7 @@ Příklad z praxe: LED potřebuje asi 2 V a 20 mA. Když ji připojíme na 5 V, 
 
 ### Jak střídavý proud vzniká
 - Základem je **elektromagnetická indukce** (Faraday): když se mění magnetické pole procházející cívkou, indukuje se v ní napětí.
-- **Alternátor** (generátor) v elektrárně: v nehybných cívkách (stator) se otáčí elektromagnet (rotor). Při otáčení se magnetické pole střídavě přibližuje a vzdaluje, obrací se jeho směr – v cívkách vzniká napětí, které mění polaritu. **Jedna otáčka = jedna perioda**.
+- **Alternátor** (generátor) v elektrárně: v nehybných cívkách (stator) se otáčí elektromagnet (rotor). Při otáčení se magnetické pole střídavě přibližuje a vzdaluje, obrací se jeho směr – v cívkách vzniká napětí, které mění polaritu. U dvoupólového alternátoru platí **jedna otáčka = jedna perioda**; obecně f = p · n (p = počet pólových dvojic), proto pomalé vodní alternátory mají mnoho pólů.
 - Turbínu roztáčí pára (uhelná a jaderná elektrárna), voda (vodní elektrárna) nebo vítr. Rotor dvoupólového alternátoru se točí **3 000 ot./min**, což dává **50 Hz**.
 - **Elektrárny vyrábějí třífázový proud** – tři cívky posunuté o třetinu otáčky, tři sinusovky posunuté v čase.
 - Střídavý proud vyrábí i **střídač (invertor)** z DC – u solárních elektráren, v UPS, v elektromobilech pro motor.
@@ -103,7 +103,7 @@ Příklad z praxe: LED potřebuje asi 2 V a 20 mA. Když ji připojíme na 5 V, 
 ### Proč se v síti používá AC
 - **Transformátor** umí velmi jednoduše a s malými ztrátami měnit velikost střídavého napětí – se stejnosměrným proudem nefunguje.
 - Ztráty ve vedení vznikají ohříváním vodičů a rostou s **proudem**. Když se stejný výkon přenáší vyšším napětím, stačí menší proud → menší ztráty a tenčí vodiče.
-- Proto se napětí z elektrárny zvýší na **110–400 kV** (přenosová soustava), v rozvodnách se postupně snižuje na **22 kV** a v trafostanici na **400/230 V** pro domácnosti.
+- Proto se napětí z elektrárny zvýší na **400 nebo 220 kV** (přenosová soustava), v rozvodnách se postupně snižuje na **110 kV** a **22 kV** (distribuční soustava) a v trafostanici na **400/230 V** pro domácnosti.
 - **Alternátory** jsou jednodušší a spolehlivější než stejnosměrná dynama, **třífázové motory** jsou jednoduché a odolné.
 - Historicky šlo o „válku proudů“ – Edison prosazoval DC, Tesla a Westinghouse AC, které zvítězilo právě díky transformátorům.
 
@@ -213,7 +213,7 @@ Dvě elektrody – **anoda (A)** a **katoda (K)**, katoda je označena proužkem
 
 ### Usměrňovače
 - **Jednocestný** – 1 dioda, propustí jen jednu půlvlnu
-- **Dvoucestný (Graetzův můstek)** – 4 diody, využije obě půlvlny
+- **Dvoucestný** – využije obě půlvlny; nejčastěji jako **Graetzův můstek** (4 diody), případně 2 diody s transformátorem s vyvedeným středem
 - Za usměrňovačem **filtrační kondenzátor** vyhladí zvlnění, dále stabilizátor
 
 ### Výpočet předřadného rezistoru LED
@@ -298,7 +298,7 @@ V praxi se ochrany **kombinují kaskádově** – hrubou ochranu (bleskojistka, 
 ## Tranzistor jako spínač
 Tranzistor pracuje ve dvou krajních stavech:
 - **Rozepnuto (cut-off, nevodivý stav)** – neprotéká proud
-- **Sepnuto (saturace)** – minimální úbytek napětí, prochází plný proud
+- **Sepnuto** (u BJT **saturace**, u MOSFETu **odporová oblast**) – minimální úbytek napětí, prochází plný proud
 
 Spínač má malé ztráty, protože buď neteče proud, nebo je na něm malé napětí. Největší ztráty vznikají **při přepínání** → důležitá je rychlost.
 
@@ -340,8 +340,8 @@ Spínač má malé ztráty, protože buď neteče proud, nebo je na něm malé n
 - Použití: **frekvenční měniče**, střídače fotovoltaiky, elektromobily, indukční vaření, svářečky
 
 ## Tyristor (SCR)
-![Tyristor Tesla KU208](img/spi/03-ku208.jpg)
-: Tyristor KU208 z Tesly Rožnov ve šroubovacím kovovém pouzdře. Závit dole slouží k přišroubování na chladič a zároveň je to vývod anody, nahoře jsou vývody katody a řídicí elektrody (gate). Používal se ve stmívačích, regulátorech otáček a spínačích střídavého proudu.
+![Sovětský triak КУ208 v pouzdře výkonového tyristoru](img/spi/03-ku208.jpg)
+: Sovětský triak (symetrický tyristor) КУ208Б, označený azbukou, ve šroubovacím kovovém pouzdře – stejné pouzdro mají výkonové tyristory. Závit dole slouží k přišroubování na chladič a zároveň je to vývod jedné hlavní elektrody (u tyristoru anoda), nahoře je druhá hlavní elektroda (u tyristoru katoda) a řídicí elektroda (gate). Používal se ve stmívačích, regulátorech otáček a spínačích střídavého proudu.
 
 - Čtyřvrstvá struktura **PNPN**, elektrody **anoda, katoda, řídicí elektroda (gate)**
 - Sepne se **impulzem do gate** a pak **zůstává sepnutý**, dokud proud neklesne pod **přídržný proud**
@@ -354,7 +354,7 @@ Spínač má malé ztráty, protože buď neteče proud, nebo je na něm malé n
   - **Fázová regulace** – sepnutí v určitém okamžiku každé půlvlny → stmívače, regulace otáček vrtačky, topení
   - Elektrody: A1 (MT1), A2 (MT2), gate
 - **Diak** – obousměrná dioda bez řídicí elektrody, sepne po dosažení průrazného napětí (~30 V); používá se ke **spouštění triaku**
-- **Polovodičové relé (SSR)** – optotriak + triak v pouzdře, spínání v nule (zero-cross), bez jisker a opotřebení
+- **Polovodičové relé (SSR)** – optotriak + triak v pouzdře, často se spínáním v nule (zero-cross; existují i varianty s okamžitým spínáním a DC SSR s MOSFETy), bez jisker a opotřebení
 
 ### Příklad – stmívač žárovky
 Triak je zapojen v sérii se žárovkou na 230 V. Potenciometr s kondenzátorem určuje, jak dlouho po začátku každé půlvlny se nabíjí kondenzátor, až diak „prorazí“ a pošle impulz do gate triaku. Čím později triak sepne, tím menší část půlvlny projde do žárovky a tím méně svítí. Stejný princip se používá k regulaci otáček vrtačky nebo vysavače.
@@ -636,9 +636,9 @@ Linka plní lahve nápojem. **Optický snímač** zjistí, že pod plnicí hlavo
 | **IL (Instruction List)** | textový | jako assembler (zastaralý) |
 | **SFC (Sequential Function Chart)** | grafický | kroky a přechody – sekvenční řízení |
 
-Příklad v ST – samodržný obvod (start/stop motoru):
+Příklad v ST – samodržný obvod (start/stop motoru), tlačítko Stop je rozpínací (NC), v klidu tedy dává 1:
 ~~~pascal
-Motor := (Start OR Motor) AND NOT Stop;
+Motor := (Start OR Motor) AND Stop;
 ~~~
 
 ### Proč PLC a ne běžný počítač
@@ -672,7 +672,7 @@ Na lince je tlačítko START, STOP a nouzové zastavení. Program v příčkové
 
 ## Průmyslová komunikace
 - **Unifikované signály**: **4–20 mA** (odolný proti rušení, 4 mA = 0 %, poznáme přerušení vodiče), 0–10 V
-- **Průmyslové sběrnice (fieldbus)**: **PROFIBUS**, **Modbus RTU** (RS-485), CAN/CANopen, AS-i, IO-Link
+- **Průmyslové sběrnice (fieldbus)**: **PROFIBUS**, **Modbus RTU** (RS-485), CAN/CANopen, AS-i; **IO-Link** není sběrnice, ale spojení bod–bod mezi masterem a jedním snímačem
 - **Průmyslový Ethernet**: **PROFINET**, **EtherNet/IP**, EtherCAT, **Modbus TCP**
 - **OPC UA** – nezávislá komunikace mezi PLC, SCADA a IT systémy
 - Požadavek **reálného času** (deterministická odezva)
@@ -689,9 +689,9 @@ Na lince je tlačítko START, STOP a nouzové zastavení. Program v příčkové
 - Strojové vidění, autonomní mobilní roboti (AGV/AMR) ve skladech
 
 ## Historie automatizace
-- **18. století** – Wattův odstředivý regulátor otáček parního stroje, první zpětnovazební regulace.
+- **18. století** – Wattův odstředivý regulátor otáček parního stroje – první široce rozšířená průmyslová zpětnovazební regulace (starší jsou např. plovákové regulátory starověku).
 - **Začátek 20. století** – pásová výroba (Ford), řízení pomocí **reléových rozvaděčů** – změna programu znamenala přepojení drátů.
-- **1968** – první **PLC** (Modicon) pro General Motors, nahradilo reléovou logiku programem.
+- **1968–1969** – první **PLC** (Modicon 084, zadání GM 1968, dodán 1969) pro General Motors, nahradilo reléovou logiku programem.
 - **70.–90. léta** – průmyslové sběrnice (Profibus), vizualizace SCADA, průmyslové roboty.
 - **Současnost** – **Průmysl 4.0**: propojení výroby s IT, sběr dat, digitální dvojče, prediktivní údržba, umělá inteligence.
 
@@ -785,8 +785,8 @@ Binární snímače mají výstup **PNP** (spíná +24 V – běžné v Evropě)
 |---|---|---|---|
 | **Odporový kovový (Pt100, Pt1000)** | odpor platiny roste s teplotou (100 Ω při 0 °C) | −200 až 850 °C | přesný, lineární, průmysl |
 | **Termistor NTC / PTC** | odpor polovodiče klesá (NTC) / roste (PTC) | −50 až 150 °C | levný, citlivý, nelineární; PTC jako ochrana |
-| **Termočlánek** | **termoelektrický jev** – napětí na spoji dvou kovů (typ K, J) | až 1800 °C | aktivní, vysoké teploty, malé napětí (µV/°C) |
-| **Polovodičový (integrovaný)** | PN přechod | −55 až 150 °C | digitální výstup (DS18B20, LM35) |
+| **Termočlánek** | **termoelektrický jev** – napětí úměrné **rozdílu teplot** měřicího a srovnávacího spoje dvou kovů (typ K, J) – nutná kompenzace studeného konce | až 1800 °C | aktivní, vysoké teploty, malé napětí (µV/°C) |
+| **Polovodičový (integrovaný)** | PN přechod | −55 až 150 °C | analogový (LM35, 10 mV/°C) i digitální výstup (DS18B20) |
 | **Pyrometr / termokamera** | infračervené záření | bezdotykově | pohyblivé a horké předměty |
 
 ### Příklad – měření teploty v serverovně
@@ -895,7 +895,7 @@ Mikrořadič nedokáže motor napájet přímo (výstup dá jen desítky mA). Me
 - Rotor se otáčí **pomaleji** než pole – **skluz** (asi 2–6 %) – proto „asynchronní“. Kdyby se točil stejně rychle, pole by vůči němu stálo, neindukoval by se proud a nevznikl by moment.
 - Rotor nakrátko (**klec**) nebo kroužkový
 - **Otáčky pole** závisí na frekvenci a počtu pólů motoru → při 50 Hz: 3000, 1500, 1000 ot/min; motor se štítkem 1450 ot/min je tedy čtyřpólový se skluzem
-- Jednofázový asynchronní motor potřebuje **rozběhový kondenzátor** (pračky, čerpadla)
+- Jednofázový asynchronní motor potřebuje rozběhové opatření, nejčastěji **kondenzátor** (pračky, čerpadla); malé ventilátory mají **stíněný pól**
 - Problém: velký **záběrný proud** (5–8× jmenovitý)
 
 ### Synchronní motor
@@ -977,7 +977,7 @@ Jmenovitý výkon (kW), napětí, proud, **otáčky**, **moment** (N·m), účin
 - **Kryty a blokování** pohyblivých částí, aby obsluha nesáhla do běžícího stroje.
 
 ## Energetická účinnost
-Elektromotory spotřebují zhruba **polovinu elektrické energie v průmyslu**. Proto existují třídy účinnosti **IE1 až IE5** a EU vyžaduje u nových motorů minimálně IE3. Největší úsporu přinese **frekvenční měnič** u čerpadel a ventilátorů – místo škrcení ventilem se jen sníží otáčky.
+Elektromotory spotřebují zhruba **dvě třetiny elektrické energie v průmyslu** (a asi 45 % veškeré elektřiny). Proto existují třídy účinnosti **IE1 až IE5** a EU vyžaduje u nových motorů 0,75–1 000 kW minimálně IE3, u 75–200 kW od roku 2023 **IE4**. Největší úsporu přinese **frekvenční měnič** u čerpadel a ventilátorů – místo škrcení ventilem se jen sníží otáčky.
 `
     },
     {
@@ -1002,7 +1002,7 @@ V běžné domácnosti jich jsou desítky až stovky: v pračce, mikrovlnce, dá
 
 ## Architektura
 - **Harvardská** – oddělená paměť a sběrnice pro **program a data** → současný přístup, typické pro MCU (AVR, PIC)
-- **Von Neumannova** – společná paměť pro program i data (klasické PC; ARM Cortex-M je modifikovaná harvardská)
+- **Von Neumannova** – společná paměť pro program i data (klasické PC; ARM Cortex-M3/M4/M7 jsou modifikované harvardské, Cortex-M0/M0+ von Neumannovy)
 - **RISC** – malá sada jednoduchých instrukcí, většina za 1 takt (AVR, ARM, RISC-V)
 - **CISC** – složité instrukce (x86, 8051)
 - Šířka: **8bitové** (AVR, PIC, 8051), **16bitové** (MSP430), **32bitové** (ARM Cortex-M, ESP32, RISC-V)
@@ -1051,7 +1051,7 @@ Program zůstává ve Flash i bez napájení, proto zařízení funguje hned po 
 
 ## Rodiny mikrořadičů
 ![Arduino Uno s mikrořadičem ATmega328P](img/spi/08-arduino.jpg)
-: Deska Arduino Uno: vlevo USB konektor (programování a napájení) a napájecí konektor, uprostřed čip mikrořadiče **ATmega328P**. Na horní liště jsou digitální piny 0–13 (piny označené vlnovkou umí PWM), na dolní napájecí piny (5V, 3.3V, GND) a analogové vstupy A0–A5. Krystal vedle mikrořadiče určuje takt 16 MHz.
+: Deska Arduino Uno: vlevo USB konektor (programování a napájení) a napájecí konektor, uprostřed čip mikrořadiče **ATmega328P**. Na horní liště jsou digitální piny 0–13 (piny označené vlnovkou umí PWM), na dolní napájecí piny (5V, 3.3V, GND) a analogové vstupy A0–A5. Takt 16 MHz pro ATmega328P dává malý keramický rezonátor; kovový krystal u USB konektoru patří převodníku USB (ATmega16U2).
 
 | Rodina | Výrobce | Vlastnosti | Příklad |
 |---|---|---|---|
@@ -1333,7 +1333,7 @@ Přirovnání: student píše úkol (hlavní program). Zazvoní telefon (přeru�
 
 ## Výstupy mikrořadiče (GPIO)
 - Logické úrovně **0 V / 3,3 V** (ESP32, STM32) nebo **5 V** (ATmega)
-- Max. proud pinu ~ **20–40 mA** (celkový limit pouzdra), ESP32 jen ~12 mA doporučeně
+- Max. proud pinu ~ **20–40 mA** (celkový limit pouzdra), ESP32 ~20 mA (max. ~40 mA), ESP8266 jen ~12 mA
 - Režimy výstupu:
   - **Push-pull** – aktivně tlačí do 1 i 0 (standard)
   - **Open-drain / open-collector** – umí jen stáhnout k 0, log. 1 dává **pull-up rezistor** (I²C, sdílené linky, jiné napětí)
@@ -1418,7 +1418,7 @@ ESP32 podle vlhkosti půdy zapíná **čerpadlo 12 V** přes **logic-level MOSFE
 ## Bezpečnost výstupů
 - Výstupy zajišťující bezpečnost (nouzové zastavení) nesmí záviset jen na programu – používají se **bezpečnostní relé** nebo **bezpečnostní PLC** se zdvojenými výstupy.
 - Program musí řešit stav **po startu a při chybě** – výstupy přejdou do bezpečného stavu (motor stojí, ventil zavřený).
-- Ovládání zátěží 230 V patří do **rozvaděče** s jištěním, provádí ho osoba s elektrotechnickou kvalifikací (vyhláška 50/1978 Sb., nově zákon 250/2021 Sb.).
+- Ovládání zátěží 230 V patří do **rozvaděče** s jištěním, provádí ho osoba s elektrotechnickou kvalifikací (dříve vyhláška 50/1978 Sb., dnes zákon 250/2021 Sb. a nařízení vlády 194/2022 Sb.).
 
 ## Typické chyby
 - Přímé připojení relé nebo motoru na pin mikrořadiče (přetížení, zničení).
@@ -1467,7 +1467,7 @@ ESP32 podle vlhkosti půdy zapíná **čerpadlo 12 V** přes **logic-level MOSFE
 | **Bluetooth LE** | ~10–50 m | střední | **velmi nízká** | nositelná elektronika, majáky |
 | **Zigbee** | ~10–100 m (mesh) | nízká (250 kb/s) | nízká | chytrá domácnost (Philips Hue) |
 | **Z-Wave** | ~30–100 m (mesh) | nízká | nízká | domácí automatizace |
-| **Thread / Matter** | mesh, IPv6 | nízká | nízká | nový standard chytré domácnosti |
+| **Thread** (+ aplikační standard Matter) | mesh, IPv6 | nízká | nízká | nový standard chytré domácnosti |
 | **LoRaWAN** | **km (2–15 km)** | velmi nízká | velmi nízká | **LPWAN** – měření, zemědělství, města |
 | **Sigfox** | km | velmi nízká | velmi nízká | LPWAN |
 | **NB-IoT / LTE-M** | km (mobilní síť) | nízká | nízká | vodoměry, sledování |
@@ -1478,7 +1478,7 @@ ESP32 podle vlhkosti půdy zapíná **čerpadlo 12 V** přes **logic-level MOSFE
 ### Jak vybrat technologii
 - Senzor na baterii, posílá pár bajtů za hodinu, je daleko (pole, vodoměr ve sklepě) → **LoRaWAN** nebo **NB-IoT**.
 - Zařízení v bytě napájené ze sítě, potřebuje přenášet video → **Wi-Fi**.
-- Desítky čidel a vypínačů v domě na baterie → **Zigbee / Thread** (mesh – každé síťově napájené zařízení zesiluje signál pro další).
+- Desítky čidel a vypínačů v domě na baterie → **Zigbee / Thread** (mesh – každé síťově napájené zařízení funguje jako směrovač a přeposílá zprávy dalším).
 - Fitness náramek s mobilem → **Bluetooth LE**.
 Platí kompromis: **čím větší dosah a menší spotřeba, tím méně dat**.
 
@@ -1750,7 +1750,7 @@ Dobrý regulátor je **rychlý, s malým nebo žádným překmitem a bez trvalé
 | Generace | Období | Technologie | Příklad |
 |---|---|---|---|
 | 0. | do 1945 | mechanické, **relé** | Z3 (Konrad Zuse) |
-| 1. | 1945–1955 | **elektronky** | ENIAC, v ČR SAPO |
+| 1. | 1945–1955 | **elektronky** | ENIAC, v ČR EPOS 1 (SAPO – převážně reléový) |
 | 2. | 1955–1965 | **tranzistory** | IBM 7090 |
 | 3. | 1965–1980 | **integrované obvody** | IBM System/360 |
 | 4. | od 1971 | **mikroprocesory** (VLSI) | Intel 4004, IBM PC (1981) |
@@ -1861,7 +1861,7 @@ Uživatel klikne myší (vstupní zařízení → přerušení). Operační syst
 - Výkon určuje nejslabší článek (**úzké hrdlo**) – např. pomalý disk nebo málo RAM
 
 ## Vývoj a trendy
-- **Moorův zákon** – počet tranzistorů na čipu se zhruba každé dva roky zdvojnásobuje. Zpomaluje se, protože se blížíme fyzikálním limitům (tranzistory o velikosti několika nm).
+- **Moorův zákon** – počet tranzistorů na čipu se zhruba každé dva roky zdvojnásobuje. Zpomaluje se, protože se blížíme fyzikálním limitům (označení „3 nm“ je už jen obchodní název generace výroby, skutečné rozměry tranzistorů jsou desítky nm).
 - Místo zvyšování frekvence (od roku 2005 kolem 3–5 GHz kvůli teplu) se zvyšuje **počet jader** a přidávají se specializované jednotky – **GPU**, **NPU** pro umělou inteligenci, kodéry videa.
 - **ARM** procesory (mobily, Apple M, servery) konkurují x86 díky nízké spotřebě.
 - **Cloud a virtualizace** – výpočetní výkon se pronajímá podle potřeby.
@@ -1953,10 +1953,10 @@ Tento princip mají i nabíječky mobilů a adaptéry notebooků – proto jsou 
 ## Certifikace 80 PLUS (účinnost při 230 V, 50 % zátěže)
 | Úroveň | Účinnost cca |
 |---|---|
-| 80 PLUS (White) | 82 % |
-| Bronze | 85 % |
-| Silver | 88 % |
-| **Gold** | **90–92 %** (běžný doporučený standard) |
+| 80 PLUS (White) | 85 % |
+| Bronze | 88 % |
+| Silver | 90 % |
+| **Gold** | **92 %** (běžný doporučený standard) |
 | Platinum | 94 % |
 | Titanium | 96 % |
 
@@ -2146,7 +2146,7 @@ Patice a čipset musí odpovídat generaci procesoru (kompatibilita!).
 - **80. léta** – IBM PC/AT, sloty ISA, BIOS v ROM.
 - **1995** – standard **ATX** od Intelu (dodnes platný), sloty PCI a AGP pro grafiku.
 - **2000s** – PCI Express nahradil PCI i AGP, SATA nahradil PATA.
-- **Kolem 2010** – řadič paměti a PCIe pro grafiku se přesunuly z čipsetu (severní můstek) **přímo do procesoru**; BIOS nahrazen **UEFI**.
+- **2003–2011** – řadič paměti (AMD 2003, Intel 2008) a PCIe pro grafiku se přesunuly z čipsetu (severní můstek) **přímo do procesoru**; BIOS nahrazen **UEFI**.
 - **Současnost** – PCIe 5.0, DDR5, USB4, M.2 sloty přímo pro NVMe disky.
 
 ## Výběr základní desky
@@ -2178,7 +2178,7 @@ Patice a čipset musí odpovídat generaci procesoru (kompatibilita!).
 
 ## Vnitřní struktura procesoru
 ![Blokové schéma procesoru Intel 8086](img/spi/16-8086.svg)
-: Blokové schéma je jen s čísly. **1** – obecné registry AX, BX, CX, DX (AH/AL…), SP, BP, SI, DI, **2** – segmentové registry CS, DS, SS, ES a registr IP, **3** – sčítačka adres, **4** – vnitřní adresová sběrnice, **5** – fronta instrukcí (4 bajty), **6** – řadič, **7** – jednotka rozhraní sběrnice, **8** – vnitřní datová sběrnice, **9** – ALU s registrem příznaků F, **10–12** – vnější adresová, datová a řídicí sběrnice. Horní část (2–5, 7) načítá instrukce z paměti, dolní (1, 6, 9) je vykonává.
+: Blokové schéma je jen s čísly. **1** – obecné registry AX, BX, CX, DX (AH/AL…), SP, BP, SI, DI, **2** – segmentové registry CS, DS, SS, ES a registr IP, **3** – sčítačka adres, **4** – vnitřní adresová sběrnice, **5** – fronta instrukcí (6 bajtů; u 8088 4 bajty), **6** – řadič, **7** – jednotka rozhraní sběrnice, **8** – vnitřní datová sběrnice, **9** – ALU s registrem příznaků F, **10–12** – vnější adresová, datová a řídicí sběrnice. Horní část (2–5, 7) načítá instrukce z paměti, dolní (1, 6, 9) je vykonává.
 
 | Blok | Funkce |
 |---|---|
@@ -2270,7 +2270,7 @@ Instrukční cyklus se rozdělí na fáze a **každá fáze zpracovává jinou i
 - **Cache** (L2, L3)
 - **IPC** – instrukcí za takt (architektura)
 - **TDP** (W) – tepelný výkon pro dimenzování chlazení
-- **Výrobní proces** (nm – např. „3 nm“) – menší tranzistory = méně energie, víc jader
+- **Výrobní proces** (nm – např. „3 nm“, dnes obchodní označení generace, ne skutečný rozměr) – menší tranzistory = méně energie, víc jader
 - Integrovaná grafika, podporované paměti (DDR5), počet PCIe linek
 - Výrobci: **Intel** (Core Ultra), **AMD** (Ryzen), Apple (M), Qualcomm (Snapdragon)
 
@@ -2340,7 +2340,7 @@ Důsledek pro praxi: program přeložený pro **x86-64** nespustíme přímo na 
 ## CISC vs. RISC
 | | **CISC** (Complex Instruction Set) | **RISC** (Reduced Instruction Set) |
 |---|---|---|
-| Instrukce | mnoho, složité, **proměnná délka** | málo, jednoduché, **pevná délka** |
+| Instrukce | mnoho, složité, **proměnná délka** | málo, jednoduché, **pevná délka** (výjimky: ARM Thumb, RISC-V C – 16/32 bit) |
 | Doba vykonání | více taktů | většinou **1 takt** |
 | Přístup do paměti | operandy přímo v paměti | jen **LOAD/STORE**, výpočty v registrech |
 | Registry | méně | **mnoho** |
@@ -2393,11 +2393,11 @@ Procesor s frekvencí 5 GHz má takt 0,2 ns, ale přístup do RAM trvá asi 80 n
 | Výrobce | Mikroarchitektura | Produkty |
 |---|---|---|
 | Intel | Alder Lake / Raptor Lake (hybrid P+E) | Core 12.–14. gen., LGA 1700 |
-| Intel | Meteor Lake, **Arrow Lake**, Lunar Lake | **Core Ultra** (s NPU), LGA 1851 |
+| Intel | Meteor Lake, **Arrow Lake**, Lunar Lake | **Core Ultra** (s NPU); desktopový Arrow Lake-S LGA 1851, mobilní BGA |
 | AMD | **Zen 3** | Ryzen 5000, AM4 |
 | AMD | **Zen 4** | Ryzen 7000/8000, **AM5**, DDR5 |
 | AMD | **Zen 5** | Ryzen 9000, Ryzen AI 300 |
-| Apple | Apple Silicon (ARM) | M1–M4 – vysoký výkon na watt |
+| Apple | Apple Silicon (ARM) | M1–M5 – vysoký výkon na watt |
 
 ### Čiplety a výroba
 - Dříve byl procesor jeden velký čip (**monolitický**); čím větší čip, tím větší šance na vadu a tím dražší výroba.
@@ -2851,11 +2851,11 @@ Hlava se nesmí dotknout plotny – náraz za chodu může způsobit **havárii 
 Výsledek: start systému z minuty na několik sekund.
 
 ## Historie pevných disků
-- **1956** – IBM 350 RAMAC: první pevný disk, 50 talířů o průměru 60 cm, kapacita asi **5 MB**, velikost skříně.
+- **1956** – IBM 350 RAMAC: první pevný disk, 50 talířů o průměru 60 cm, kapacita 5 milionů 6bitových znaků (asi **3,75 MB**), velikost skříně.
 - **1980** – první 5,25" disk pro osobní počítače (5 MB).
 - **90. léta** – 3,5" a 2,5" disky, rozhraní IDE/ATA, kapacity v GB.
 - **2003** – rozhraní **SATA**, 2006 kolmý zápis (PMR).
-- **2008–2015** – nástup **SSD** do běžných PC, 2013 NVMe.
+- **2008–2015** – nástup **SSD** do běžných PC, NVMe (specifikace 2011, první disky 2012–2014).
 - **Současnost** – HDD přes 20 TB (HAMR, helium), NVMe SSD přes PCIe 5.0 s rychlostí přes 10 GB/s.
 
 ## Disky do serverů a NAS
@@ -2944,8 +2944,8 @@ Při výměně HDD za SSD se systém **naklonuje** (Clonezilla, Macrium Reflect,
 
 ### Moderní technologie
 - **Ray tracing** – fyzikálně přesné **sledování paprsků** (odrazy, stíny, globální osvětlení); jednotky **RT cores**
-- **Upscaling s AI** – hra se vykreslí v nižším rozlišení a dopočítá – **NVIDIA DLSS**, **AMD FSR**, Intel XeSS
-- **Generování snímků (Frame Generation)** – AI vkládá mezisnímky
+- **Upscaling** – hra se vykreslí v nižším rozlišení a dopočítá – **NVIDIA DLSS** a Intel XeSS (AI), **AMD FSR** (do verze 3 bez AI, FSR 4 s AI)
+- **Generování snímků (Frame Generation)** – vkládání dopočítaných mezisnímků (DLSS pomocí AI, FSR 3 bez AI)
 - **Tensor cores** – akcelerace maticových výpočtů (AI)
 - **Adaptivní synchronizace** – G-Sync, FreeSync (bez trhání obrazu, SPI 23)
 
@@ -2990,8 +2990,8 @@ Hra pošle grafické kartě seznam objektů (postava, budovy, terén) složenýc
 - Profesionální karty: NVIDIA RTX (dříve Quadro), AMD Radeon Pro – certifikované ovladače
 
 ## Historie grafických karet
-- **1981** – IBM **MDA a CGA**: textový režim, 4 barvy.
-- **1987** – **VGA** (640 × 480, 256 barev), analogový konektor používaný desítky let.
+- **1981** – IBM **MDA** (monochromatický text) a **CGA** (16 barev v textu, 4 barvy v grafice 320 × 200).
+- **1987** – **VGA** (640 × 480 v 16 barvách, 256 barev při 320 × 200), analogový konektor používaný desítky let.
 - **1996** – 3dfx Voodoo: první populární 3D akcelerátor pro hry.
 - **1999** – NVIDIA GeForce 256 – označena jako první „GPU“ (hardwarová transformace a osvětlení).
 - **2007** – **CUDA**: GPU začíná sloužit k obecným výpočtům.
@@ -3061,7 +3061,7 @@ Hra pošle grafické kartě seznam objektů (postava, budovy, terén) složenýc
   1. **Vzorkování** – hodnota signálu se měří v pravidelných intervalech (vzorkovací frekvence)
   2. **Kvantování** – každý vzorek se zaokrouhlí na jednu z 2ⁿ úrovní (bitová hloubka)
   3. **Kódování** – zápis vzorků jako binárních čísel
-- **Shannonův–Nyquistův teorém**: vzorkovací frekvence musí být **alespoň dvojnásobek** nejvyšší frekvence signálu → **44,1 kHz** zachytí až 22 kHz; jinak vzniká **aliasing**
+- **Shannonův–Nyquistův teorém**: vzorkovací frekvence musí být **větší než dvojnásobek** nejvyšší frekvence signálu → **44,1 kHz** zachytí až 22 kHz; jinak vzniká **aliasing**
 
 | Parametr | CD | Studio / video | Hi-Res |
 |---|---|---|---|
@@ -3443,7 +3443,7 @@ Pod myší je **LED** nebo **laser**, který osvětluje povrch, a malá **kamera
 - **Bluetooth** (HID profil), **2,4 GHz** proprietární přijímače (Logitech Unifying/Bolt)
 
 ## Historie vstupních zařízení
-- **1868** – psací stroj s rozložením **QWERTY** (rozložení navržené tak, aby se nezasekávala raménka).
+- **1873–1878** – psací stroj Sholes & Glidden (Remington) s rozložením **QWERTY** (tradičně se uvádí, že mělo bránit zasekávání ramének, historici to ale zpochybňují).
 - **1964** – Douglas Engelbart vynalezl **myš** (dřevěná krabička se dvěma kolečky), veřejně předvedena 1968.
 - **1983–1984** – myš se rozšířila s počítači Apple Lisa a Macintosh.
 - **1999** – optická myš bez kuličky, 2004 laserová.
@@ -3512,7 +3512,7 @@ Pod myší je **LED** nebo **laser**, který osvětluje povrch, a malá **kamera
 |---|---|---|---|---|
 | **Inkoustová** | tryska vystřikuje kapičky inkoustu – **termální (bubble jet)** nebo **piezoelektrická** | levná tiskárna, kvalitní barvy, **fotografie** | drahý inkoust (cartridge), zasychání trysek, pomalejší | domácnost, foto; **tankové systémy** (EcoTank) snižují cenu stránky |
 | **Laserová** | **elektrofotografie** – laser vytvoří náboj na válci, přichytí se **toner**, zapeče se teplem | **rychlá**, **nízká cena za stránku**, ostrý text | dražší barevné, větší rozměry, emise | **kancelář**, velké objemy |
-| **Termální (přímá)** | teplo zabarví speciální papír | tichá, bez inkoustu | papír bledne, jen speciální papír | **účtenky**, štítky, EET |
+| **Termální (přímá)** | teplo zabarví speciální papír | tichá, bez inkoustu | papír bledne, jen speciální papír | **účtenky**, štítky |
 | **Termotransferová** | teplo přenese barvivo z pásky | odolný tisk | spotřební páska | etikety, čárové kódy |
 | **Sublimační** | barvivo se odpaří a vsákne do média | fotografická kvalita | drahá média | fotografie, potisk textilu |
 | **Jehličková** | jehličky udeří přes barvicí pásku | **průpisy**, levný provoz | **hlučná**, nízká kvalita | faktury s kopiemi, sklady, banky |
