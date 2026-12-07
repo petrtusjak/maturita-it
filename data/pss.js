@@ -43,6 +43,8 @@ Základní pojmy:
 - **Propustnost (throughput)** – skutečně dosažená rychlost, nejvýše rovna šířce pásma, v praxi kvůli režii a ztrátám nižší
 - **Latence** – zpoždění, doba průchodu dat sítí (ms)
 
+> Šířku pásma si lze představit jako šířku dálnice (kolik aut se tam vejde), propustnost jako počet aut, která skutečně projedou, a latenci jako dobu jízdy z místa A do místa B.
+
 ## Druhy sítí podle rozlohy
 | Typ | Název | Rozsah | Typická technologie | Příklad |
 |---|---|---|---|---|
@@ -90,11 +92,11 @@ Další pojmy:
 
 | Topologie | Popis | Výhody | Nevýhody |
 |---|---|---|---|
-| **Sběrnice (bus)** | všechny uzly na jednom kabelu, na koncích terminátory | levná, málo kabelu | porucha kabelu vyřadí celou síť, kolize, špatné hledání závad |
-| **Kruh (ring)** | každý uzel spojen se dvěma sousedy, data obíhají jedním směrem | předvídatelný přístup (token), žádné kolize | výpadek uzlu přeruší kruh (řeší dvojitý kruh) |
+| **Sběrnice (bus)** | všechny uzly na jednom kabelu, na koncích **terminátory** (odpory, které pohltí signál, aby se neodrážel zpět) | levná, málo kabelu | porucha kabelu vyřadí celou síť, kolize, špatné hledání závad |
+| **Kruh (ring)** | každý uzel spojen se dvěma sousedy, data obíhají jedním směrem | předvídatelný přístup – vysílat smí jen ten, kdo má **token** (zvláštní „povolenku“, která obíhá kruhem), žádné kolize | výpadek uzlu přeruší kruh (řeší dvojitý kruh) |
 | **Hvězda (star)** | všechny uzly připojeny k centrálnímu prvku (switch) | snadná správa a rozšiřování, porucha kabelu vyřadí jen 1 uzel | výpadek středu vyřadí vše, hodně kabelu |
 | **Rozšířená hvězda / strom** | hvězdy propojené hierarchicky přes páteřní switche | škálovatelnost, dnešní standard LAN | závislost na páteřních prvcích |
-| **Mesh (plná)** | každý s každým, pro n uzlů je potřeba n·(n−1)/2 spojů | maximální redundance | velmi drahá, složitá kabeláž |
+| **Mesh (plná)** | každý s každým – počet kabelů roste velmi rychle (5 uzlů = 10 spojů, 10 uzlů = 45 spojů) | maximální redundance | velmi drahá, složitá kabeláž |
 | **Částečná mesh** | redundantně propojené jen důležité uzly | kompromis cena / odolnost | složitější návrh, nutné směrování |
 | **Point-to-point** | přímé spojení dvou uzlů | jednoduchost, plná kapacita | jen dva uzly |
 
@@ -106,12 +108,12 @@ Historické příklady: **sběrnice** – Ethernet 10BASE2/10BASE5 na koaxiáln�
 Přenosové médium přenáší signál mezi uzly. Podle druhu signálu je dělíme na **metalická** (elektrický signál), **optická** (světlo) a **bezdrátová** (elektromagnetické vlny). Vlastnosti, které nás zajímají: **přenosová rychlost, dosah (útlum), odolnost vůči rušení, cena a snadnost instalace**.
 
 ### Metalická
-- **Kroucená dvojlinka (twisted pair)** – 4 páry měděných vodičů, zkroucení potlačuje **přeslechy** mezi páry a vnější rušení. Konektor **RJ-45 (8P8C)**, max. délka segmentu **100 m** (90 m pevný rozvod + 10 m patch kabely).
+- **Kroucená dvojlinka (twisted pair)** – 4 páry měděných vodičů, zkroucení potlačuje **přeslechy** (signál z jednoho páru „prosakuje“ do sousedního) a vnější rušení. Konektor **RJ-45 (8P8C)**, max. délka segmentu **100 m** (90 m pevný rozvod + 10 m patch kabely).
   - **UTP** – nestíněná, nejběžnější a nejlevnější
   - **FTP / STP / S/FTP** – stíněná fólií nebo opletem, do prostředí s rušením (dílny, blízko silových kabelů)
   - Kategorie: **Cat5e** (1 Gb/s), **Cat6** (1 Gb/s, 10 Gb/s do 55 m), **Cat6a** (10 Gb/s do 100 m), **Cat7/7a**, **Cat8** (25–40 Gb/s do 30 m, datová centra)
-  - Výhody: levná, snadná instalace, umí přenášet i napájení (**PoE**). Nevýhody: omezený dosah, citlivost na rušení, odposlech.
-- **Koaxiální kabel** – střední vodič, izolace (dielektrikum), stínění opletem a vnější plášť. Dnes hlavně TV rozvody a kabelový internet (**DOCSIS**), konektory F, BNC.
+  - Výhody: levná, snadná instalace, umí přenášet i napájení (**PoE** – Power over Ethernet, napájení kamer, AP nebo telefonů po stejném kabelu). Nevýhody: omezený dosah, citlivost na rušení, odposlech.
+- **Koaxiální kabel** – střední vodič, izolace (dielektrikum), stínění opletem a vnější plášť. Dnes hlavně TV rozvody a kabelový internet (standard **DOCSIS** – internet po kabelové televizi), konektory F, BNC.
 
 ### Optická
 Přenos pomocí **světla** ve skleněném nebo plastovém vlákně. Vlákno má **jádro** a **plášť** s nižším indexem lomu – světlo se na rozhraní **úplně odráží** a drží se v jádře. Vysílač (LED nebo laser) převádí elektrický signál na světelné pulzy, přijímač (fotodioda) zpět.
@@ -119,8 +121,8 @@ Přenos pomocí **světla** ve skleněném nebo plastovém vlákně. Vlákno má
 | | **Singlemode (SM)** | **Multimode (MM)** |
 |---|---|---|
 | Jádro | 9 µm | 50 / 62,5 µm |
-| Šíření světla | jeden paprsek (vid) | více paprsků po různých drahách |
-| Zdroj světla | laser | LED / VCSEL |
+| Šíření světla | jeden paprsek (jeden **vid** = jedna dráha světla) | více paprsků po různých drahách |
+| Zdroj světla | laser | LED nebo levný polovodičový laser (VCSEL) |
 | Dosah | desítky km | stovky metrů |
 | Cena | dražší vysílače | levnější |
 | Barva pláště | žlutá | oranžová / aqua (OM3, OM4) |
@@ -137,7 +139,7 @@ U multimode se paprsky po různých drahách dostanou k cíli v různém čase (
 - **Mikrovlnné spoje** – point-to-point mezi budovami nebo vysílači, nutná **přímá viditelnost**
 - **Satelitní spoje** – geostacionární (velká latence – jedním směrem ~250 ms, tam a zpět ~600 ms) a nízkoorbitální (Starlink, latence desítky ms)
 - **Infračervené (IrDA)** a optické bezdrátové spoje (laser mezi budovami)
-- Výhody: mobilita, rychlé nasazení bez kabeláže. Nevýhody: **sdílené médium** (half-duplex, kolizím se předchází metodou CSMA/CA), rušení, útlum zdmi, nižší rychlost a nutnost šifrování.
+- Výhody: mobilita, rychlé nasazení bez kabeláže. Nevýhody: **sdílené médium** – vysílat může v jednu chvíli jen jedno zařízení (half-duplex) a kolizím se předchází metodou **CSMA/CA** (zařízení si nejdřív „poslechne“, jestli je kanál volný), rušení, útlum zdmi, nižší rychlost a nutnost šifrování.
 
 ### Srovnání médií
 | | Kroucená dvojlinka | Optika | Bezdrát (Wi-Fi) |
@@ -178,11 +180,11 @@ Síťová komunikace je složitý problém: od napětí na kabelu až po zobraze
 Každá vrstva:
 - poskytuje **služby** vrstvě nad sebou a využívá služby vrstvy pod sebou (rozhraní mezi vrstvami)
 - komunikuje **logicky se stejnou vrstvou protějšku** pomocí svého **protokolu**
-- pracuje se svou jednotkou dat – **PDU** (Protocol Data Unit)
+- pracuje se svou jednotkou dat – **PDU** (Protocol Data Unit, „balíček“ dat dané vrstvy: segment, paket, rámec…)
 
 ## Model ISO/OSI (7 vrstev)
 ![Sedm vrstev referenčního modelu ISO/OSI](img/pss/02-osi.svg)
-: Vrstvy jsou seřazené od 7. (aplikační, nahoře) po 1. (fyzickou, dole). Vlevo je jednotka dat na dané vrstvě: na horních třech vrstvách **data**, na transportní **segmenty**, na síťové **pakety**, na spojové **rámce** a na fyzické **bity**. Svislý popis rozděluje model na vrstvy hostitelů (4–7, řeší je koncová zařízení) a vrstvy média (1–3, řeší je i síťové prvky jako switch a router).
+: Vrstvy jsou seřazené od 7. (aplikační, nahoře) po 1. (fyzickou, dole). Vlevo je jednotka dat na dané vrstvě: na horních třech vrstvách **data**, na transportní **segmenty**, na síťové **pakety**, na linkové **rámce** a na fyzické **bity**. Svislý popis rozděluje model na vrstvy hostitelů (4–7, řeší je koncová zařízení) a vrstvy média (1–3, řeší je i síťové prvky jako switch a router).
 
 Vytvořila organizace **ISO** (International Organization for Standardization) v roce **1984** jako obecný referenční model. Protokoly navržené přímo pro OSI se neprosadily, ale model se dodnes používá k popisu sítí. Vrstvy se číslují **zdola**.
 
@@ -200,7 +202,7 @@ Pomůcka (od 1. vrstvy): **„Please Do Not Throw Sausage Pizza Away“** – Ph
 
 ### Jednotlivé vrstvy podrobněji
 - **1. Fyzická vrstva** – definuje médium, konektory, napěťové úrovně, kódování bitů do signálu, rychlost a dosah. Neví nic o adresách, jen posílá jedničky a nuly. Zařízení: **hub, repeater, media konvertor**, kabely a konektory. Typické problémy: vadný kabel, špatný konektor, rušení.
-- **2. Linková vrstva** – předává **rámce** mezi zařízeními na stejném segmentu, používá **MAC adresy**, řídí přístup k médiu a pomocí **FCS (CRC)** odhalí poškozený rámec, který zahodí. Dělí se na podvrstvy:
+- **2. Linková vrstva** – předává **rámce** mezi zařízeními na stejném segmentu, používá **MAC adresy**, řídí přístup k médiu a pomocí **FCS** (kontrolní součet CRC na konci rámce – příjemce ho spočítá znovu a porovná) odhalí poškozený rámec, který zahodí. Dělí se na podvrstvy:
   - **LLC** (Logical Link Control) – komunikace s vyšší vrstvou, určuje, jaký protokol rámec nese
   - **MAC** (Media Access Control) – přístup k médiu (CSMA/CD, CSMA/CA), MAC adresy, FCS
   - Zařízení: **switch, bridge, přístupový bod, síťová karta**.
@@ -221,7 +223,7 @@ Vznikl v 70. letech na objednávku amerického ministerstva obrany (**DARPA**) p
 | **Síťové rozhraní (vrstva přístupu k síti)** | 1 + 2 | Ethernet, Wi-Fi, PPP |
 
 - **Síťové rozhraní** – TCP/IP tuto vrstvu nedefinuje sám, využije jakoukoli technologii (Ethernet, Wi-Fi, mobilní síť).
-- **Internetová vrstva** – protokol **IP** je „nespolehlivý“: doručuje pakety podle principu **best effort**, ztrátu neřeší.
+- **Internetová vrstva** – protokol **IP** je „nespolehlivý“: doručuje pakety podle principu **best effort** (udělá, co může, ale nic nezaručuje) – ztrátu ani pořadí paketů neřeší.
 - **Transportní vrstva** – spolehlivost dodává až **TCP**, pokud ji aplikace potřebuje.
 - **Aplikační vrstva** – zahrnuje i úkoly relační a prezentační vrstvy OSI (např. šifrování TLS řeší aplikace).
 
@@ -258,7 +260,7 @@ Každá vrstva komunikuje **logicky se stejnou vrstvou** u protějšku (peer-to-
 
 Cestou přes síť se mění jen část hlaviček:
 - **switch** čte jen MAC hlavičku (L2) a data rámce nemění (výjimkou je přidání/odebrání tagu 802.1Q, po kterém přepočítá FCS)
-- **router** rámec rozbalí, podle cílové **IP adresy** vybere cestu, sníží **TTL** a paket zabalí do **nového rámce** s novými MAC adresami
+- **router** rámec rozbalí, podle cílové **IP adresy** vybere cestu, sníží **TTL** (Time To Live – počítadlo skoků; když klesne na 0, paket se zahodí, aby nebloudil sítí donekonečna) a paket zabalí do **nového rámce** s novými MAC adresami
 - **IP adresy** a **porty** zůstávají od zdroje k cíli stejné (pokud do toho nevstoupí NAT)
 
 ## Příklad: co se stane při otevření webové stránky
@@ -272,9 +274,9 @@ Cestou přes síť se mění jen část hlaviček:
 ## TCP vs. UDP (transportní vrstva)
 | | **TCP** | **UDP** |
 |---|---|---|
-| Spojení | spojované (**3-way handshake** SYN, SYN-ACK, ACK) | nespojované |
+| Spojení | spojované – před přenosem si strany „podají ruku“ (**3-way handshake**: SYN „chci se spojit“, SYN-ACK „souhlasím“, ACK „potvrzuji“) | nespojované – data se rovnou pošlou |
 | Spolehlivost | potvrzování (ACK), opakování, pořadí | žádná záruka |
-| Řízení toku | ano (okno – window) | ne |
+| Řízení toku | ano – příjemce oznamuje, kolik dat zvládne přijmout (**okno**, window) | ne |
 | Hlavička | 20–60 B (min. 20 B) | 8 B |
 | Rychlost | pomalejší | rychlejší, menší režie |
 | Použití | web, e-mail, SSH, FTP | DNS, DHCP, VoIP, streaming, hry |
@@ -315,7 +317,7 @@ Při hledání závady se postupuje po vrstvách (zdola nahoru nebo shora dolů)
 ![Model klient–server: klienti posílají požadavky na službu serveru](img/pss/03-klient-server.svg)
 : Vlevo je **klient** (client), vpravo **server**; obojí je kombinace softwaru a hardwaru (software/hardware). Klient pošle **požadavek** (request) a server vrátí **odpověď** (response). Komunikaci vždy začíná klient – server jen čeká na požadavky, např. prohlížeč žádá webový server o stránku.
 
-- **Port** – 16bitové číslo identifikující aplikaci na zařízení. IP adresa určuje *počítač*, port určuje *program*.
+- **Port** – 16bitové číslo identifikující aplikaci na zařízení. IP adresa určuje *počítač*, port určuje *program*. Podobně jako adresa domu (IP) a číslo bytu (port).
 - **Socket** – dvojice **IP adresa : port** (např. 192.168.1.10:443); spojení je jednoznačně určeno dvěma sockety a protokolem.
 - Rozsahy portů (spravuje organizace **IANA**):
   - **0–1023** – well-known (dobře známé, systémové služby, na Linuxu je může otevřít jen root)
@@ -357,14 +359,14 @@ TCP služby navazují spojení (3-way handshake) a ručí za doručení; UDP slu
 - Metody: **GET** (načíst), **POST** (odeslat data formuláře), **PUT** (uložit), **DELETE** (smazat)
 - Stavové kódy: **2xx** úspěch (200 OK), **3xx** přesměrování (301, 302), **4xx** chyba klienta (403 zakázáno, 404 nenalezeno), **5xx** chyba serveru (500, 503)
 - HTTP je **bezstavový** – každý požadavek je samostatný, stav (přihlášení, košík) se drží pomocí **cookies** a sessions.
-- **HTTPS** = HTTP + **TLS** – šifrování, integrita a ověření serveru **certifikátem** od certifikační autority (např. Let's Encrypt). Prohlížeč zobrazí zámek.
+- **HTTPS** = HTTP + **TLS** (Transport Layer Security – šifrovací vrstva mezi TCP a aplikací) – šifrování, integrita (data nikdo cestou nezměnil) a ověření serveru **certifikátem** od certifikační autority (např. Let's Encrypt). Prohlížeč zobrazí zámek.
 - Verze: HTTP/1.1, **HTTP/2** (více požadavků v jednom spojení), **HTTP/3** (přes UDP – protokol QUIC, rychlejší navázání)
-- Servery: **Apache, Nginx, IIS**; v praxi často před nimi **reverzní proxy** a **load balancer**
+- Servery: **Apache, Nginx, IIS**; v praxi často před nimi stojí **reverzní proxy** (server, který přijímá požadavky z internetu a předává je vnitřním serverům) a **load balancer** (rozděluje zátěž mezi více serverů)
 
 ### DNS
 - Překládá **doménová jména na IP adresy** (a zpět – reverzní záznam PTR). Bez DNS by si uživatelé museli pamatovat čísla.
 - Hierarchie: kořenové servery → TLD (.cz) → autoritativní server domény
-- **Rekurzivní resolver** (u poskytovatele, nebo veřejný 8.8.8.8, 1.1.1.1) se ptá postupně a výsledek uloží do **cache** na dobu **TTL**.
+- **Rekurzivní resolver** (u poskytovatele, nebo veřejný 8.8.8.8, 1.1.1.1) se ptá postupně a výsledek uloží do **cache** (mezipaměti) na dobu **TTL** – platnost záznamu v sekundách, kterou určí správce domény.
 - Záznamy: **A** (IPv4), **AAAA** (IPv6), **CNAME** (alias), **MX** (poštovní server), **NS** (jmenný server), **PTR**, **SOA** (údaje o zóně), **TXT** (SPF, DKIM, ověření domény)
 - Zabezpečení: **DNSSEC** (podepsané záznamy), **DoH/DoT** (šifrované dotazy přes HTTPS/TLS)
 
@@ -400,7 +402,7 @@ Cesta e-mailu: klient → (SMTP 587) → server odesílatele → DNS dotaz na MX
 - **RADIUS** – ověřování uživatelů pro Wi-Fi (WPA2-Enterprise), VPN a přihlášení na síťové prvky
 
 ### Správa a provoz sítě
-- **NTP** – přesný čas je nutný pro logy, certifikáty (platnost) a Kerberos (při rozdílu nad 5 minut přihlášení selže). Hierarchie serverů – **stratum** 0 (atomové hodiny, GPS), 1, 2…
+- **NTP** – přesný čas je nutný pro logy, certifikáty (platnost) a Kerberos (při rozdílu nad 5 minut přihlášení selže). Servery tvoří hierarchii **stratum** (vrstva, „vzdálenost“ od přesného zdroje): stratum 0 jsou atomové hodiny nebo GPS, stratum 1 server připojený přímo k nim, stratum 2 server, který čas bere od stratum 1, atd.
 - **SNMP** – sběr údajů z routerů a switchů (vytížení portů, teplota). Správce (NMS) se ptá agentů, agent může sám poslat upozornění **trap**. Verze v1/v2c používají heslo „community“ v čitelné podobě, **v3** podporuje ověření a šifrování.
 - **Syslog** – posílání logů na centrální server, úrovně závažnosti 0 (emergency) až 7 (debug)
 
@@ -454,7 +456,7 @@ Pro komunikaci jsou potřeba všechny: jméno přeloží **DNS** na IP adresu, I
 ![Struktura 48bitové MAC adresy: OUI výrobce a identifikátor zařízení](img/pss/04-mac.svg)
 : MAC adresa má **6 oktetů** (48 bitů). Prvních 3 oktetů je **OUI** – identifikátor výrobce přidělený organizací IEEE, zbylé 3 oktety (NIC specific) určuje výrobce pro konkrétní kartu. Dole je rozkreslený první oktet: bit **b0** říká, jestli jde o unicast (0) nebo multicast (1), bit **b1** jestli je adresa globálně unikátní od výrobce (0) nebo nastavená ručně, lokálně (1).
 
-- **48 bitů** (6 bajtů), zápis hexadecimálně: **00:1A:2B:3C:4D:5E**, 00-1A-2B-3C-4D-5E (Windows) nebo 001A.2B3C.4D5E (Cisco)
+- **48 bitů** (6 bajtů, tzv. **oktetů** – osmic bitů), zápis hexadecimálně (šestnáctkově, číslice 0–9 a A–F): **00:1A:2B:3C:4D:5E**, 00-1A-2B-3C-4D-5E (Windows) nebo 001A.2B3C.4D5E (Cisco)
 - Prvních 24 bitů **OUI** – identifikátor výrobce přidělený IEEE, dalších 24 bitů – číslo zařízení u výrobce
 - „Vypálená“ v síťové kartě (**BIA** – burned-in address), lze ji ale softwarově změnit (spoofing, náhodné MAC v mobilech kvůli soukromí)
 - Platí jen v rámci **lokálního segmentu** – router při předávání mění MAC hlavičku, IP zůstává
@@ -507,8 +509,8 @@ Třídy se dnes nepoužívají (nahradil je CIDR), ale pojmy „síť třídy C�
 
 - **Privátní (RFC 1918)**: **10.0.0.0/8**, **172.16.0.0/12**, **192.168.0.0/16** – nesměrují se v internetu, může je použít kdokoli uvnitř své sítě
 - **127.0.0.0/8** – loopback (127.0.0.1 = localhost, test vlastního TCP/IP)
-- **169.254.0.0/16** – APIPA, automatická adresa, když nefunguje DHCP (signál chyby)
-- **100.64.0.0/10** – CGNAT (sdílené adresy poskytovatele)
+- **169.254.0.0/16** – **APIPA** (Automatic Private IP Addressing): adresu si PC přidělí samo, když nedostane odpověď od DHCP serveru. Když ji uvidíme v \`ipconfig\`, víme, že DHCP nefunguje.
+- **100.64.0.0/10** – sdílené adresy pro **CGNAT** (Carrier-Grade NAT – NAT na straně poskytovatele, viz níže)
 - **0.0.0.0** – „tento počítač / jakákoli adresa“, 0.0.0.0/0 = výchozí trasa
 
 Typy komunikace: **unicast, broadcast, multicast** (IPv6 má navíc **anycast** definovaný jako typ adresy – v IPv4 se anycast řeší přes BGP, např. 8.8.8.8 – a nemá broadcast).
@@ -576,7 +578,7 @@ Výhody NAT: úspora adres, vnitřní adresy nejsou zvenku vidět. Nevýhody: po
 ### Podsíťování a CIDR
 - **Subnetting** – rozdělení sítě na menší podsítě (půjčením bitů z části hosta). Menší podsítě = menší broadcastové domény, lepší bezpečnost a pořádek.
 - **CIDR** (Classless Inter-Domain Routing, 1993) – zrušení tříd, libovolná délka prefixu (/27, /22) → přidělování adres podle skutečné potřeby. Firma, která potřebuje 500 adres, dostane /23 místo celé sítě třídy B (65 534 adres).
-- **Agregace (sumarizace) tras** – více sítí se do směrovací tabulky zapíše jedním záznamem (supernetting), např. 192.168.0.0/24 až 192.168.3.0/24 = 192.168.0.0/22.
+- **Agregace (sumarizace) tras** – více sousedních sítí se do směrovací tabulky zapíše jedním společným záznamem (tzv. **supernetting** – opak podsíťování), routery pak mají kratší tabulky, např. 192.168.0.0/24 až 192.168.3.0/24 = 192.168.0.0/22.
 
 ### VLSM
 **VLSM** (Variable Length Subnet Mask) – podsítě **různé velikosti** podle potřeby, aby se adresy neplýtvaly. Postup: seřadit sítě od největší, každé přidělit nejmenší vyhovující blok a navazovat je za sebou.
@@ -628,7 +630,7 @@ Norma rozlišuje **kategorii** součástí (kabel, konektor) a **třídu** celé
 Pro nové instalace se dnes doporučuje **Cat6a**, protože vydrží i budoucí rychlosti a výkonné PoE.
 
 ### Značení kabelových plášťů
-Na plášti je natištěn typ (U/UTP, F/UTP, S/FTP), kategorie, výrobce a třída reakce na oheň podle nařízení **CPR** (např. Eca, Dca, Cca – požadovanou třídu určuje požární řešení stavby) a materiál pláště (**LSOH/LSZH** – při hoření neuvolňuje jedovaté halogeny). Zkratka X/YTP: první písmeno = celkové stínění kabelu (U – žádné, F – fólie, S – oplet), druhé = stínění párů.
+Na plášti je natištěn typ (U/UTP, F/UTP, S/FTP), kategorie, výrobce a třída reakce na oheň podle evropského nařízení o stavebních výrobcích **CPR** (např. Eca, Dca, Cca – požadovanou třídu určuje požární řešení stavby) a materiál pláště (**LSOH/LSZH** – při hoření neuvolňuje jedovaté halogeny). Zkratka X/YTP: první písmeno = celkové stínění kabelu (U – žádné, F – fólie, S – oplet), druhé = stínění párů.
 
 ## Subsystémy strukturované kabeláže
 
@@ -637,22 +639,24 @@ Na plášti je natištěn typ (U/UTP, F/UTP, S/FTP), kategorie, výrobce a tří
 
 | Subsystém | Popis | Médium |
 |---|---|---|
-| **Vstupní prostor (EF)** | místo vstupu kabelů poskytovatele do budovy | optika, metalika |
-| **Hlavní rozvaděč (ISO BD, v TIA MC; kampusový ISO CD)** | serverovna, centrální bod budovy | – |
+| **Vstupní prostor (EF, Entrance Facility)** | místo vstupu kabelů poskytovatele do budovy | optika, metalika |
+| **Hlavní rozvaděč budovy (BD, Building Distributor)** | serverovna, centrální bod budovy; v americké normě TIA se mu říká MC (Main Cross-connect) | – |
 | **Páteřní (vertikální) kabeláž** | propojení hlavního a patrových rozvaděčů, mezi budovami | **optika**, Cat6a |
-| **Patrový rozvaděč (FD, v TIA HC / TR)** | rozvaděč na patře, switche a patch panely | – |
+| **Patrový rozvaděč (FD, Floor Distributor)** | rozvaděč na patře, switche a patch panely | – |
 | **Horizontální kabeláž** | od patch panelu k zásuvce, **max. 90 m** | UTP/FTP Cat6/6a |
-| **Pracovní oblast (WA)** | zásuvka **RJ-45** a propojovací kabel k zařízení | patch kabel |
+
+Pro více budov se přidává ještě **kampusový rozvaděč (CD, Campus Distributor)**, ze kterého vedou optické trasy do hlavních rozvaděčů jednotlivých budov.
+| **Pracovní oblast (WA, Work Area)** | zásuvka **RJ-45** a propojovací kabel k zařízení | patch kabel |
 
 ### Pravidlo 90 + 10 m
-Celý kanál má maximálně **100 m**: **90 m** pevná horizontální kabeláž (permanent link) + **10 m** propojovacích kabelů na obou koncích (patch kabely).
+Celý kanál (vše mezi switchem a počítačem) má maximálně **100 m**: **90 m** pevná horizontální kabeláž ve zdi (tzv. permanent link) + **10 m** propojovacích kabelů na obou koncích (patch kabely).
 
 ## Komponenty
 - **Rozvaděč (rack)** 19", výška v jednotkách **U** (1U = 44,45 mm)
-- **Patch panel** – zakončení pevných kabelů (zařezávání nožem LSA / punch-down)
-- **Propojovací kabely (patch cordy)**, vyvazovací panely, **PDU** (rozvodné lišty), UPS, ventilace
-- **Datové zásuvky** RJ-45 (keystone moduly)
-- Optické vany a pigtaily, svařování optiky
+- **Patch panel** – panel se zásuvkami RJ-45 v rozvaděči, na jehož zadní straně jsou zakončené pevné kabely ze zdí. Vodiče se do svorek **zařezávají** speciálním nožem (LSA / punch-down), nekrimpují se.
+- **Propojovací kabely (patch cordy)**, vyvazovací panely (vedení kabelů), rozvodné lišty pro napájení (v rozvaděčích se jim také říká **PDU** – Power Distribution Unit), záložní zdroj **UPS**, ventilace
+- **Datové zásuvky** RJ-45 – často z vyměnitelných modulů (**keystone**), které se zacvaknou do rámečku
+- **Optické vany** (krabice v rozvaděči, kde se zakončují optická vlákna) a **pigtaily** (krátké kousky vlákna s konektorem, které se přivaří k vláknu z kabelu)
 
 ## Dokumentace a značení
 Strukturovaná kabeláž bez dokumentace ztrácí smysl – správce musí vědět, kam který kabel vede.
@@ -689,7 +693,7 @@ Zdrojem je **PoE switch** nebo **PoE injektor**. Switch nejprve ověří, zda za
 | 8 | hnědý | hnědý |
 
 - **Přímý kabel** – na obou koncích stejná norma (B–B), PC ↔ switch
-- **Křížený kabel** – A na jednom konci, B na druhém (kříží páry 2 a 3, stačí pro 10/100 Mb/s; gigabitový křížený kabel kříží všechny 4 páry), dříve PC ↔ PC nebo switch ↔ switch. Dnes díky **Auto-MDI/MDIX** zbytečný.
+- **Křížený kabel** – A na jednom konci, B na druhém (kříží páry 2 a 3, stačí pro 10/100 Mb/s; gigabitový křížený kabel kříží všechny 4 páry), dříve PC ↔ PC nebo switch ↔ switch. Dnes je zbytečný díky funkci **Auto-MDI/MDIX** – port sám pozná, jak je kabel zapojený, a vysílací a přijímací páry si prohodí.
 - Při 100 Mb/s se používají páry 1-2 a 3-6, při **1 Gb/s a víc všechny 4 páry**
 
 ### Krimpování kabelu
@@ -702,15 +706,17 @@ Pevné rozvody se do konektoru nekrimpují – zakončují se na **patch panelu*
 ### Typické chyby zapojení
 - **Rozpojený pár (split pair)** – vodiče jsou na správných pinech, ale ze dvou různých párů; tester propojení chybu nemusí najít, projeví se přeslechem
 - **Prohozené vodiče**, zkrat, přerušení
-- Příliš rozpletené páry u konektoru → zhoršení NEXT
+- Příliš rozpletené páry u konektoru → vznikne přeslech mezi páry (zhorší se NEXT, viz níže)
 
 ## Měření a certifikace kabeláže
 - **Testovací přístroj (tester propojení)** – průchodnost, správné pořadí vodičů, zkrat, přerušení, prohozené páry
 - **Certifikační analyzátor** (např. Fluke DSX) – ověří parametry podle kategorie:
-  - **útlum (insertion loss)**, **NEXT / FEXT** (přeslechy na blízkém/vzdáleném konci)
-  - **útlum odrazu (return loss)**, délka, zpoždění
-- **TDR** (reflektometr) – najde místo poruchy na metalickém kabelu
-- **OTDR** – optický reflektometr pro optická vlákna, **optický power metr** a zdroj pro měření útlumu
+  - **útlum (insertion loss)** – o kolik signál zeslábne cestou kabelem
+  - **NEXT / FEXT** – přeslech, tedy kolik signálu „prosákne“ z jednoho páru do druhého, měřený na blízkém (Near End) a vzdáleném (Far End) konci
+  - **útlum odrazu (return loss)** – kolik signálu se odrazí zpět kvůli nerovnoměrnostem (špatný konektor, přiskřípnutý kabel)
+  - délka a zpoždění signálu
+- **TDR** (reflektometr) – pošle do kabelu pulz a podle doby, za kterou se odraz vrátí, určí, v jaké vzdálenosti je porucha
+- **OTDR** – totéž pro optická vlákna (najde svár, ohyb nebo zlom), **optický power metr** a zdroj pro měření útlumu
 - Výstupem je **měřicí protokol** jako součást dokumentace
 
 ## Diagnostika sítě – postup podle vrstev
