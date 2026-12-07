@@ -472,6 +472,24 @@ window.MATURITA_IMAGES = [
     "used": "spi/12"
   },
   {
+    "file": "img/spi/12-prechod.svg",
+    "title": "Přechodový děj regulace po změně žádané hodnoty",
+    "author": "vlastní dílo",
+    "license": "CC0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "source": "",
+    "used": "spi/12"
+  },
+  {
+    "file": "img/spi/12-stabilita.svg",
+    "title": "Čtyři typy chování regulačního obvodu",
+    "author": "vlastní dílo",
+    "license": "CC0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "source": "",
+    "used": "spi/12"
+  },
+  {
     "file": "img/spi/13-vonneumann.svg",
     "title": "Von Neumannova architektura",
     "author": "Kapooht",

@@ -1612,6 +1612,7 @@ Platí kompromis: **čím větší dosah a menší spotřeba, tím méně dat**.
 - **Akční člen** – „ruka“: zásah fyzicky provede (ventil, stykač topení, motor, frekvenční měnič).
 - **Regulovaná soustava** – řízený objekt nebo proces (místnost, nádrž, motor, auto).
 - **Snímač (měřicí člen)** – „oko“: měří regulovanou veličinu (teploměr Pt100, tlakoměr, enkodér).
+- **Porucha** – vnější vliv, který regulovanou veličinu mění bez přání regulátoru (otevřené okno, mráz venku, auto vjede do kopce). Právě kvůli poruchám je potřeba zpětná vazba – ovládání bez měření by je nepoznalo.
 
 ### Zpětná vazba
 - **Záporná zpětná vazba** – naměřená hodnota se od žádané **odečítá**. Když je teplo moc, regulátor ubere, když málo, přidá → systém se **uklidňuje**. Na ní je založena každá regulace.
@@ -1656,14 +1657,15 @@ Spojitý regulátor mění akční veličinu **plynule** (ventil otevře na 37 %
 | **PD** | polohování, kde je potřeba rychlost |
 | **PID** | náročné soustavy – motory, drony, procesní regulace |
 
-### PID v programu (diskrétní)
-~~~cpp
-e = w - y;
-integral += e * dt;
-derivace = (e - e_minule) / dt;
-u = Kp * e + Ki * integral + Kd * derivace;
-e_minule = e;
-~~~
+### Jak PID pracuje v PLC nebo mikrořadiči
+Číslicový regulátor nepočítá spojitě, ale v **pravidelných krocích** (např. každých 100 ms). V každém kroku:
+1. Změří regulovanou veličinu a spočítá odchylku (žádaná − skutečná).
+2. **P** část vezme odchylku a vynásobí ji svou konstantou.
+3. **I** část přičte aktuální odchylku k dosavadnímu „součtu chyb“ a ten vynásobí svou konstantou.
+4. **D** část porovná odchylku s tou z minulého kroku – jak rychle se mění.
+5. Všechny tři části sečte, výsledek omezí na rozsah akčního členu (0–100 %) a pošle ho ven (např. jako PWM nebo 4–20 mA).
+
+V PLC se PID nepíše ručně – používá se hotový **funkční blok** (Siemens PID_Compact), kterému se zadá žádaná hodnota, vstup ze snímače a konstanty.
 
 ### Jak složky PID fungují – příklad tempomatu
 - **P**: auto jede 80 km/h, požadováno 90 km/h → odchylka 10 km/h → přidá plyn úměrně odchylce. Čím blíž cíli, tím méně přidává – do kopce ale nikdy úplně nedojede (zůstane např. 88 km/h = trvalá odchylka).
@@ -1678,21 +1680,9 @@ e_minule = e;
 - **Trvalá regulační odchylka** – rozdíl, který zůstane po ustálení
 - **Počet kmitů** – kolikrát veličina přejde přes žádanou hodnotu, než se uklidní
 
-~~~text
-  y │      překmit
-    │     ╭─╮
-  w ┼ ─ ─╱─ ╰─╮─╭── ─ ─ ─  ustálení
-    │   ╱      ╰╯
-    │  ╱
-    │_╱______________________ t
-~~~
+![Přechodový děj regulace po změně žádané hodnoty](img/spi/12-prechod.svg)
+: Termostat se v čase 0 přenastaví z 20 na 22 °C. Modrá křivka je skutečná teplota: nejdřív roste (**doba náběhu** končí, když poprvé dosáhne 22 °C), pak žádanou hodnotu „přestřelí“ (**překmit**), několikrát se zhoupne kolem ní a nakonec zůstane v zeleném pásmu tolerance – tím končí **doba regulace**. Teplota se ustálila přesně na 22 °C, takže **trvalá odchylka** tu není.
 
-### Popis přechodového děje slovy
-Při skokové změně žádané hodnoty (např. termostat z 20 na 22 °C) sledujeme:
-- **Dobu náběhu** – jak rychle se regulovaná veličina dostane k nové hodnotě.
-- **Překmit** – o kolik ji přechází (místnost se přetopí na 23 °C).
-- **Dobu ustálení** – za jak dlouho se uklidní v toleranci kolem žádané hodnoty.
-- **Trvalou regulační odchylku** – zda nakonec zůstane rozdíl (typické pro samotný P regulátor).
 Dobrý regulátor je **rychlý, s malým nebo žádným překmitem a bez trvalé odchylky** – tyto požadavky jdou často proti sobě a nastavení je kompromis.
 
 ## Stabilita
@@ -1704,6 +1694,9 @@ Dobrý regulátor je **rychlý, s malým nebo žádným překmitem a bez trvalé
 | **Stabilní, tlumené kmity** | jednou dvakrát překmitne, kmity rychle **zanikají** – v praxi nejčastější kompromis | voda je chvíli moc teplá, pak trochu studená, pak správná |
 | **Na mezi stability** | kmitá **pořád stejně** (netlumené kmity stálé amplitudy) | voda je pořád střídavě horká a studená |
 | **Nestabilní** | kmity nebo výstup se **zvětšují** nade všechny meze | točím čím dál prudčeji, výkyvy jsou stále větší |
+
+![Čtyři typy chování regulačního obvodu](img/spi/12-stabilita.svg)
+: Odezva na stejnou změnu žádané hodnoty (červená čára) u čtyř různě nastavených regulátorů. Nahoře dva stabilní případy – vlevo pomalý bez překmitu, vpravo rychlejší s tlumenými kmity. Dole vlevo kmity, které nezanikají (mez stability), vpravo kmity, které rostou (nestabilní). Čím prudčeji regulátor zasahuje (větší zesílení), tím víc se chování posouvá zleva nahoře ke spodnímu pravému obrázku.
 
 - Příčiny nestability: **příliš velké zesílení** (regulátor zasahuje moc prudce), velké **dopravní zpoždění** (regulátor reaguje na starou informaci), příliš silná I složka
 - Stabilitu lze ověřit zkouškou – změnou žádané hodnoty nebo vyvolanou poruchou – a sledováním průběhu; prakticky se regulátor nastavuje s **rezervou**, aby kmitání nehrozilo ani při změně podmínek.
