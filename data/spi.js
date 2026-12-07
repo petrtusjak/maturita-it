@@ -700,8 +700,8 @@ Na lince je tlačítko START, STOP a nouzové zastavení. Program v příčkové
 |---|---|---|
 | **Siemens** | S7-1200, S7-1500, LOGO! | TIA Portal |
 | **Rockwell (Allen-Bradley)** | ControlLogix, CompactLogix | Studio 5000 |
-| **Schneider Electric** | Modicon M221, M580 | EcoStruxure Machine Expert |
-| **Omron, Mitsubishi** | CP/NX, FX/iQ | CX-Programmer, GX Works |
+| **Schneider Electric** | Modicon M221, M580 | EcoStruxure Machine Expert – Basic (M221), Control Expert (M580) |
+| **Omron, Mitsubishi** | CP/NX, FX/iQ | CX-Programmer (CP), Sysmac Studio (NX), GX Works |
 | **Tecomat (Teco Kolín)** | Foxtrot | Mosaic (český výrobce) |
 | **Open-source / soft PLC** | CODESYS na průmyslovém PC | CODESYS |
 
@@ -1696,10 +1696,10 @@ Dobrý regulátor je **rychlý, s malým nebo žádným překmitem a bez trvalé
 - **Autotuning** – moderní regulátory a PLC (blok PID_Compact) nastavují konstanty samy
 
 ## Příklady regulace
-- **Teplota** – termostat (dvoupolohový), kotel s ekvitermní regulací (PI)
+- **Teplota** – termostat (dvoupolohový), kotel s ekvitermní regulací (PI), hotend 3D tiskárny (PID)
 - **Tempomat** – rychlost auta (PI/PID)
 - **Otáčky motoru** – frekvenční měnič se zpětnou vazbou
-- **Poloha** – servomotor, 3D tiskárna (hotend PID), drony (stabilizace PID)
+- **Poloha** – servomotor, drony (stabilizace PID)
 - **Hladina, tlak, průtok** – vodárny, chemický průmysl
 
 ## Regulátory v praxi
@@ -2354,7 +2354,7 @@ Moderní x86 procesory jsou **hybrid**: instrukce x86 (CISC) **dekodér přelož
 ## Hlavní instrukční sady
 | ISA | Typ | Licence | Použití |
 |---|---|---|---|
-| **x86-64 (AMD64)** | CISC | Intel, AMD (uzavřená) | PC, notebooky, servery |
+| **x86-64 (AMD64)** | CISC | Intel, AMD, VIA (uzavřená) | PC, notebooky, servery |
 | **ARM (AArch64)** | RISC | licencuje firma ARM | **mobily, tablety, Apple M, servery (Graviton)**, embedded |
 | **RISC-V** | RISC | **otevřená, bez poplatků** | mikrořadiče, embedded, rostoucí |
 | MIPS, PowerPC, SPARC | RISC | | historické, síťové prvky, konzole |
@@ -2432,7 +2432,7 @@ Procesor s frekvencí 5 GHz má takt 0,2 ns, ale přístup do RAM trvá asi 80 n
 | Typ instrukční sady | CISC (uvnitř převod na mikrooperace) | RISC |
 | Spotřeba | vyšší | nízká, vysoká účinnost |
 | Kompatibilita | obrovská základna programů pro Windows | nutné programy pro ARM nebo emulace (Rosetta 2) |
-| Licence | jen Intel a AMD | licencuje firma ARM, čipy navrhují mnozí výrobci |
+| Licence | Intel, AMD (okrajově VIA) | licencuje firma ARM, čipy navrhují mnozí výrobci |
 | Použití | PC, notebooky, servery | mobily, tablety, MacBooky, Raspberry Pi, cloudové servery |
 
 Třetí cestou je **RISC-V** – otevřená instrukční sada bez licenčních poplatků, zatím hlavně v mikrořadičích a vestavěných systémech.
@@ -2591,7 +2591,7 @@ Bit je uložen jako **náboj v malém kondenzátoru** – nabitý = 1, vybitý =
 | Vlastnost | Vnitřní (registry, cache, RAM) | Vnější (SSD, HDD, páska, optika) |
 |---|---|---|
 | Přístup procesoru | přímý | přes řadič, data se kopírují do RAM |
-| Rychlost | nanosekundy | mikrosekundy (SSD) až sekundy (páska) |
+| Rychlost | nanosekundy | mikrosekundy (SSD) až desítky sekund (páska) |
 | Uchování dat | volatilní | **nevolatilní** |
 | Kapacita | GB | TB až PB |
 | Cena za GB | vysoká | nízká |
@@ -2911,7 +2911,7 @@ Při výměně HDD za SSD se systém **naklonuje** (Clonezilla, Macrium Reflect,
 | Umístění | součást CPU / SoC | samostatná karta, slot **PCIe x16** |
 | Paměť | **sdílí operační RAM** | vlastní **VRAM** (8–32 GB) |
 | Výkon | kancelář, video, lehké hry | **hry, 3D, střih videa, AI** |
-| Spotřeba | nízká (jednotky W) | vysoká (**150–600 W**) |
+| Spotřeba | nízká (desítky W) | vysoká (**75–600 W**) |
 | Příklady | Intel Arc (Core Ultra), AMD Radeon 780M/890M, Apple M | **NVIDIA GeForce RTX**, **AMD Radeon RX**, Intel Arc B |
 
 - Notebooky často mají **obě** grafiky: běžná práce běží na integrované (úspora baterie), hry a náročné aplikace přepnou na dedikovanou (NVIDIA Optimus, AMD Switchable Graphics).

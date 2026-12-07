@@ -137,7 +137,7 @@ U multimode se paprsky po různých drahách dostanou k cíli v různém čase (
 - **Mikrovlnné spoje** – point-to-point mezi budovami nebo vysílači, nutná **přímá viditelnost**
 - **Satelitní spoje** – geostacionární (velká latence – jedním směrem ~250 ms, tam a zpět ~600 ms) a nízkoorbitální (Starlink, latence desítky ms)
 - **Infračervené (IrDA)** a optické bezdrátové spoje (laser mezi budovami)
-- Výhody: mobilita, rychlé nasazení bez kabeláže. Nevýhody: **sdílené médium** (half-duplex, kolize), rušení, útlum zdmi, nižší rychlost a nutnost šifrování.
+- Výhody: mobilita, rychlé nasazení bez kabeláže. Nevýhody: **sdílené médium** (half-duplex, kolizím se předchází metodou CSMA/CA), rušení, útlum zdmi, nižší rychlost a nutnost šifrování.
 
 ### Srovnání médií
 | | Kroucená dvojlinka | Optika | Bezdrát (Wi-Fi) |
@@ -320,7 +320,7 @@ Při hledání závady se postupuje po vrstvách (zdola nahoru nebo shora dolů)
 - Rozsahy portů (spravuje organizace **IANA**):
   - **0–1023** – well-known (dobře známé, systémové služby, na Linuxu je může otevřít jen root)
   - **1024–49151** – registrované (aplikace, např. 3306 MySQL, 3389 RDP)
-  - **49152–65535** – dynamické/privátní – klient si je náhodně volí jako **zdrojový port**
+  - **49152–65535** – dynamické/privátní – klient si je náhodně volí jako **zdrojový port** (doporučení IANA; skutečný rozsah určuje OS, např. Linux 32768–60999)
 
 Příklad: prohlížeč na PC 192.168.1.20 otevře spojení ze zdrojového portu 51544 na server 93.184.216.34:443. Odpověď serveru přijde zpět na port 51544, a tím systém pozná, které záložce prohlížeče patří. Díky tomu může mít jedno PC současně mnoho spojení na stejný server.
 
@@ -329,7 +329,7 @@ TCP služby navazují spojení (3-way handshake) a ručí za doručení; UDP slu
 ## Přehled standardních služeb
 | Služba | Port | Protokol | K čemu slouží |
 |---|---|---|---|
-| **FTP** | 20 (data), 21 (řízení) | TCP | přenos souborů, nešifrovaný |
+| **FTP** | 21 (řízení), 20 (data – jen aktivní režim) | TCP | přenos souborů, nešifrovaný |
 | **SSH / SFTP / SCP** | 22 | TCP | šifrovaná vzdálená správa a přenos souborů |
 | **Telnet** | 23 | TCP | vzdálená konzole, **nešifrovaný** – nepoužívat |
 | **SMTP** | 25 (587 submission, 465 SMTPS) | TCP | odesílání a přenos pošty |
@@ -389,7 +389,7 @@ Cesta e-mailu: klient → (SMTP 587) → server odesílatele → DNS dotaz na MX
 - **VNC** – grafický přístup napříč OS (port 5900)
 
 ### Přenos souborů
-- **FTP** – dva kanály (řídicí 21, datový 20), **aktivní režim** (server se připojuje ke klientovi, problém s NAT) a **pasivní režim** (klient se připojuje na port, který server určí). Nešifrovaný.
+- **FTP** – dva kanály – řídicí (port 21) a datový; **aktivní režim** (server se připojuje ke klientovi ze zdrojového portu 20, problém s NAT) a **pasivní režim** (klient se připojuje na náhodný vysoký port, který server určí). Nešifrovaný.
 - **FTPS** – FTP + TLS; **SFTP** – přenos přes SSH (jiný protokol než FTP!)
 - **TFTP** – bez ověřování a adresářů, jen poslat nebo přijmout soubor; zálohy konfigurací a firmware síťových prvků, bootování po síti (PXE)
 - **SMB** – sdílené složky a tiskárny Windows, na Linuxu **Samba**; **NFS** – sdílení na Unix/Linux (port 2049)
@@ -466,7 +466,7 @@ Pro komunikaci jsou potřeba všechny: jméno přeloží **DNS** na IP adresu, I
 **ARP** (Address Resolution Protocol) zjistí MAC adresu k známé IP adrese v lokální síti:
 1. PC zkontroluje **ARP tabulku** (cache). Když záznam nemá, pošle **broadcast** „Kdo má 192.168.1.1? Ať se ozve 192.168.1.20.“
 2. Všichni v segmentu dotaz přijmou, odpoví jen vlastník – **unicastem** se svou MAC
-3. Výsledek se uloží do **ARP tabulky** na několik minut (příkaz **arp -a**)
+3. Výsledek se uloží do **ARP tabulky** na dobu danou systémem – Windows a Linux řádově desítky sekund, Cisco router 4 hodiny (příkaz **arp -a**)
 
 Pokud je cíl v jiné síti, PC hledá MAC **výchozí brány**, ne cílového počítače. ARP nemá žádné ověření, proto je zranitelný útokem **ARP spoofing** (útočník se vydává za bránu). V IPv6 ARP nahrazuje **NDP** (Neighbor Discovery, zprávy ICMPv6).
 
@@ -511,7 +511,7 @@ Třídy se dnes nepoužívají (nahradil je CIDR), ale pojmy „síť třídy C�
 - **100.64.0.0/10** – CGNAT (sdílené adresy poskytovatele)
 - **0.0.0.0** – „tento počítač / jakákoli adresa“, 0.0.0.0/0 = výchozí trasa
 
-Typy komunikace: **unicast, broadcast, multicast** (IPv6 navíc **anycast**, nemá broadcast).
+Typy komunikace: **unicast, broadcast, multicast** (IPv6 má navíc **anycast** definovaný jako typ adresy – v IPv4 se anycast řeší přes BGP, např. 8.8.8.8 – a nemá broadcast).
 
 ### IPv6 stručně
 **128 bitů**, zápis 8 skupin hexadecimálních číslic oddělených dvojtečkou (2001:0db8:0000:0000:0000:0000:0000:0010 → **2001:db8::10**). Typická podsíť je **/64**. Adres je tolik, že NAT není potřeba. Podrobně viz otázka IPv4 vs. IPv6.
@@ -689,7 +689,7 @@ Zdrojem je **PoE switch** nebo **PoE injektor**. Switch nejprve ověří, zda za
 | 8 | hnědý | hnědý |
 
 - **Přímý kabel** – na obou koncích stejná norma (B–B), PC ↔ switch
-- **Křížený kabel** – A na jednom konci, B na druhém, dříve PC ↔ PC nebo switch ↔ switch. Dnes díky **Auto-MDI/MDIX** zbytečný.
+- **Křížený kabel** – A na jednom konci, B na druhém (kříží páry 2 a 3, stačí pro 10/100 Mb/s; gigabitový křížený kabel kříží všechny 4 páry), dříve PC ↔ PC nebo switch ↔ switch. Dnes díky **Auto-MDI/MDIX** zbytečný.
 - Při 100 Mb/s se používají páry 1-2 a 3-6, při **1 Gb/s a víc všechny 4 páry**
 
 ### Krimpování kabelu
@@ -762,7 +762,7 @@ Jiné přístupy: **shora dolů** (top-down – začnu u aplikace), **rozděl a 
 > **Shrnutí:** **IEEE 802.15** je skupina standardů pro osobní bezdrátové sítě (WPAN) s krátkým dosahem – patří sem **Bluetooth** (802.15.1) a **ZigBee** (802.15.4). **Celulární sítě** (GSM a nástupci 3G, 4G, 5G) pokrývají území buňkami se základnovými stanicemi a umožňují mobilní hlasovou i datovou komunikaci.
 
 ## Bezdrátový přenos – základní pojmy
-- **Frekvenční pásmo** – rozsah frekvencí, ve kterém technologie vysílá. **Bezlicenční pásma ISM** (2,4 GHz, 5 GHz) smí používat kdokoli při dodržení výkonových limitů. **Licencovaná pásma** (mobilní sítě) přiděluje v ČR **ČTÚ** v aukcích, operátor za ně platí a má je jen pro sebe.
+- **Frekvenční pásmo** – rozsah frekvencí, ve kterém technologie vysílá. **Bezlicenční pásma** (ISM 2,4 GHz a 5,8 GHz, pásmo 5 GHz pro Wi-Fi/RLAN) smí používat kdokoli při dodržení výkonových limitů. **Licencovaná pásma** (mobilní sítě) přiděluje v ČR **ČTÚ** v aukcích, operátor za ně platí a má je jen pro sebe.
 - **Vyšší frekvence** = větší kapacita (rychlost), ale **menší dosah** a horší průchod zdmi. Nižší frekvence = lepší pokrytí, nižší rychlost.
 - **Modulace** – způsob, jak se data „otisknou“ do rádiové vlny (změna amplitudy, frekvence nebo fáze). Lepší signál dovolí složitější modulaci a vyšší rychlost.
 - **Přístupové metody** – jak se o médium dělí více uživatelů: **FDMA** (každý jiná frekvence), **TDMA** (každý jiný časový úsek), **CDMA** (každý jiný kód), **OFDMA** (každý jiné dílčí nosné ve více časových úsecích).
@@ -865,7 +865,7 @@ Proč buňky: rádiové spektrum je omezené. Kdyby celou zemi pokrýval jeden s
 - **VLR** – registr návštěvníků (kdo je právě v oblasti ústředny)
 - **AuC** – autentizační centrum; **EIR** – registr IMEI (kradené telefony)
 
-- Telefon a síť se **vzájemně ověřují** pomocí klíče Ki uloženého na SIM a v AuC – klíč nikdy neopouští SIM kartu. Rádiový přenos je **šifrován** (algoritmy A5), dnes už slabé.
+- Síť **ověřuje SIM** pomocí klíče Ki uloženého na SIM a v AuC (algoritmy A3/A8) – klíč nikdy neopouští SIM kartu. V GSM je ověření **jen jednostranné** – telefon síť neověřuje; vzájemné ověření (AKA) přineslo až UMTS (3G). Rádiový přenos je **šifrován** (algoritmy A5), dnes už slabé.
 - **Hovor**: řeč se v telefonu digitalizuje a **komprimuje kodekem** (asi 13 kb/s), přenáší se v přiděleném časovém slotu.
 - **SMS** se přenášejí signalizačním kanálem, proto často projdou i tam, kde neprojde hovor (při extrémní zátěži, např. o Silvestru, se ale také zpožďují).
 - Dnes se v ČR síť 3G už vypnula, 2G zůstává kvůli starším telefonům a strojům (M2M – výtahy, alarmy).
@@ -1043,7 +1043,7 @@ Proč ne CSMA/CD jako v Ethernetu: rádio při vysílání „přehluší“ sam
 - S rozvojem internetu, mobilních telefonů a IoT adresy došly: organizace **IANA** rozdala poslední bloky v roce **2011**, evropský registr **RIPE NCC** v roce **2019**.
 - Dočasným řešením byl **NAT** a CIDR, trvalým řešením je **IPv6** (standard z roku **1998**, aktualizovaný RFC 8200 z roku 2017).
 - Verze 5 existovala jako experimentální protokol pro streamování, proto po IPv4 následuje IPv6.
-- Dnes přes IPv6 chodí zhruba **40–45 %** provozu do Googlu, mobilní sítě a velké služby (Google, Facebook, Netflix) IPv6 běžně používají.
+- Dnes přes IPv6 chodí zhruba **45–50 %** provozu do Googlu, mobilní sítě a velké služby (Google, Facebook, Netflix) IPv6 běžně používají.
 
 ## Hlavní rozdíly
 | Vlastnost | **IPv4** | **IPv6** |
@@ -1257,7 +1257,7 @@ Klient                          Server
   | <----------- ACK ------------ |
 ~~~
 
-- Před použitím adresy může klient ověřit, že ji nikdo nemá (**gratuitous ARP**); server zase ping
+- Před použitím adresy může klient ověřit, že ji nikdo nemá (**ARP probe** – dotaz se zdrojovou IP 0.0.0.0; po převzetí adresy ji oznámí **gratuitous ARP**); server zase ping
 - Pokud je adresa obsazená, klient pošle **DHCPDECLINE**
 
 ### Další zprávy
@@ -1343,7 +1343,7 @@ Konfigurace klienta (rozhraní routeru jako DHCP klient): **ip address dhcp**.
 ## Bezpečnost DHCP
 | Útok | Popis | Ochrana |
 |---|---|---|
-| **DHCP starvation** | útočník vyčerpá pool falešnými MAC adresami | **port security**, omezení rychlosti |
+| **DHCP starvation** | útočník vyčerpá pool falešnými MAC adresami | **DHCP snooping** s omezením rychlosti a ověřením MAC (verify mac-address), port security |
 | **Rogue DHCP server** | podvržený server rozdává falešnou bránu/DNS (MITM) | **DHCP snooping** (trusted porty jen k serveru) |
 
 ## Diagnostika
@@ -1625,8 +1625,12 @@ Záznamy obsahují: **cílovou síť a prefix**, **next hop** nebo výstupní ro
 Router# show ip route
 C    192.168.1.0/24 is directly connected, GigabitEthernet0/0
 L    192.168.1.1/32 is directly connected, GigabitEthernet0/0
+C    172.16.0.0/30 is directly connected, GigabitEthernet0/2
+L    172.16.0.1/32 is directly connected, GigabitEthernet0/2
+C    203.0.113.0/30 is directly connected, GigabitEthernet0/1
+L    203.0.113.2/32 is directly connected, GigabitEthernet0/1
 S    10.0.0.0/8 [1/0] via 172.16.0.2
-O    10.1.2.0/24 [110/20] via 172.16.0.2, GigabitEthernet0/1
+O    10.1.2.0/24 [110/20] via 172.16.0.2, GigabitEthernet0/2
 S*   0.0.0.0/0 [1/0] via 203.0.113.1
 ~~~
 - **C** – connected (přímo připojená), **L** – local (adresa rozhraní), **S** – statická, **O** – OSPF, **D** – EIGRP, **R** – RIP, \`S*\` – výchozí trasa (gateway of last resort)
@@ -1980,7 +1984,7 @@ Metoda přístupu ke **sdílenému** médiu u původního Ethernetu (koax, huby)
 
 > Minimální velikost rámce **64 B** zaručuje, že vysílající zjistí kolizi ještě během vysílání. Při full-duplexu se CSMA/CD **nepoužívá**.
 
-Jak kolize vznikne: dvě stanice na koncích kabelu zjistí, že médium je volné, a začnou vysílat současně. Signály se na kabelu sečtou a na médiu se objeví vyšší napětí než u běžného vysílání – podle toho stanice kolizi poznají. Čím víc stanic ve sdílené síti, tím víc kolizí a tím nižší skutečná propustnost; při velkém zatížení se síť může téměř zastavit.
+Jak kolize vznikne: dvě stanice na koncích kabelu zjistí, že médium je volné, a začnou vysílat současně. Na koaxiálním kabelu se signály sečtou a objeví se vyšší napětí než u běžného vysílání; u kroucené dvojlinky (10BASE-T s hubem) stanice kolizi pozná tak, že během vlastního vysílání současně přijímá. Čím víc stanic ve sdílené síti, tím víc kolizí a tím nižší skutečná propustnost; při velkém zatížení se síť může téměř zastavit.
 
 ## CSMA/CA (Collision Avoidance)
 Používá **Wi-Fi (802.11)** – rádio nedokáže při vysílání poslouchat a kolizi nezjistí, proto se kolizím **předchází**:
@@ -2501,7 +2505,8 @@ ufw enable
 | **Wireshark / tcpdump** | zachycení a rozbor paketů (SYN bez odpovědi = filtrováno) |
 | **Logy firewallu** | které pravidlo paket zahodilo |
 | **show access-lists** | počty shod jednotlivých pravidel ACL (Cisco) |
-| **packet-tracer** (ASA), **diag sniffer** (Fortinet) | simulace průchodu paketu pravidly |
+| **packet-tracer** (ASA), **diagnose debug flow** / Policy Lookup (Fortinet) | simulace a sledování průchodu paketu pravidly |
+| **diagnose sniffer packet** (Fortinet), tcpdump | zachytávání paketů |
 
 ### Jak číst výsledek skenování nmap
 ~~~text
@@ -3567,7 +3572,7 @@ DHCP snooping zahodí nabídky z untrusted portů a omezí počet DHCP zpráv za
 ![ARP spoofing: útočník podvrhne svou MAC adresu místo brány](img/pss/23-arp.svg)
 : Horní část (Routing under normal operation) ukazuje běžný stav: uživatel v LAN posílá data přes switch rovnou na bránu (LAN Gateway) a do internetu. Dolní část (Routing subject to ARP cache poisoning) ukazuje útok: útočník (Malicious User) rozeslal podvržené odpovědi ARP, takže uživatel i brána posílají provoz jemu. Útočník data přečte a pošle dál – vzniká útok **man-in-the-middle**.
 
-Kontroluje ARP zprávy na nedůvěryhodných portech podle tabulky **DHCP snooping** – ARP odpověď s nesouhlasící dvojicí IP–MAC zahodí. Brání **ARP spoofingu** a MITM.
+Kontroluje ARP zprávy na nedůvěryhodných portech podle tabulky **DHCP snooping** – ARP zprávu (požadavek i odpověď) s nesouhlasící dvojicí IP–MAC zahodí. Brání **ARP spoofingu** a MITM.
 ~~~cisco
 ip arp inspection vlan 10,20
 ip arp inspection validate src-mac dst-mac ip
@@ -3624,7 +3629,7 @@ interface range f0/1 - 24
  storm-control multicast level 10.00
  storm-control action trap
 ~~~
-Když broadcasty překročí 5 % kapacity portu, switch nadbytečné zahodí a pošle upozornění. Omezí to dopad smyčky nebo zavirovaného počítače na zbytek sítě.
+Když broadcasty překročí 5 % kapacity portu, switch zahazuje veškerý broadcast na portu až do konce měřicího intervalu (1 s) a pošle upozornění. Omezí to dopad smyčky nebo zavirovaného počítače na zbytek sítě.
 
 ## Na co si dát při nasazení pozor
 - **DAI a IP Source Guard závisí na DHCP snoopingu** – zařízení se **statickou adresou** (servery, tiskárny) v tabulce vazeb nejsou, a proto by jejich provoz byl zablokován. Řešení: statické vazby (\`ip source binding\`) nebo **ARP ACL**.
@@ -3701,7 +3706,7 @@ Při výběru se zohledňuje i **cena licencí a podpory**, jednotný výrobce (
 | 99 | MANAGEMENT | 10.10.99.0/27 | .1 | 30 | switche, AP, iDRAC |
 | 999 | NATIVE / BLACKHOLE | – | – | – | nepoužívané porty |
 
-- Brána = první adresa sítě, statické adresy (servery, tiskárny) mimo DHCP pool nebo jako rezervace
+- Brána = první použitelná adresa sítě (.1), statické adresy (servery, tiskárny) mimo DHCP pool nebo jako rezervace
 - **DHCP** na routeru/serveru, pro každou VLAN vlastní pool (relay přes **ip helper-address**)
 - Podsítě dle **VLSM**, plán rozšiřitelný a **zdokumentovaný**
 - Pojmenování zařízení (SW-UCEBNA-1) a portů
