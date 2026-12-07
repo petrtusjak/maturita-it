@@ -768,29 +768,33 @@ Jiné přístupy: **shora dolů** (top-down – začnu u aplikace), **rozděl a 
 > **Shrnutí:** **IEEE 802.15** je skupina standardů pro osobní bezdrátové sítě (WPAN) s krátkým dosahem – patří sem **Bluetooth** (802.15.1) a **ZigBee** (802.15.4). **Celulární sítě** (GSM a nástupci 3G, 4G, 5G) pokrývají území buňkami se základnovými stanicemi a umožňují mobilní hlasovou i datovou komunikaci.
 
 ## Bezdrátový přenos – základní pojmy
-- **Frekvenční pásmo** – rozsah frekvencí, ve kterém technologie vysílá. **Bezlicenční pásma** (ISM 2,4 GHz a 5,8 GHz, pásmo 5 GHz pro Wi-Fi/RLAN) smí používat kdokoli při dodržení výkonových limitů. **Licencovaná pásma** (mobilní sítě) přiděluje v ČR **ČTÚ** v aukcích, operátor za ně platí a má je jen pro sebe.
+- **Frekvenční pásmo** – rozsah frekvencí, ve kterém technologie vysílá. **Bezlicenční pásma** (ISM – *Industrial, Scientific, Medical*, původně vyhrazená pro průmysl, vědu a medicínu: 2,4 GHz a 5,8 GHz, pásmo 5 GHz pro Wi-Fi/RLAN) smí používat kdokoli při dodržení výkonových limitů. **Licencovaná pásma** (mobilní sítě) přiděluje v ČR **ČTÚ** (Český telekomunikační úřad) v aukcích, operátor za ně platí a má je jen pro sebe.
 - **Vyšší frekvence** = větší kapacita (rychlost), ale **menší dosah** a horší průchod zdmi. Nižší frekvence = lepší pokrytí, nižší rychlost.
-- **Modulace** – způsob, jak se data „otisknou“ do rádiové vlny (změna amplitudy, frekvence nebo fáze). Lepší signál dovolí složitější modulaci a vyšší rychlost.
-- **Přístupové metody** – jak se o médium dělí více uživatelů: **FDMA** (každý jiná frekvence), **TDMA** (každý jiný časový úsek), **CDMA** (každý jiný kód), **OFDMA** (každý jiné dílčí nosné ve více časových úsecích).
+- **Nosná vlna** – „prázdná“ rádiová vlna o určité frekvenci, na kterou se data nakládají.
+- **Modulace** – způsob, jak se data „otisknou“ do nosné vlny (změna amplitudy = síly, frekvence nebo fáze = posunu vlny). Lepší signál dovolí složitější modulaci a vyšší rychlost. Např. **QAM** mění zároveň amplitudu i fázi; číslo v názvu udává počet rozlišitelných stavů – 64-QAM přenese 6 bitů v jednom stavu, 256-QAM 8 bitů, ale potřebuje čistší signál.
+- **Uplink / downlink** – směr od telefonu k síti / od sítě k telefonu.
+- **Přístupové metody** – jak se o jedno rádiové pásmo dělí více uživatelů (MA = *Multiple Access*): **FDMA** (každý jiná frekvence), **TDMA** (každý jiný časový úsek), **CDMA** (všichni vysílají naráz, ale každý jiným kódem, podle kterého přijímač „vytáhne“ jen svůj signál), **OFDMA** (pásmo je rozdělené na stovky úzkých dílčích nosných a uživatelé dostávají jejich skupiny v různých časových úsecích).
+
+> **Analogie:** v místnosti mluví hodně lidí. FDMA = každý mluví jinou výškou hlasu, TDMA = mluví po řadě, CDMA = každý mluví jiným jazykem a posluchač rozumí jen tomu svému.
 
 ## IEEE 802.15 – WPAN
 | Standard | Technologie | Použití |
 |---|---|---|
 | **802.15.1** | **Bluetooth** (původní verze) | sluchátka, klávesnice, telefony |
 | 802.15.3 | vysokorychlostní WPAN | přenos multimédií (802.15.3c – 60 GHz) |
-| 802.15.4z | UWB (Ultra-Wideband) | přesná lokalizace (AirTag, UWB klíče) |
+| 802.15.4z | UWB (Ultra-Wideband, velmi široké pásmo) | přesná lokalizace na centimetry (AirTag, UWB klíče od aut) |
 | **802.15.4** | **ZigBee**, Thread | IoT, chytrá domácnost, senzory s nízkou spotřebou |
 | 802.15.7 | VLC (Li-Fi) | přenos dat viditelným světlem |
 
-Společné rysy WPAN: **krátký dosah** (jednotky až desítky metrů), **nízká spotřeba**, malé a levné čipy, žádná infrastruktura (zařízení se spojí přímo). Pro srovnání – Wi-Fi patří do IEEE 802.11 (WLAN), drátový Ethernet do 802.3.
+**WPAN** = *Wireless Personal Area Network* – síť kolem jednoho člověka (telefon, sluchátka, hodinky). Společné rysy WPAN: **krátký dosah** (jednotky až desítky metrů), **nízká spotřeba**, malé a levné čipy, žádná infrastruktura (zařízení se spojí přímo). Pro srovnání – Wi-Fi patří do IEEE 802.11 (WLAN), drátový Ethernet do 802.3.
 
 ## Bluetooth
 
 ![Dva piconety Bluetooth: řídicí zařízení (M) a podřízená (S), spojená přes sdílené zařízení (scatternet)](img/pss/06-piconet.svg)
-: Dva piconety (Piconet 1 a 2), každý má jedno řídicí zařízení **M** (master) a až sedm aktivních podřízených **S** (slave). Šedé S jsou **zaparkovaná** zařízení (parked slave) – jsou v síti, ale zrovna nekomunikují. Zařízení uprostřed (bridge slave) patří do obou piconetů a spojuje je do **scatternetu**. Active slave = aktivní podřízené zařízení.
+: Dva piconety (Piconet 1 a 2), každý má jedno řídicí zařízení **M** (master) a až sedm aktivních podřízených **S** (slave). V novějších specifikacích se místo master/slave používá **central/peripheral**. Šedé S jsou **zaparkovaná** zařízení (parked slave) – jsou v síti, ale zrovna nekomunikují. Zařízení uprostřed (bridge slave) patří do obou piconetů a spojuje je do **scatternetu**. Active slave = aktivní podřízené zařízení.
 
-- Pásmo **2,4 GHz (ISM)**, dnes standard spravuje **Bluetooth SIG**
-- **FHSS** – rychlé přeskakování mezi **79 kanály** (1 MHz) 1600× za sekundu → odolnost proti rušení
+- Pásmo **2,4 GHz (ISM)**, dnes standard spravuje **Bluetooth SIG** (Special Interest Group – sdružení firem, které Bluetooth vyvíjí a certifikuje)
+- **FHSS** (*Frequency Hopping Spread Spectrum*) – rychlé přeskakování mezi **79 kanály** (1 MHz) 1600× za sekundu podle pořadí, které znají jen spárovaná zařízení → když je jeden kanál rušený, ztratí se jen malý kousek dat. Novější **AFH** (adaptivní přeskakování) navíc vynechává kanály obsazené Wi-Fi.
 - Třídy výkonu (dosah): **Class 1** ~100 m, **Class 2** ~10 m (běžné), **Class 3** ~1 m
 - **Piconet** – 1 master (central) + až **7 aktivních** slave; propojené pikonety = **scatternet**
 - **Párování** – výměna klíčů, ověření PINem nebo potvrzením kódu
@@ -799,16 +803,16 @@ Společné rysy WPAN: **krátký dosah** (jednotky až desítky metrů), **nízk
 | Verze | Přínos |
 |---|---|
 | 1.x | základní, ~0,7 Mb/s |
-| 2.0 + EDR | až 3 Mb/s |
-| 3.0 + HS | přenos přes Wi-Fi, 24 Mb/s |
+| 2.0 + EDR | až 3 Mb/s (EDR = *Enhanced Data Rate*) |
+| 3.0 + HS | *High Speed* – velké soubory se posílají přes Wi-Fi, 24 Mb/s |
 | **4.0** | **BLE – Bluetooth Low Energy** (nízká spotřeba, IoT, fitness náramky) |
 | **5.x** | 2× rychlost nebo 4× dosah (BLE), LE Audio, lepší lokalizace |
 
 ### Profily
-**Profil** určuje, k čemu se spojení používá: **A2DP** (stereo hudba), **HFP/HSP** (handsfree, headset), **HID** (klávesnice, myš), **PAN** (síťové připojení), **OBEX/FTP** (přenos souborů).
+**Profil** určuje, k čemu se spojení používá – je to dohoda, jak spolu zařízení komunikují při konkrétním úkolu. Obě zařízení musí profil podporovat, jinak např. sluchátka nebudou umět přijímat hovory: **A2DP** (stereo hudba), **HFP/HSP** (handsfree, headset), **HID** (klávesnice, myš), **PAN** (síťové připojení), **OBEX/FTP** (přenos souborů).
 
 ### Bezpečnost Bluetooth
-Útoky: **Bluejacking** (nevyžádané zprávy), **Bluesnarfing** (krádež dat), **Bluebugging** (ovládnutí zařízení). Ochrana: vypnout viditelnost, nepárovat neznámá zařízení, aktualizovat firmware.
+Útoky: **Bluejacking** (posílání nevyžádaných zpráv, spíš otravné než nebezpečné), **Bluesnarfing** (krádež dat – kontaktů, zpráv – přes chybu v zabezpečení), **Bluebugging** (převzetí kontroly nad zařízením, např. volání z cizího telefonu). Postihují hlavně starší zařízení. Ochrana: vypnout viditelnost, nepárovat neznámá zařízení, aktualizovat firmware.
 
 ### Jak probíhá spojení
 1. **Vyhledávání (inquiry)** – zařízení v režimu viditelnosti odpoví na dotaz a sdělí svou adresu a jméno.
@@ -820,8 +824,8 @@ Společné rysy WPAN: **krátký dosah** (jednotky až desítky metrů), **nízk
 |---|---|---|
 | Účel | souvislý přenos – zvuk, soubory | krátké zprávy, senzory |
 | Spotřeba | vyšší | velmi nízká (knoflíková baterie vydrží měsíce) |
-| Kanály | 79 × 1 MHz | 40 × 2 MHz (3 reklamní) |
-| Použití | sluchátka, reproduktory, auto | fitness náramky, hodinky, beacony, chytrá zámky |
+| Kanály | 79 × 1 MHz | 40 × 2 MHz (3 z nich jsou **advertising** – „oznamovací“, na nich zařízení hlásí svou přítomnost) |
+| Použití | sluchátka, reproduktory, auto | fitness náramky, hodinky, beacony, chytré zámky |
 
 **Beacony** jsou malé BLE vysílače, které pravidelně vysílají svůj identifikátor – používají se pro navigaci v budovách a lokalizaci. Novější **LE Audio** přenáší zvuk přes BLE s nižší spotřebou a umožňuje sdílet zvuk do více sluchátek (Auracast).
 
@@ -832,7 +836,8 @@ Společné rysy WPAN: **krátký dosah** (jednotky až desítky metrů), **nízk
 ## ZigBee (802.15.4)
 - Nízká rychlost (250 kb/s), **velmi nízká spotřeba** (baterie vydrží roky)
 - Topologie **mesh** – zařízení si předávají data, síť se sama opravuje
-- Role: koordinátor, router, koncové zařízení; použití: chytrá domácnost, senzory, osvětlení
+- Role: **koordinátor** (zakládá a řídí síť, jeden v síti), **router** (předává data dál, bývá napájený ze sítě – např. chytrá žárovka), **koncové zařízení** (senzor na baterii, většinu času spí)
+- Použití: chytrá domácnost, senzory teploty a otevření oken, osvětlení, průmyslové měření
 
 - Konkurenti a příbuzné technologie: **Z-Wave** (868 MHz, chytrá domácnost), **Thread** (také 802.15.4, ale s IPv6), standard **Matter** sjednocuje chytrou domácnost nad Wi-Fi a Thread.
 - Proti Bluetooth: ZigBee má menší rychlost, ale umí síť **mesh se stovkami zařízení** a nízkou spotřebou.
@@ -842,11 +847,11 @@ Společné rysy WPAN: **krátký dosah** (jednotky až desítky metrů), **nízk
 ![Buňková síť: sousední buňky používají různé frekvence, vzdálené je opakují](img/pss/06-bunky.svg)
 : Každý šestiúhelník je jedna buňka se základnovou stanicí (věž). **F1–F4** označují skupiny frekvencí. Sousední buňky mají vždy jinou skupinu, aby se nerušily, a stejná frekvence se znovu použije až v buňce dostatečně daleko. Díky tomu stačí omezený počet frekvencí na celé území.
 
-- Území je rozděleno na **buňky (cells)**, každou obsluhuje **základnová stanice (BTS)**
+- Území je rozděleno na **buňky (cells)**, každou obsluhuje **základnová stanice (BTS – Base Transceiver Station)**, tj. anténa na stožáru nebo střeše s rádiovým vybavením
 - Sousední buňky používají **různé frekvence**, vzdálené buňky stejné → **opakované využití frekvencí**
-- **Handover** – předání hovoru mezi buňkami za pohybu bez přerušení
-- **Roaming** – použití sítě jiného operátora (v zahraničí)
-- Typy buněk podle velikosti: **makro, mikro, piko, femto**
+- **Handover** – předání hovoru mezi buňkami za pohybu (např. v autě) bez přerušení; uživatel nic nepozná
+- **Roaming** – použití sítě jiného operátora (v zahraničí); operátoři si mezi sebou provoz účtují podle smluv
+- Typy buněk podle velikosti: **makro** (kilometry, stožáry), **mikro** (stovky metrů, ulice), **piko** (budova, nákupní centrum), **femto** (domácnost, malá stanice připojená přes internet)
 
 Proč buňky: rádiové spektrum je omezené. Kdyby celou zemi pokrýval jeden silný vysílač, mohl by obsloužit jen pár stovek hovorů. Rozdělením na mnoho malých buněk se tytéž frekvence používají znovu na různých místech, a kapacita sítě tak roste s počtem buněk. Ve městech jsou proto buňky malé (stovky metrů), na venkově velké (kilometry až desítky kilometrů).
 
@@ -858,45 +863,50 @@ Proč buňky: rádiové spektrum je omezené. Kdyby celou zemi pokrýval jeden s
 - Pásma **900 MHz a 1800 MHz** (v USA 850/1900)
 - Přístup k médiu: **FDMA + TDMA** – kanál 200 kHz rozdělen na **8 časových slotů**
 - Služby: hovor, **SMS**, datové přenosy **CSD** (9,6 kb/s)
-- **SIM karta** – identita účastníka (**IMSI**), autentizační klíč **Ki**; telefon identifikuje **IMEI**
+- **SIM karta** (*Subscriber Identity Module*) – čip s identitou účastníka (**IMSI** – mezinárodní číslo účastníka, není to telefonní číslo) a tajným autentizačním klíčem **Ki**. Dnes i jako **eSIM** zabudovaná přímo v telefonu.
+- **IMEI** – jedinečné výrobní číslo telefonu (zobrazí se kódem \*#06#); identifikuje přístroj, ne zákazníka
 
 ### Architektura GSM
 | Část | Prvky | Funkce |
 |---|---|---|
 | **MS** (Mobile Station) | telefon + SIM | koncové zařízení |
-| **BSS** (Base Station Subsystem) | **BTS** (vysílač), **BSC** (řadič stanic) | rádiová část, handover |
-| **NSS** (Network Switching Subsystem) | **MSC** (ústředna), **HLR**, **VLR**, **AuC**, **EIR** | spojování hovorů, databáze účastníků, ověření |
+| **BSS** (Base Station Subsystem) | **BTS** (vysílač), **BSC** (řadič, který řídí desítky BTS) | rádiová část, přidělování kanálů, handover |
+| **NSS** (Network Switching Subsystem) | **MSC** (Mobile Switching Centre – ústředna), **HLR**, **VLR**, **AuC**, **EIR** | spojování hovorů, databáze účastníků, ověření |
 
-- **HLR** – domovský registr (údaje o účastnících operátora)
-- **VLR** – registr návštěvníků (kdo je právě v oblasti ústředny)
-- **AuC** – autentizační centrum; **EIR** – registr IMEI (kradené telefony)
+- **HLR** (Home Location Register) – domovský registr: všichni zákazníci operátora, jejich služby a kde se zrovna nacházejí
+- **VLR** (Visitor Location Register) – registr návštěvníků: kdo je právě v oblasti dané ústředny (i cizí zákazníci v roamingu)
+- **AuC** (Authentication Centre) – uchovává klíče Ki a ověřuje SIM; **EIR** (Equipment Identity Register) – seznam IMEI, např. blokované kradené telefony
 
-- Síť **ověřuje SIM** pomocí klíče Ki uloženého na SIM a v AuC (algoritmy A3/A8) – klíč nikdy neopouští SIM kartu. V GSM je ověření **jen jednostranné** – telefon síť neověřuje; vzájemné ověření (AKA) přineslo až UMTS (3G). Rádiový přenos je **šifrován** (algoritmy A5), dnes už slabé.
+- Síť **ověřuje SIM** pomocí klíče Ki uloženého na SIM a v AuC (algoritmy A3/A8): síť pošle náhodné číslo, SIM z něj a z Ki spočítá odpověď a síť ji porovná se svým výsledkem – samotný klíč nikdy neopouští SIM kartu. V GSM je ověření **jen jednostranné** – telefon síť neověřuje; vzájemné ověření (AKA) přineslo až UMTS (3G). Rádiový přenos je **šifrován** (algoritmy A5), dnes už slabé.
 - **Hovor**: řeč se v telefonu digitalizuje a **komprimuje kodekem** (asi 13 kb/s), přenáší se v přiděleném časovém slotu.
 - **SMS** se přenášejí signalizačním kanálem, proto často projdou i tam, kde neprojde hovor (při extrémní zátěži, např. o Silvestru, se ale také zpožďují).
-- Dnes se v ČR síť 3G už vypnula, 2G zůstává kvůli starším telefonům a strojům (M2M – výtahy, alarmy).
+- Dnes se v ČR síť 3G už vypnula, 2G zůstává kvůli starším telefonům a strojům (M2M – *machine to machine*, komunikace strojů bez člověka: výtahy, alarmy, platební terminály).
 
 ## Vývoj mobilních sítí
 | Generace | Technologie | Typická rychlost | Přínos |
 |---|---|---|---|
 | **1G** | NMT (analog) | – | analogový hlas |
 | **2G** | **GSM** | 9,6 kb/s | digitální hlas, SMS |
-| 2,5G | **GPRS** | ~ 50 kb/s | paketová data, platba za data |
-| 2,75G | **EDGE** | ~ 200 kb/s | lepší modulace |
+| 2,5G | **GPRS** | ~ 50 kb/s | paketová data – platí se za přenesená data, ne za čas připojení |
+| 2,75G | **EDGE** | ~ 200 kb/s | lepší modulace na stejném GSM kanálu |
 | **3G** | **UMTS**, HSPA | 0,4–42 Mb/s (42 Mb/s až HSPA+) | mobilní internet, videohovory (CDMA) |
 | **4G** | **LTE**, LTE-A | 100 Mb/s – 1 Gb/s | plně IP síť, **VoLTE** (hlas přes IP), OFDMA |
 | **5G** | **NR** (New Radio) | až jednotky Gb/s | nízká latence (~1 ms), masivní IoT, network slicing |
 
 ### 5G – tři hlavní scénáře
-- **eMBB** – velmi rychlý mobilní internet
-- **URLLC** – ultra spolehlivá komunikace s nízkou latencí (průmysl, autonomní auta)
-- **mMTC** – obrovské množství IoT zařízení
+- **eMBB** (*enhanced Mobile Broadband*) – velmi rychlý mobilní internet, 4K video, náhrada pevného připojení
+- **URLLC** (*Ultra-Reliable Low-Latency Communications*) – ultra spolehlivá komunikace s velmi nízkou latencí (řízení strojů v továrně, autonomní auta, vzdálená chirurgie)
+- **mMTC** (*massive Machine-Type Communications*) – obrovské množství IoT zařízení, až milion na km² (senzory, měřiče)
+- **Network slicing** – operátor „rozkrojí“ jednu fyzickou síť na více virtuálních sítí s různými vlastnostmi; např. továrna dostane vlastní řez s garantovanou latencí, oddělený od běžných uživatelů
 - Pásma: pod 1 GHz (pokrytí), **3,5 GHz** (hlavní), **mmWave 26 GHz** (kapacita, malý dosah)
 
 ### LTE (4G) – co přinesla
 - Celá síť je **paketová (IP)** – hovory jdou jako data (**VoLTE**), dříve se hovor přepínal do 2G/3G.
-- Modulace **OFDM** (QPSK, 16/64/256-QAM), přístup **OFDMA** v downlinku a **SC-FDMA** v uplinku, technologie **MIMO** (více antén), **agregace nosných** (sloučení více pásem pro vyšší rychlost).
-- Zjednodušená architektura: základnová stanice **eNodeB** a jádro sítě **EPC**.
+- Modulace **OFDM** – data se rozdělí do stovek úzkých dílčích nosných, které se navzájem neruší; přístup **OFDMA** v downlinku a úspornější **SC-FDMA** v uplinku (šetří baterii telefonu).
+- **MIMO** (*Multiple Input, Multiple Output*) – více antén na stanici i v telefonu přenáší několik datových proudů současně na stejné frekvenci.
+- **Agregace nosných** – telefon používá najednou více pásem (např. 800 MHz + 1800 MHz) a jejich rychlosti se sčítají.
+- Zjednodušená architektura: základnová stanice **eNodeB** (je chytřejší, sama řídí handover – odpadl samostatný řadič) a jádro sítě **EPC** (*Evolved Packet Core*). V 5G se stanice jmenuje **gNodeB**.
+- **VoLTE** (*Voice over LTE*) – hovor jako IP pakety, rychlejší sestavení hovoru a HD kvalita zvuku. **VoWiFi** umožňuje volat přes Wi-Fi tam, kde není signál.
 
 ## Srovnání
 | | **Bluetooth** | **GSM / mobilní síť** |
@@ -908,7 +918,7 @@ Proč buňky: rádiové spektrum je omezené. Kdyby celou zemi pokrýval jeden s
 
 ## Bezpečnost mobilních sítí
 - **SIM swap** – útočník přesvědčí operátora, aby vydal novou SIM na cizí číslo, a přebírá SMS kódy (proto je SMS jako druhý faktor slabší).
-- **Falešná základnová stanice (IMSI catcher)** – zachytí telefony v okolí, u 2G může odposlouchávat. 4G a 5G mají lepší ochranu (vzájemné ověření, skrytá identita v 5G).
+- **Falešná základnová stanice (IMSI catcher)** – vysílá silněji než skutečná stanice, telefony v okolí se k ní připojí a prozradí svou identitu (IMSI); u 2G může i odposlouchávat, protože tam telefon síť neověřuje. 4G a 5G mají lepší ochranu (vzájemné ověření, skrytá identita v 5G).
 - Ochrana: PIN na SIM, eSIM, aplikace pro dvoufázové ověření místo SMS.
 `
     },
@@ -922,12 +932,14 @@ Proč buňky: rádiové spektrum je omezené. Kdyby celou zemi pokrýval jeden s
 - **IEEE 802.11** je norma institutu IEEE, název **Wi-Fi** a certifikaci zařízení zajišťuje sdružení **Wi-Fi Alliance**. Certifikace zaručuje, že spolu zařízení různých výrobců budou fungovat.
 - Wi-Fi nahrazuje kabel mezi zařízením a sítí – je to **bezdrátový Ethernet** na 1. a 2. vrstvě OSI. Nad ním běží stejné IP, DHCP a další protokoly jako v drátové síti.
 - Data se přenášejí **rádiovými vlnami** – vysílač mění vlastnosti nosné vlny (fázi a amplitudu), přijímač změny převádí zpět na bity. Čím lepší signál, tím hustší **modulace** (např. 1024-QAM ve Wi-Fi 6) a tím vyšší rychlost.
-- Médium je **sdílené** – v jednom okamžiku na kanálu vysílá jen jedno zařízení, takže všichni klienti na jednom AP si dělí jeho kapacitu. Komunikace je **half-duplex**.
+- Médium je **sdílené** – v jednom okamžiku na kanálu vysílá jen jedno zařízení, takže všichni klienti na jednom AP si dělí jeho kapacitu. Komunikace je **half-duplex** (poloduplexní – buď vysílám, nebo přijímám, ne obojí naráz, jako u vysílačky).
+
+> **Analogie:** AP je jako učitel ve třídě a klienti jako žáci. Mluvit může vždy jen jeden; čím víc žáků se hlásí, tím méně času na každého zbývá.
 - Přístupový bod je **most (bridge)** mezi bezdrátovou a drátovou sítí; domácí „Wi-Fi router“ v sobě spojuje router, switch, AP, DHCP server a NAT.
 
 ### Rámce 802.11
-- **Řídicí (management)** – beacon, probe, autentizace, asociace
-- **Kontrolní (control)** – ACK, RTS, CTS
+- **Řídicí (management)** – správa spojení: beacon (oznámení sítě), probe (dotaz klienta „je tu síť X?“), autentizace, asociace (připojení k AP)
+- **Kontrolní (control)** – pomáhají doručení: ACK (potvrzení přijetí), RTS/CTS (žádost o vysílání a svolení)
 - **Datové** – vlastní data uživatelů
 Wi-Fi rámec má až **4 MAC adresy** (zdroj, cíl, AP a případně další AP), protože data procházejí přes přístupový bod.
 
@@ -941,6 +953,8 @@ Wi-Fi rámec má až **4 MAC adresy** (zdroj, cíl, AP a případně další AP)
 | **802.11ac** | **Wi-Fi 5** | 2013 | 5 GHz | ~ 6,9 Gb/s (MU-MIMO) |
 | **802.11ax** | **Wi-Fi 6 / 6E** | 2019 / 2021 | 2,4 + 5 (+ **6 GHz**) | ~ 9,6 Gb/s (OFDMA) |
 | **802.11be** | **Wi-Fi 7** | 2024 | 2,4 + 5 + 6 GHz | ~ 46 Gb/s (kanály 320 MHz, MLO) |
+
+Označení Wi-Fi 4, 5, 6, 7 zavedla Wi-Fi Alliance v roce 2018, aby se generace snadno poznaly – zákazník si nemusí pamatovat písmena standardu. Novější zařízení jsou **zpětně kompatibilní**: telefon s Wi-Fi 6 se připojí i k AP s Wi-Fi 4, ale jen na rychlosti starší generace.
 
 Uvedené rychlosti jsou teoretické – reálná propustnost je kvůli režii a sdílení média zhruba poloviční nebo nižší.
 
@@ -957,11 +971,11 @@ Uvedené rychlosti jsou teoretické – reálná propustnost je kvůli režii a 
 | Rušení | velké (mikrovlnky, BT, sousedé) | menší | minimální |
 
 - Šířka kanálu: na 2,4 GHz 20 MHz (40 MHz je možné, ale nedoporučuje se kvůli překryvu), na 5/6 GHz lze slučovat na **40, 80, 160 (320) MHz**
-- V pásmu 5 GHz některé kanály vyžadují **DFS** (ustoupení radarům)
+- V pásmu 5 GHz některé kanály vyžadují **DFS** (*Dynamic Frequency Selection*) – AP musí poslouchat, zda na kanálu nevysílá meteorologický nebo letecký radar, a pokud ano, přejít jinam
 
 Proč se kanály v 2,4 GHz překrývají: celé pásmo je široké jen asi 80 MHz a kanály jsou od sebe po 5 MHz, ale každý zabírá 20–22 MHz. Když sousední AP vysílají na kanálech 1 a 3, ruší se navzájem víc, než kdyby byly oba na stejném kanálu (na stejném kanálu se aspoň „slyší“ a střídají se pomocí CSMA/CA). Proto se používají jen kanály 1, 6 a 11.
 
-- **Útlum signálu** – sílu signálu zhoršuje vzdálenost a překážky: sádrokarton málo, beton a cihly hodně, kov a voda (lidé, akvária) velmi. Síla signálu se udává v **dBm** (−30 dBm vynikající, −67 dBm dobrý pro hovory a video, pod −80 dBm nepoužitelný).
+- **Útlum signálu** – sílu signálu zhoršuje vzdálenost a překážky: sádrokarton málo, beton a cihly hodně, kov a voda (lidé, akvária) velmi. Síla signálu se udává v **dBm** (decibely vztažené k 1 mW; čísla jsou záporná a čím blíž nule, tím silnější signál – každých −3 dB znamená poloviční výkon). Orientačně: −30 dBm vynikající, −67 dBm dobrý pro hovory a video, pod −80 dBm nepoužitelný).
 - **Rušení** – jiné Wi-Fi sítě na stejném kanálu, Bluetooth, mikrovlnné trouby, bezdrátové kamery.
 
 ## Režimy a stavební prvky
@@ -969,45 +983,47 @@ Proč se kanály v 2,4 GHz překrývají: celé pásmo je široké jen asi 80 MH
 - **Ad hoc (IBSS)** – zařízení přímo mezi sebou bez AP; **Wi-Fi Direct**
 - **Mesh** – AP se propojí bezdrátově a vytvoří jednotnou síť
 - **SSID** – jméno sítě; **BSSID** – MAC adresa rádia AP
-- **BSS** – jeden AP a jeho klienti; **ESS** – více AP se stejným SSID, mezi nimiž klient **roamuje**
-- **Autonomní AP** vs. **lehké AP řízené kontrolérem (WLC)** nebo cloudem – centrální správa velkých sítí
+- **BSS** (*Basic Service Set*) – jeden AP a jeho klienti; **ESS** (*Extended Service Set*) – více AP se stejným SSID, mezi nimiž klient **roamuje** (přepojuje se k bližšímu AP při chůzi po budově)
+- **Autonomní AP** (každý se nastavuje zvlášť, vhodné pro domácnost) vs. **lehké AP řízené kontrolérem (WLC – *Wireless LAN Controller*)** nebo cloudem – v síti se stovkami AP se nastavení, kanály a výkon spravují z jednoho místa
 - **Beacon** – AP periodicky oznamuje SSID a parametry
 
 ### Připojení klienta
 1. **Vyhledání** – pasivně (beacony) nebo aktivně (probe request)
 2. **Autentizace** (802.11 open) a **asociace** k AP
-3. **Zabezpečení** – WPA2/WPA3 handshake (4-way handshake), případně 802.1X
+3. **Zabezpečení** – WPA2/WPA3 handshake (**4-way handshake** – čtyři zprávy, kterými si klient a AP ověří, že znají stejné heslo, a odvodí z něj šifrovací klíče; heslo samotné se po síti neposílá), případně 802.1X
 4. Získání IP adresy přes DHCP
 
 ## Přístup k médiu – CSMA/CA
 Bezdrátové zařízení neumí současně vysílat a poslouchat, proto se kolizím **předchází** (Collision Avoidance):
 1. Stanice naslouchá, zda je kanál volný
-2. Je-li volný, počká **DIFS** a náhodnou dobu (**backoff**)
+2. Je-li volný, počká krátkou pevnou pauzu (**DIFS**) a k tomu náhodnou dobu (**backoff**) – kdyby čekaly všechny stanice stejně dlouho, začaly by vysílat současně
 3. Vyšle rámec, příjemce potvrdí **ACK**; bez ACK se opakuje
-4. Volitelně **RTS/CTS** – rezervace kanálu, řeší problém **skrytého uzlu**
+4. Volitelně **RTS/CTS** – stanice nejdřív pošle krátkou žádost *Request To Send*, AP odpoví *Clear To Send* a tuto odpověď slyší všichni, takže na chvíli ztichnou; řeší problém **skrytého uzlu**
 
 Proč ne CSMA/CD jako v Ethernetu: rádio při vysílání „přehluší“ samo sebe a kolizi nepozná; navíc dvě stanice na opačných stranách AP se navzájem neslyší (**problém skrytého uzlu**), i když AP slyší obě. Proto Wi-Fi kolizím předchází a každý rámec potvrzuje. Tato režie (čekání, ACK) je jeden z důvodů, proč je reálná rychlost Wi-Fi zhruba poloviční oproti uvedené.
 
 ## Klíčové technologie
-- **MIMO** – více antén pro vysílání i příjem, paralelní **prostorové proudy**
-- **MU-MIMO** – AP obsluhuje více klientů současně (Wi-Fi 5 downlink, Wi-Fi 6 i uplink)
-- **Beamforming** – směrování signálu ke klientovi
-- **OFDMA** (Wi-Fi 6) – kanál rozdělen na podnosné pro více klientů naráz → nižší latence v hustých sítích
-- **BSS Coloring**, **TWT** (úspora baterie IoT), **MLO** (Wi-Fi 7 – současně více pásem)
+- **MIMO** (*Multiple Input, Multiple Output*) – více antén pro vysílání i příjem. Signál se od stěn odráží různými cestami a chytré zpracování toho využije k posílání několika **prostorových proudů** (spatial streams) najednou na stejném kanálu. Označení 2×2 nebo 4×4 udává počet antén; každý proud zhruba násobí rychlost.
+- **MU-MIMO** (*Multi-User*) – AP obsluhuje více klientů současně, každého jiným proudem (Wi-Fi 5 jen směrem ke klientům, Wi-Fi 6 oběma směry)
+- **Beamforming** – AP vysílá ze všech antén s nepatrným časovým posunem tak, aby se vlny sečetly právě v místě klienta → silnější signál tam, kde je potřeba
+- **OFDMA** (Wi-Fi 6) – kanál se rozdělí na malé části (podnosné) a AP v jednom vysílání obslouží více klientů naráz. Analogie: místo aby dodávka vezla pokaždé jen jeden balík, naloží balíky pro více adres → nižší latence v hustých sítích (školy, stadiony)
+- **BSS Coloring** – rámce se označí „barvou“ své sítě, takže zařízení pozná vysílání sousední sítě a nemusí kvůli němu zbytečně čekat
+- **TWT** (*Target Wake Time*) – AP domluví se zařízením, kdy se má probudit; mezitím spí → úspora baterie u IoT a telefonů
+- **MLO** (*Multi-Link Operation*, Wi-Fi 7) – zařízení je připojené současně ve více pásmech a používá je naráz → vyšší rychlost a spolehlivost
 
 ## Zabezpečení
 | Metoda | Šifrování | Hodnocení |
 |---|---|---|
-| Otevřená síť | žádné | odposlouchatelná (řeší OWE / Enhanced Open) |
-| **WEP** | RC4 | **prolomené**, nepoužívat |
-| **WPA** | TKIP | zastaralé |
-| **WPA2** | **AES-CCMP** | standard, slabina: KRACK, slovníkový útok na slabé heslo |
-| **WPA3** | AES, **SAE** | nejlepší, odolné proti offline útokům na heslo |
+| Otevřená síť | žádné | odposlouchatelná (řeší **OWE / Enhanced Open** – šifrování i bez hesla) |
+| **WEP** | RC4 | **prolomené** za minuty, nepoužívat |
+| **WPA** | TKIP | zastaralé, přechodné řešení po WEP |
+| **WPA2** | **AES-CCMP** | standard; slabiny: útok KRACK (chyba v handshake, opravená aktualizacemi) a slovníkový útok na slabé heslo |
+| **WPA3** | AES, **SAE** | nejlepší; **SAE** (*Simultaneous Authentication of Equals*) je nový způsob ověření hesla, ze kterého útočník nezíská nic, co by mohl lámat doma |
 
 - **Personal (PSK)** – sdílené heslo pro všechny, domácnosti
-- **Enterprise (802.1X)** – každý uživatel vlastní účet, ověření přes **RADIUS** server (EAP) – firmy, školy (eduroam)
-- Další opatření: silné heslo, vypnout **WPS**, oddělená **síť pro hosty** (VLAN), aktualizace firmwaru AP
-- Skrytí SSID a filtrování MAC **nejsou** skutečné zabezpečení
+- **Enterprise (802.1X)** – každý uživatel vlastní účet, ověření přes **RADIUS** server (centrální server, který ověřuje jména a hesla; protokol **EAP** přenáší ověřovací údaje) – firmy, školy (**eduroam** – jeden školní účet funguje na univerzitách po celém světě)
+- Další opatření: silné heslo, vypnout **WPS** (*Wi-Fi Protected Setup* – připojení tlačítkem nebo osmimístným PINem), oddělená **síť pro hosty** (VLAN), aktualizace firmwaru AP
+- Skrytí SSID a filtrování MAC **nejsou** skutečné zabezpečení – SSID je vidět v rámcích připojených klientů a MAC adresu lze snadno odposlechnout a zfalšovat
 
 ### Útoky na Wi-Fi
 - **Odposlech** – v otevřené síti může kdokoli v dosahu číst nešifrovaný provoz.
@@ -1018,7 +1034,7 @@ Proč ne CSMA/CD jako v Ethernetu: rádio při vysílání „přehluší“ sam
 - **Útok na WPS** – PIN se dá uhodnout hrubou silou, proto WPS vypnout.
 
 ## Návrh Wi-Fi sítě
-- **Site survey** – měření pokrytí a rušení (heatmapa)
+- **Site survey** – před instalací i po ní se v budově měří pokrytí a rušení; výsledkem je **heatmapa** (barevná mapa půdorysu: zelená = silný signál, červená = slabý)
 - Na 2,4 GHz střídat kanály **1, 6, 11**; volit vhodný výkon, aby se buňky jen mírně překrývaly
 - Kapacitní návrh – počet klientů na AP, raději víc AP s menším výkonem
 - Napájení AP pomocí **PoE** ze switche
@@ -1026,8 +1042,8 @@ Proč ne CSMA/CD jako v Ethernetu: rádio při vysílání „přehluší“ sam
 ### Ukázkový návrh – škola
 - V každé učebně AP na stropě (PoE), řízené **kontrolérem**, kanály a výkon přiděluje kontrolér automaticky
 - SSID **Skola** (WPA2/WPA3-Enterprise, ověření účtem přes RADIUS, studenti do VLAN 20, učitelé do VLAN 10) a SSID **Host** (WPA3-Personal nebo portál, izolace klientů, jen internet, omezení rychlosti)
-- Preference pásma 5 GHz (**band steering**), 2,4 GHz jen pro starší zařízení
-- Rychlý roaming mezi AP (802.11r/k/v) při přecházení po budově
+- **Band steering** – AP „postrkuje“ klienty, kteří umí 5 GHz, do tohoto rychlejšího a méně rušeného pásma; 2,4 GHz zůstane pro starší zařízení
+- Rychlý roaming mezi AP (802.11r/k/v – AP klientovi doporučí sousední AP a předem připraví klíče) – hovor přes Wi-Fi se při přecházení po budově nepřeruší
 
 ## Výhody a nevýhody Wi-Fi
 - **Výhody:** mobilita, žádná kabeláž (levná instalace i ve starých budovách), snadné připojení mnoha zařízení, rychlé rozšíření.
@@ -1042,12 +1058,14 @@ Proč ne CSMA/CD jako v Ethernetu: rádio při vysílání „přehluší“ sam
 > **Shrnutí:** **IPv4** používá 32bitové adresy (asi 4,3 miliardy) a je téměř vyčerpaná, proto se šetří pomocí NAT. **IPv6** má 128bitové adresy, jednodušší hlavičku, automatickou konfiguraci (SLAAC) a nepotřebuje NAT ani broadcast. Obě verze dnes běží souběžně (**dual stack**).
 
 ## Protokol IP – k čemu slouží
-**IP (Internet Protocol)** je protokol **síťové vrstvy**. Každému rozhraní přiděluje **logickou adresu** a doručuje **pakety** od zdroje k cíli přes libovolný počet routerů. Je **nespojovaný** a doručuje podle principu **best effort** – nezaručuje doručení ani pořadí, to řeší TCP.
+**IP (Internet Protocol)** je protokol **síťové vrstvy**. Každému rozhraní přiděluje **logickou adresu** a doručuje **pakety** od zdroje k cíli přes libovolný počet routerů. Je **nespojovaný** (před odesláním se nenavazuje spojení, každý paket se posílá samostatně) a doručuje podle principu **best effort** – „udělám, co můžu“, ale nezaručuje doručení ani pořadí; to řeší TCP.
+
+> **Analogie:** IP adresa je jako poštovní adresa domu. Pošta (routery) dopis doručí podle adresy přes několik třídíren, ale sama nekontroluje, jestli dopis dorazil – to si musí ohlídat odesílatel a příjemce.
 
 ### Historie a důvody přechodu
-- **IPv4** byla navržena v roce **1981** (RFC 791) pro síť ARPANET, kdy nikdo nečekal miliardy zařízení.
-- S rozvojem internetu, mobilních telefonů a IoT adresy došly: organizace **IANA** rozdala poslední bloky v roce **2011**, evropský registr **RIPE NCC** v roce **2019**.
-- Dočasným řešením byl **NAT** a CIDR, trvalým řešením je **IPv6** (standard z roku **1998**, aktualizovaný RFC 8200 z roku 2017).
+- **IPv4** byla navržena v roce **1981** (RFC 791 – **RFC** jsou veřejné dokumenty, ve kterých jsou popsané internetové standardy) pro síť ARPANET, kdy nikdo nečekal miliardy zařízení.
+- S rozvojem internetu, mobilních telefonů a IoT adresy došly: organizace **IANA** (spravuje adresy celosvětově a rozděluje je regionálním registrům) rozdala poslední bloky v roce **2011**, evropský regionální registr **RIPE NCC** v roce **2019**. Nové IPv4 adresy se dnes dají získat jen přeprodejem od jiných firem.
+- Dočasným řešením byl **NAT** (celá domácnost nebo firma sdílí jednu veřejnou adresu) a **CIDR** (adresy se přidělují v blocích libovolné velikosti místo pevných tříd A, B, C, takže se méně plýtvá), trvalým řešením je **IPv6** (standard z roku **1998**, aktualizovaný RFC 8200 z roku 2017).
 - Verze 5 existovala jako experimentální protokol pro streamování, proto po IPv4 následuje IPv6.
 - Dnes přes IPv6 chodí zhruba **45–50 %** provozu do Googlu, mobilní sítě a velké služby (Google, Facebook, Netflix) IPv6 běžně používají.
 
@@ -1065,6 +1083,8 @@ Proč ne CSMA/CD jako v Ethernetu: rádio při vysílání „přehluší“ sam
 | Fragmentace | routery i odesílatel | **jen odesílatel** (Path MTU Discovery) |
 | IPsec | volitelný | součást standardu (použití volitelné) |
 | Min. MTU | 68 B (prakticky 576) | **1280 B** |
+
+**MTU** (*Maximum Transmission Unit*) je největší velikost paketu, kterou linka přenese najednou – u Ethernetu 1500 B. Větší paket se musí rozdělit na části (**fragmentace**).
 | Maska | 255.255.255.0 nebo /24 | jen prefix, typicky **/64** |
 
 ### Proč IPv6 nemá broadcast a NAT
@@ -1072,22 +1092,22 @@ Proč ne CSMA/CD jako v Ethernetu: rádio při vysílání „přehluší“ sam
 - **NAT** vznikl jen kvůli nedostatku adres. V IPv6 má každé zařízení **veřejnou adresu**, komunikace je opět **end-to-end** (videohovory, hry, VoIP bez obcházení NAT). Ochranu před nevyžádaným provozem musí převzít **firewall** (stavový, propustí jen odpovědi).
 
 ### Kolik je 2^128 adres
-Jen jedna běžná podsíť **/64** obsahuje 2^64 ≈ 18 trilionů adres, tedy miliardkrát víc než celý internet IPv4. Domácnost obvykle dostane od poskytovatele prefix **/56** (256 podsítí /64) nebo **/48** (65 536 podsítí).
+Jen jedna běžná podsíť **/64** obsahuje 2^64 ≈ 18 trilionů adres, tedy miliardkrát víc než celý internet IPv4. Pro představu: adres IPv6 je tolik, že by se dalo každému zrnku písku na Zemi přidělit miliardy adres. Proto se v IPv6 adresami nešetří a každá síť dostane /64, i když v ní jsou jen tři zařízení. Domácnost obvykle dostane od poskytovatele prefix **/56** (256 podsítí /64) nebo **/48** (65 536 podsítí).
 
 ## Zápis IPv6 adresy
 
 ![IPv6 adresa v šestnáctkovém zápisu, souvislé nulové skupiny lze nahradit „::“](img/pss/08-zapis.svg)
 : Nahoře je plná adresa (An IPv6 address in hexadecimal) – osm skupin po čtyřech šestnáctkových číslicích. Pod ní zkrácený zápis: souvislé nulové skupiny se nahradí **::** (Zeroes can be omitted = nuly lze vynechat). Dole je pro představu stejná adresa ve dvojkové soustavě – každá skupina odpovídá 16 bitům, celkem 128 bitů.
 
-128 bitů = **8 skupin po 16 bitech** (4 hex číslice):
+128 bitů = **8 skupin po 16 bitech** (4 hex číslice). Šestnáctková (hexadecimální) soustava používá číslice 0–9 a písmena a–f; jedna číslice odpovídá 4 bitům, takže zápis je čtyřikrát kratší než ve dvojkové soustavě:
 ~~~text
 Plný zápis:   2001:0db8:0000:0000:0000:ff00:0042:8329
 Zkrácení 1:   2001:db8:0:0:0:ff00:42:8329     (vynechání úvodních nul ve skupině)
 Zkrácení 2:   2001:db8::ff00:42:8329          (:: nahradí souvislé nulové skupiny)
 ~~~
 - **::** lze v adrese použít **jen jednou**
-- Struktura typické adresy: **globální prefix (48 b) + ID podsítě (16 b) + ID rozhraní (64 b)**
-- ID rozhraní: **EUI-64** (z MAC adresy vložením FFFE a otočením 7. bitu) nebo **náhodné** (privacy extensions)
+- Struktura typické adresy: **globální prefix (48 b) + ID podsítě (16 b) + ID rozhraní (64 b)**. Prvních 64 bitů tedy říká, *ve které síti* zařízení je (obdoba síťové části IPv4 adresy), posledních 64 bitů určuje *konkrétní zařízení*.
+- ID rozhraní: **EUI-64** (dopočítá se z MAC adresy – podrobně v PSS 10) nebo **náhodné** (*privacy extensions*, aby zařízení nešlo sledovat podle MAC)
 
 **Příklad zkracování:**
 ~~~text
@@ -1103,12 +1123,14 @@ Chybný zápis: **2001:db8::1::5** – dvě „::“ by nešlo jednoznačně roz
 | Typ | Prefix | Popis |
 |---|---|---|
 | **Global Unicast (GUA)** | **2000::/3** | veřejná, směrovatelná v internetu |
-| **Link-local** | **fe80::/10** | jen v rámci linky, každé rozhraní ji má vždy; brána, NDP |
-| **Unique Local (ULA)** | fc00::/7 (fd00::/8) | obdoba privátních adres |
+| **Link-local** | **fe80::/10** | platí jen v rámci jedné linky (segmentu), router ji dál nepředá; každé rozhraní ji má vždy; brána, NDP |
+| **Unique Local (ULA)** | fc00::/7 (fd00::/8) | obdoba privátních adres – použitelné uvnitř firmy, do internetu se nesměrují |
 | **Multicast** | **ff00::/8** | ff02::1 všechny uzly, ff02::2 všechny routery |
 | **Loopback** | ::1 | localhost |
 | Nespecifikovaná | :: | „žádná adresa“ |
-| **Anycast** | z unicast rozsahu | doručí se nejbližšímu z více uzlů |
+| **Anycast** | z unicast rozsahu | stejnou adresu má více serverů po světě a paket se doručí nejbližšímu (např. kořenové DNS servery) |
+
+Typy podle počtu příjemců: **unicast** = jednomu, **multicast** = skupině přihlášených, **anycast** = nejbližšímu z více. Broadcast (všem) IPv6 nemá.
 
 - Jedno rozhraní má v IPv6 běžně **více adres současně**: link-local, jednu nebo více globálních (stálou i dočasnou pro soukromí) a případně ULA.
 - **Link-local adresa** vzniká automaticky hned po zapnutí rozhraní a slouží ke komunikaci se sousedy a routerem – i výchozí brána se v IPv6 často uvádí jako fe80:: adresa.
@@ -1128,7 +1150,7 @@ Chybný zápis: **2001:db8::1::5** – dvě „::“ by nešlo jednoznačně roz
 ![Hlavička IPv6 paketu](img/pss/08-hlavicka.svg)
 : Čísla nahoře jsou pozice bitů v jednom 32bitovém řádku. **Version** (verze, vždy 6), **Traffic class** (priorita pro QoS), **Flow label** (označení toku), **Payload length** (délka dat), **Next header** (co následuje – např. TCP, UDP nebo rozšiřující hlavička), **Hop limit** (obdoba TTL) a dvě 128bitové adresy **Source** (zdrojová) a **Destination** (cílová). Hlavička má pevnou délku 40 B a oproti IPv4 nemá kontrolní součet ani pole pro fragmentaci.
 
-IPv4 hlavička obsahuje mj.: verze, IHL, ToS/DSCP, celková délka, identifikace a fragmentace, **TTL**, protokol, **kontrolní součet**, zdrojová a cílová adresa, volby.
+IPv4 hlavička obsahuje mj.: verze, IHL (délka hlavičky), ToS/DSCP (priorita pro QoS), celková délka, identifikace a fragmentace, **TTL**, protokol, **kontrolní součet**, zdrojová a cílová adresa, volby.
 
 IPv6 hlavička je zjednodušená pro rychlejší zpracování routerem:
 - Version, **Traffic Class** (QoS), **Flow Label** (označení toku)
@@ -1142,21 +1164,21 @@ Proč je IPv6 hlavička rychlejší ke zpracování:
 - Volitelné údaje jsou v **rozšiřujících hlavičkách**, které router většinou nečte.
 
 ## Autokonfigurace a NDP
-**NDP** (Neighbor Discovery Protocol, zprávy ICMPv6) nahrazuje ARP a část DHCP:
+**NDP** (Neighbor Discovery Protocol, „objevování sousedů“; používá zprávy ICMPv6 – stejný protokol, který zajišťuje i ping) nahrazuje ARP a část DHCP:
 - **RS / RA** – Router Solicitation a Router Advertisement (router oznamuje prefix a bránu)
 - **NS / NA** – Neighbor Solicitation a Advertisement (zjištění MAC, obdoba ARP)
 - **DAD** – Duplicate Address Detection (kontrola, zda adresu nikdo nepoužívá)
-- **Redirect** – lepší cesta
+- **Redirect** – router upozorní zařízení, že do cíle vede lepší cesta přes jiný router
 
 Podrobnosti o SLAAC a DHCPv6 jsou v otázce PSS 10.
 
 ## Přechodové mechanismy
-- **Dual stack** – zařízení má IPv4 i IPv6 současně (nejběžnější)
-- **Tunelování** – IPv6 pakety zabalené v IPv4 (6to4, 6in4, Teredo) nebo opačně
-- **Překlad** – **NAT64 + DNS64** umožní IPv6 klientům přístup k IPv4 serverům
+- **Dual stack** – zařízení má IPv4 i IPv6 současně a pro každé spojení použije tu verzi, kterou umí i protistrana (přednost má IPv6); nejběžnější
+- **Tunelování** – IPv6 paket se zabalí do IPv4 paketu jako do obálky a přejde přes část sítě, která umí jen IPv4 (6to4, 6in4, Teredo), nebo opačně
+- **Překlad** – **NAT64 + DNS64** umožní klientům, kteří mají jen IPv6 (běžné v mobilních sítích), přístup k serverům, které mají jen IPv4: DNS64 vytvoří „falešnou“ IPv6 adresu serveru a NAT64 na hranici sítě paket přeloží
 
 ## Příklad – IPv6 v domácí a školní síti
-1. Poskytovatel přidělí routeru přes **DHCPv6-PD** prefix, např. **2001:db8:1200::/56**.
+1. Poskytovatel přidělí routeru přes **DHCPv6-PD** (*Prefix Delegation* – přidělení celého bloku adres) prefix, např. **2001:db8:1200::/56**.
 2. Router z něj vytvoří podsítě /64 pro jednotlivé sítě: 2001:db8:1200:**0**::/64 pro LAN, 2001:db8:1200:**1**::/64 pro hosty.
 3. Do každé sítě posílá **RA** s prefixem, zařízení si adresu vytvoří **SLAAC** a DNS servery dostanou v RA nebo ze stateless DHCPv6.
 4. Počítač pak má link-local adresu, globální adresu a dočasnou (náhodnou) adresu pro odchozí spojení.
@@ -1176,7 +1198,7 @@ ipv6 route ::/0 2001:db8:ffff::1
 Příkaz **ipv6 unicast-routing** zapne směrování IPv6 a rozesílání RA – bez něj router IPv6 pakety nepředává.
 
 ## Výhody a nevýhody IPv6
-- **Výhody:** dostatek adres, end-to-end komunikace bez NAT, efektivnější směrování (agregace), autokonfigurace, multicast místo broadcastu
+- **Výhody:** dostatek adres, end-to-end komunikace bez NAT, efektivnější směrování (**agregace** – poskytovatel oznámí do internetu jeden velký prefix místo stovek malých, tabulky routerů jsou menší), autokonfigurace, multicast místo broadcastu
 - **Nevýhody:** nutnost úprav zařízení a aplikací, delší a hůře zapamatovatelné adresy, nutné znovu promyslet bezpečnost (bez NAT musí chránit **firewall**), souběžná správa dvou protokolů
 
 ### Proč přechod trvá tak dlouho
@@ -1202,12 +1224,12 @@ Příkaz **ipv6 unicast-routing** zapne směrování IPv6 a rozesílání RA –
 - Centrální správa: změna DNS nebo brány se projeví u všech klientů
 - Efektivní využití adres – nepoužívané adresy se po vypršení zápůjčky vrátí do poolu
 
-Klient typicky dostane:
+Kromě adresy posílá server další parametry jako **volby (options)** – každá má své číslo. Klient typicky dostane:
 - **IP adresu a masku**
 - **Výchozí bránu** (option 3)
 - **DNS servery** (option 6) a doménu (option 15)
 - **Dobu zápůjčky** (option 51)
-- Další volby: NTP server, TFTP server pro IP telefony a PXE boot (option 66/67), WINS
+- Další volby: NTP server (přesný čas), TFTP server pro IP telefony a **PXE boot** (option 66/67 – počítač bez systému se spustí ze sítě, používá se při hromadné instalaci Windows v učebnách), WINS (zastaralý překlad jmen ve Windows)
 
 ### Statická vs. dynamická konfigurace
 | | **Ruční (statická)** | **DHCP** |
@@ -1218,19 +1240,21 @@ Klient typicky dostane:
 | Mobilní zařízení | nepraktické | automaticky v každé síti |
 | Vhodné pro | servery, routery, switche | PC, notebooky, telefony |
 
-DHCP vychází ze staršího protokolu **BOOTP** (načítání systému po síti) a je s ním zpětně kompatibilní.
+DHCP vychází ze staršího protokolu **BOOTP** (původně pro bezdiskové stanice, které načítaly systém ze sítě) a je s ním zpětně kompatibilní. Hlavní novinkou DHCP byla **dočasná zápůjčka** – BOOTP přiděloval adresy natrvalo.
+
+> **Analogie:** DHCP server je jako recepce hotelu. Host (zařízení) přijde, dostane klíč od pokoje (IP adresu) na určitý počet nocí (zápůjčka) a informace o hotelu (brána, DNS). Když chce zůstat déle, prodlouží si pobyt; když odjede, pokoj se uvolní pro dalšího hosta.
 
 ### Postavení DHCP v síťovém modelu
 - DHCP je protokol **aplikační vrstvy** modelu TCP/IP, přenáší se přes **UDP** (nespojovaný přenos stačí, zprávy jsou krátké a klient si chybějící odpověď jednoduše vyžádá znovu).
 - Server naslouchá na portu **67**, klient na portu **68**. Pevný port klienta je nutný, protože odpověď může přijít broadcastem dřív, než má klient adresu.
 - DHCP funguje jen v rámci **jedné broadcastové domény** (jedné VLAN), pokud ho router nepředává jako relay.
-- DHCP úzce souvisí s dalšími službami: **DNS** (server může klienty automaticky registrovat do DNS – **DDNS**), **ARP** (kontrola obsazení adresy), **NTP**, **PXE** (instalace systémů po síti).
+- DHCP úzce souvisí s dalšími službami: **DNS** (server může klienty automaticky registrovat do DNS – **DDNS**, dynamické DNS), **ARP** (kontrola obsazení adresy), **NTP**, **PXE** (instalace systémů po síti).
 
 ### Výhody a nevýhody DHCP
 | Výhody | Nevýhody |
 |---|---|
 | automatické a bezchybné nastavení klientů | výpadek serveru = noví klienti bez adresy (APIPA) |
-| centrální správa parametrů | bez zabezpečení snadno zneužitelný (rogue server, starvation) |
+| centrální správa parametrů | bez zabezpečení snadno zneužitelný (podvržený server, vyčerpání adres) |
 | úspora adres díky zápůjčkám | adresa klienta se může měnit, hůř se dohledává v logách |
 | podpora mobilních zařízení | v jiné síti nutný relay (ip helper-address) |
 
@@ -1239,7 +1263,9 @@ DHCP vychází ze staršího protokolu **BOOTP** (načítání systému po síti
 |---|---|---|
 | **Dynamické** | adresa z rozsahu (poolu) na dobu zápůjčky | běžní klienti |
 | **Automatické** | adresa z poolu přidělená trvale | málo používané |
-| **Statické (rezervace)** | podle **MAC adresy** vždy stejná adresa | tiskárny, kamery, AP |
+
+**Pool (obor, scope)** = rozsah adres, které server smí rozdávat, např. 192.168.10.11–192.168.10.254.
+| **Statické (rezervace)** | podle **MAC adresy** vždy stejná adresa – zařízení se pořád nastavuje automaticky, ale adresa se nemění | tiskárny, kamery, AP |
 
 Servery a síťové prvky mají obvykle adresu **nastavenou ručně** mimo pool (výjimky – excluded addresses).
 
@@ -1263,26 +1289,26 @@ Klient                          Server
   | <----------- ACK ------------ |
 ~~~
 
-- Před použitím adresy může klient ověřit, že ji nikdo nemá (**ARP probe** – dotaz se zdrojovou IP 0.0.0.0; po převzetí adresy ji oznámí **gratuitous ARP**); server zase ping
+- Před použitím adresy může klient ověřit, že ji nikdo nemá (**ARP probe** – zeptá se „má někdo tuto adresu?“ ze zdrojové IP 0.0.0.0; po převzetí adresy ji ostatním oznámí **gratuitous ARP**, tj. nevyžádanou ARP zprávou); server před nabídkou zase zkusí adresu pingnout
 - Pokud je adresa obsazená, klient pošle **DHCPDECLINE**
 
 ### Další zprávy
-- **DHCPNAK** – server odmítne požadavek (např. klient se přesunul do jiné sítě)
+- **DHCPNAK** – server odmítne požadavek (např. notebook se přesunul do jiné sítě a žádá o svou starou adresu, která tu neplatí) → klient začne znovu od DISCOVER
 - **DHCPRELEASE** – klient adresu vrací (**ipconfig /release**)
 - **DHCPINFORM** – klient má adresu, chce jen další parametry
 
 ### Proč se používá broadcast
 Klient na začátku **nemá IP adresu** a nezná adresu serveru, proto posílá z adresy **0.0.0.0** na **255.255.255.255** a na MAC **FF:FF:FF:FF:FF:FF**. Zprávu dostanou všechna zařízení v síti (VLAN), odpoví jen DHCP servery. Druhá zpráva REQUEST je také broadcast, aby se o volbě klienta dozvěděly **všechny servery**, které poslaly nabídku – ty, které vybrány nebyly, nabízenou adresu vrátí do poolu.
 
-Ve zprávách DHCP jsou mimo jiné pole: **MAC adresa klienta (chaddr)**, **ID transakce (xid)** – spojuje dotaz s odpovědí, **yiaddr** – nabízená adresa, **giaddr** – adresa relay agenta, a **volby (options)** s dalšími parametry.
+Zpráva DHCP je jako formulář s kolonkami. Mimo jiné obsahuje: **MAC adresa klienta (chaddr)**, **ID transakce (xid)** – spojuje dotaz s odpovědí, **yiaddr** – nabízená adresa, **giaddr** – adresa relay agenta, a **volby (options)** s dalšími parametry.
 
 ## Zápůjčka (lease) a její obnova
-- **T1 = 50 %** doby zápůjčky – klient žádá původní server o prodloužení (**unicast DHCPREQUEST**)
+- **T1 = 50 %** doby zápůjčky – klient žádá původní server o prodloužení (**unicast DHCPREQUEST** – posílá přímo na adresu serveru, už ji zná)
 - **T2 = 87,5 %** – pokud server neodpověděl, klient žádá **kterýkoliv** server (broadcast)
 - Po vypršení zápůjčky musí adresu přestat používat a začne znovu DORA
 - Delší zápůjčka = méně provozu; kratší = rychlejší recyklace adres (Wi-Fi pro hosty)
 
-Typické doby zápůjčky: **firemní síť 8 dní** (Windows Server výchozí), **domácí router 24 h**, **Wi-Fi pro hosty 1–4 h**. Při restartu se klient pokusí znovu získat svou předchozí adresu – pošle rovnou REQUEST na ni (zkrácená výměna INIT-REBOOT).
+Příklad: zápůjčka 8 hodin → po 4 hodinách (T1) klient žádá o prodloužení, po 7 hodinách (T2) se ptá kohokoli, po 8 hodinách adresu ztrácí. Typické doby zápůjčky: **firemní síť 8 dní** (Windows Server výchozí), **domácí router 24 h**, **Wi-Fi pro hosty 1–4 h**. Při restartu se klient pokusí znovu získat svou předchozí adresu – pošle rovnou REQUEST na ni (zkrácená výměna INIT-REBOOT).
 
 ### Stavy DHCP klienta
 Klient prochází během života zápůjčky několika stavy, které je dobré umět popsat:
@@ -1307,7 +1333,7 @@ Klient prochází během života zápůjčky několika stavy, které je dobré u
 Celá výměna trvá obvykle desítky milisekund. Pokud by server neodpověděl, Windows po několika pokusech nastaví **APIPA 169.254.x.x** a dál se na pozadí pokouší DHCP server najít.
 
 ## DHCP Relay
-DHCP zprávy jsou **broadcasty** a router broadcasty **nepropouští**. Pokud je server v jiné síti, router musí fungovat jako **DHCP relay agent**: přijme broadcast od klienta a pošle ho **unicastem** na DHCP server (do zprávy doplní adresu rozhraní – pole **giaddr**, podle ní server vybere správný pool).
+DHCP zprávy jsou **broadcasty** a router broadcasty **nepropouští** (jinak by se broadcast šířil celým internetem). Ve větší síti ale bývá jeden centrální DHCP server pro všechny VLAN. Pokud je server v jiné síti, router musí fungovat jako **DHCP relay agent**: přijme broadcast od klienta a pošle ho **unicastem** na DHCP server (do zprávy doplní adresu rozhraní – pole **giaddr**, podle ní server vybere správný pool).
 
 ~~~cisco
 interface g0/1
@@ -1324,19 +1350,21 @@ ip dhcp pool LAN10
  domain-name skola.local
  lease 7
 ~~~
-Ověření: **show ip dhcp binding**, **show ip dhcp pool**, **show ip dhcp conflict**, **debug ip dhcp server events**.
+Význam: prvních deset adres (brána, servery) se nerozdává, pool LAN10 rozdává adresy ze sítě 192.168.10.0/24 s bránou .1, DNS serverem Googlu, doménou skola.local a zápůjčkou 7 dní.
+
+Ověření: **show ip dhcp binding** (kdo má jakou adresu), **show ip dhcp pool**, **show ip dhcp conflict**, **debug ip dhcp server events**.
 
 Konfigurace klienta (rozhraní routeru jako DHCP klient): **ip address dhcp**.
 
 ## Další DHCP servery
-- **Windows Server** – role DHCP: obory (scopes), rezervace, **failover** dvou serverů
+- **Windows Server** – role DHCP: obory (scopes), rezervace, **failover** dvou serverů (při výpadku jednoho převezme práci druhý)
 - **Linux** – ISC DHCP, Kea, dnsmasq
 - **Domácí router** – zabudovaný DHCP server
 
 ### Návrh DHCP ve firmě
 - Pro každou VLAN/podsíť jeden **pool (obor)** s vlastní bránou.
 - Na začátku rozsahu **vyloučit adresy** pro bránu, servery, tiskárny a síťové prvky.
-- Na každém rozhraní routeru (nebo SVI L3 switche) směrem ke klientům nastavit **ip helper-address** na centrální DHCP server.
+- Na každém rozhraní routeru (nebo SVI – virtuálním rozhraní VLAN na L3 switchi) směrem ke klientům nastavit **ip helper-address** na centrální DHCP server.
 - Kvůli dostupnosti **dva servery** – failover nebo rozdělení rozsahu v poměru 80/20 (split scope).
 - Velikost poolu volit s rezervou (návštěvy, telefony), jinak se pool **vyčerpá** a noví klienti adresu nedostanou.
 
@@ -1349,8 +1377,10 @@ Konfigurace klienta (rozhraní routeru jako DHCP klient): **ip address dhcp**.
 ## Bezpečnost DHCP
 | Útok | Popis | Ochrana |
 |---|---|---|
-| **DHCP starvation** | útočník vyčerpá pool falešnými MAC adresami | **DHCP snooping** s omezením rychlosti a ověřením MAC (verify mac-address), port security |
-| **Rogue DHCP server** | podvržený server rozdává falešnou bránu/DNS (MITM) | **DHCP snooping** (trusted porty jen k serveru) |
+| **DHCP starvation** (vyhladovění) | útočník během chvíle požádá o všechny adresy z poolu s tisíci vymyšlených MAC adres; skuteční klienti pak adresu nedostanou | **DHCP snooping** s omezením rychlosti a ověřením MAC (verify mac-address), port security |
+| **Rogue DHCP server** | podvržený server rozdává falešnou bránu nebo DNS, takže provoz obětí jde přes útočníka (**MITM** – *man in the middle*, útočník uprostřed) | **DHCP snooping** (trusted porty jen k serveru) |
+
+**DHCP snooping** je funkce switche: porty se rozdělí na **důvěryhodné (trusted)** – vedou k pravému DHCP serveru – a **nedůvěryhodné** – vedou ke klientům. Odpovědi serveru (OFFER, ACK) switch z nedůvěryhodného portu zahodí. Často se to stává i nechtěně: někdo zapojí domácí router do školní sítě a ten začne rozdávat adresy.
 
 ## Diagnostika
 - **ipconfig /all** – zjistíme DHCP server a dobu zápůjčky
@@ -1373,13 +1403,14 @@ Konfigurace klienta (rozhraní routeru jako DHCP klient): **ip address dhcp**.
 
 ## Proč je konfigurace v IPv6 jiná
 - V IPv4 je jediná automatická metoda **DHCP**, adresu vždy přiděluje server.
+- **Stateless** (bezstavový) znamená, že nikdo nevede evidenci, kdo má jakou adresu; **stateful** (stavový) znamená, že server si přidělené adresy pamatuje.
 - IPv6 byla navržena tak, aby se síť dala nastavit **bez serveru** – router oznamuje prefix a zařízení si adresu dopočítají samy. To se hodí pro velké množství zařízení (IoT, mobilní sítě).
 - Podsíť **/64** je tak velká, že náhodně zvolená adresa s velkou pravděpodobností nebude kolidovat – a pro jistotu se to ověří (DAD).
 - DHCPv6 zůstává pro sítě, kde správce potřebuje **přehled a kontrolu** nad adresami (firmy, servery, evidence kvůli bezpečnosti).
 - Zařízení může mít adresu také nastavenou **staticky** (routery, servery) – např. 2001:db8:acad:1::10.
 
 ## Výchozí stav – link-local adresa
-Každé IPv6 rozhraní si po zapnutí **samo** vytvoří **link-local adresu fe80::/64** (ID rozhraní přes EUI-64 nebo náhodně), ověří ji pomocí **DAD** a teprve pak může komunikovat s routerem. Link-local adresa routeru slouží jako **výchozí brána**.
+Každé IPv6 rozhraní si po zapnutí **samo** vytvoří **link-local adresu fe80::/64** (platí jen v místní síti, router ji dál nepředává) (ID rozhraní přes EUI-64 nebo náhodně), ověří ji pomocí **DAD** a teprve pak může komunikovat s routerem. Link-local adresa routeru slouží jako **výchozí brána**.
 
 ## Zprávy ICMPv6 (NDP)
 - **RS (Router Solicitation)** – klient na ff02::2 (všechny routery): „Jsou tu routery?“
@@ -1401,7 +1432,7 @@ Každé IPv6 rozhraní si po zapnutí **samo** vytvoří **link-local adresu fe8
 ## Tři metody přidělení adresy
 | Metoda | Příznaky | Adresa | DNS a další | Stav na serveru |
 |---|---|---|---|---|
-| **SLAAC** | A=1, O=0, M=0 | klient sám z prefixu | z RA (volba **RDNSS**) | žádný |
+| **SLAAC** | A=1, O=0, M=0 | klient sám z prefixu | z RA (volba **RDNSS** – *Recursive DNS Server*, adresa DNS serveru přímo v RA) | žádný |
 | **SLAAC + stateless DHCPv6** | A=1, **O=1**, M=0 | klient sám z prefixu | **DHCPv6** | žádný (server si nepamatuje klienty) |
 | **Stateful DHCPv6** | A=0, **M=1** | **DHCPv6 server** | DHCPv6 | server vede evidenci zápůjček |
 
@@ -1417,7 +1448,7 @@ Každé IPv6 rozhraní si po zapnutí **samo** vytvoří **link-local adresu fe8
 1. Klient vytvoří link-local adresu a ověří ji (DAD)
 2. Pošle **RS**, router odpoví **RA** s prefixem (např. 2001:db8:acad:1::/64)
 3. Klient doplní **64bitové ID rozhraní**:
-   - **EUI-64** – z MAC adresy: rozdělí ji na půlky, vloží **FFFE** a invertuje 7. bit (U/L bit)
+   - **EUI-64** – z MAC adresy (48 bitů) je potřeba udělat 64 bitů: MAC se rozdělí na půlky, doprostřed se vloží **FFFE** a v prvním bajtu se otočí 7. bit (U/L bit – říká, zda je adresa přidělená výrobcem, nebo nastavená ručně)
    - **náhodné ID** (privacy extensions, RFC 8981, dříve 4941; stabilní ID RFC 7217) – kvůli soukromí, dnes výchozí ve Windows, Androidu i macOS
 4. Ověří jedinečnost pomocí **DAD** (Neighbor Solicitation na vlastní adresu)
 5. Výchozí brána = link-local adresa routeru
@@ -1432,6 +1463,8 @@ Adresa:       2001:db8:acad:1:21a:2bff:fe3c:4d5e
 ~~~
 
 Výhody SLAAC: **žádný server**, jednoduchost. Nevýhody: chybí přehled, kdo má jakou adresu.
+
+> **Analogie:** SLAAC je jako parkoviště, kde si řidič vybere místo sám – stačí vědět, ve které zóně parkuje (prefix), a zkontrolovat, že místo je volné (DAD). Stateful DHCPv6 je parkovací služba, která místo přidělí a zapíše si ho.
 
 ### DAD – Duplicate Address Detection
 Než zařízení adresu začne používat, pošle **Neighbor Solicitation** s dotazem na tuto adresu (ze zdrojové adresy ::). Když nikdo neodpoví, adresa je volná. Když odpoví jiné zařízení (**Neighbor Advertisement**), adresa je obsazená a zařízení ji nesmí použít.
@@ -1458,7 +1491,7 @@ Každá adresa vytvořená automaticky prochází stavy, které jsou vidět nap�
 ## DHCPv6
 - Používá **UDP**: klient port **546**, server port **547**
 - Klient posílá zprávy na multicast **ff02::1:2** (všichni DHCPv6 servery a relay agenti)
-- Klient se identifikuje pomocí **DUID** (DHCP Unique Identifier), ne MAC adresou
+- Klient se identifikuje pomocí **DUID** (DHCP Unique Identifier), ne MAC adresou – DUID patří celému zařízení a nemění se, ani když má zařízení více síťových karet
 
 ### Výměna zpráv (obdoba DORA)
 | DHCPv6 | Obdoba v DHCPv4 | Význam |
@@ -1533,8 +1566,8 @@ interface g0/1
 Ověření: **show ipv6 dhcp binding**, **show ipv6 dhcp pool**, na klientovi **ipconfig /all**.
 
 ## Bezpečnost
-- **Rogue RA** – útočník rozesílá falešné RA a stane se bránou; ochrana **RA Guard** na switchi
-- Falešný DHCPv6 server – ochrana **DHCPv6 Guard**
+- **Rogue RA** – útočník rozesílá falešné RA, zařízení si ho nastaví jako výchozí bránu a veškerý provoz do internetu jde přes něj; ochrana **RA Guard** na switchi (RA se smí objevit jen z portu, kde je skutečný router). Problém hrozí i v sítích, kde se IPv6 nepoužívá, protože zařízení ho mají zapnuté automaticky.
+- Falešný DHCPv6 server (může podvrhnout DNS) – ochrana **DHCPv6 Guard**, obdoba DHCP snoopingu
 
 ## Diagnostika
 - Má klient jen fe80:: adresu? Router neposílá RA – chybí **ipv6 unicast-routing** nebo IPv6 adresa na rozhraní.
