@@ -51,11 +51,13 @@ Odpor vodiče roste s jeho **délkou**, klesá s **průřezem** a závisí na **
 **DC (Direct Current)** má **stále stejný směr** a obvykle i stálou velikost. Na grafu napětí v čase je to vodorovná čára.
 
 ### Jak stejnosměrný proud vzniká – zdroje
+Podstata je vždy stejná: nějaký děj (chemická reakce, světlo, pohyb) oddělí kladné a záporné náboje na dvě svorky. Mezi nimi vznikne napětí, a když svorky propojíme spotřebičem, náboje se vyrovnávají – teče proud stále stejným směrem.
+
 - **Galvanický článek a baterie** – chemická reakce mezi dvěma elektrodami v elektrolytu uvolňuje elektrony. Na jedné elektrodě vzniká jejich přebytek (−), na druhé nedostatek (+). Běžná alkalická baterie má 1,5 V, článek se po vybití vyhodí.
 - **Akumulátor** – chemická reakce je **vratná**, článek se dá opakovaně nabíjet: **Li-ion** (mobily, notebooky, 3,6–3,7 V na článek), **olověný** (auta 12 V, UPS), NiMH (nabíjecí tužkové baterie 1,2 V).
 - **Fotovoltaický článek** – světlo dopadající na polovodičový PN přechod uvolní elektrony; jeden článek dá asi 0,5–0,6 V, panely se skládají z desítek článků.
-- **Usměrňovač a síťový zdroj** – nejčastější zdroj DC v praxi: z AC ze zásuvky vyrobí DC (adaptér notebooku, nabíječka mobilu, zdroj PC).
-- **Dynamo** – točivý stroj s komutátorem (dnes vzácné), palivový článek, termočlánek.
+- **Usměrňovač a síťový zdroj** – nejčastější zdroj DC v praxi: z AC ze zásuvky vyrobí DC (adaptér notebooku, nabíječka mobilu, zdroj PC). Postup: **transformátor** (nebo spínaný měnič) sníží napětí → **usměrňovač** z diod (můstek ze 4 diod, tzv. Graetzův) otočí záporné půlvlny na kladné → **kondenzátor** vyhladí „hrbolky“ → **stabilizátor** udrží přesné napětí, např. 5 V.
+- **Dynamo** – točivý stroj, ve kterém vzniká střídavé napětí stejně jako v alternátoru, ale **komutátor** (otočný přepínač na hřídeli) každou půlotáčku prohodí vývody, takže ven jde proud jedním směrem; dnes vzácné. Dále **palivový článek** (vodík + kyslík → elektřina + voda) a **termočlánek** (napětí ze spoje dvou kovů při rozdílu teplot; měření teploty).
 
 ### Vlastnosti
 - Stálá polarita – záleží na zapojení **+ a −**; při přepólování se elektronika může zničit (proto mají konektory tvar, který obrácené zapojení nedovolí).
@@ -68,8 +70,9 @@ Odpor vodiče roste s jeho **délkou**, klesá s **průřezem** a závisí na **
 - **Vozidla** – palubní síť 12 V / 24 V, elektromobily 400–800 V.
 - **Nabíjení** akumulátorů, **USB** (5 V, s USB Power Delivery až 48 V).
 - **PoE** – napájení síťových zařízení po ethernetovém kabelu (asi 48 V DC).
+- **Datová centra** – UPS a záložní akumulátory pracují s DC; některá datová centra rozvádějí přímo 48 V DC, aby ušetřila na převodech.
 - **Elektrolýza a galvanické pokovování**, železnice a tramvaje (např. 600 V, 3 kV DC).
-- **HVDC** – přenos velkých výkonů na tisíce kilometrů nebo podmořskými kabely.
+- **HVDC** (*High Voltage DC*, vysokonapěťový stejnosměrný přenos) – přenos velkých výkonů na tisíce kilometrů nebo podmořskými kabely; na delší vzdálenosti má menší ztráty než AC a umí propojit sítě s různou frekvencí. Na obou koncích jsou velké měniče AC↔DC.
 
 ### Jednoduchý obvod – co platí
 - **Sériové zapojení** (za sebou): všemi součástkami teče **stejný proud**, napětí zdroje se mezi ně **dělí**. Odpory se sčítají. Když jedna součástka přeruší obvod, nefunguje nic (staré vánoční řetězy).
@@ -87,9 +90,19 @@ Příklad z praxe: LED potřebuje asi 2 V a 20 mA. Když ji připojíme na 5 V, 
 
 ### Jak střídavý proud vzniká
 - Základem je **elektromagnetická indukce** (Faraday): když se mění magnetické pole procházející cívkou, indukuje se v ní napětí.
-- **Alternátor** (generátor) v elektrárně: v nehybných cívkách (stator) se otáčí elektromagnet (rotor). Při otáčení se magnetické pole střídavě přibližuje a vzdaluje, obrací se jeho směr – v cívkách vzniká napětí, které mění polaritu. U dvoupólového alternátoru platí **jedna otáčka = jedna perioda**; obecně f = p · n (p = počet pólových dvojic), proto pomalé vodní alternátory mají mnoho pólů.
+- **Alternátor** (generátor) v elektrárně: v nehybných cívkách (stator) se otáčí elektromagnet (rotor). Při otáčení se magnetické pole střídavě přibližuje a vzdaluje, obrací se jeho směr – v cívkách vzniká napětí, které mění polaritu. U dvoupólového alternátoru (jeden severní a jeden jižní pól) platí **jedna otáčka = jedna perioda**. Pomalu se točící vodní turbíny proto mají alternátory s mnoha póly – za jednu otáčku tak vznikne více period a výsledek je opět 50 Hz.
 - Turbínu roztáčí pára (uhelná a jaderná elektrárna), voda (vodní elektrárna) nebo vítr. Rotor dvoupólového alternátoru se točí **3 000 ot./min**, což dává **50 Hz**.
-- **Elektrárny vyrábějí třífázový proud** – tři cívky posunuté o třetinu otáčky, tři sinusovky posunuté v čase.
+- **Elektrárny vyrábějí třífázový proud** – ve statoru jsou tři cívky posunuté o třetinu otáčky (120°), takže vzniknou tři sinusovky posunuté v čase. Ke spotřebitelům se vedou třemi fázovými vodiči (L1, L2, L3) a společným nulovým vodičem. Výhody: přenese se víc výkonu méně vodiči a ve třífázovém motoru vzniká **točivé magnetické pole**, které motor samo roztočí.
+
+### Vznik střídavého proudu krok za krokem
+1. V elektrárně se spaluje palivo nebo štěpí uran → voda se ohřeje na **páru** pod vysokým tlakem (u vodní a větrné elektrárny tuto roli hraje proudící voda nebo vítr).
+2. Pára roztočí **turbínu** (kolo s lopatkami), turbína je na společné hřídeli s rotorem alternátoru.
+3. **Rotor** je elektromagnet napájený malým stejnosměrným proudem (buzení). Otáčí se uvnitř statoru.
+4. Magnetické pole rotoru „přejíždí“ přes cívky **statoru**. Když se pól blíží k cívce, napětí roste, když je nejblíž, je největší, když se vzdaluje, klesá; po půlotáčce míří k cívce opačný pól a napětí má opačnou polaritu. Tak vzniká sinusovka.
+5. Z alternátoru vychází napětí asi 10–25 kV, **blokový transformátor** ho zvýší na 400 kV a pošle do sítě.
+6. Celá síť v Evropě je propojená a všechny alternátory se točí **synchronně** – kdyby spotřeba převýšila výrobu, alternátory by se zpomalily a frekvence by klesla. Proto dispečink neustále vyrovnává výrobu se spotřebou.
+
+> **Analogie:** alternátor funguje jako jízdní kolo s dynamem, jen ve velkém. Čím rychleji se šlape (točí turbína), tím vyšší frekvence; čím víc spotřebičů je zapnutých, tím těžší je šlapání.
 - Střídavý proud vyrábí i **střídač (invertor)** z DC – u solárních elektráren, v UPS, v elektromobilech pro motor.
 
 ### Vlastnosti a parametry
@@ -97,15 +110,16 @@ Příklad z praxe: LED potřebuje asi 2 V a 20 mA. Když ji připojíme na 5 V, 
 - **Efektivní hodnota** – takové stejnosměrné napětí, které by ve spotřebiči vytvořilo stejné teplo. Údaj **230 V** v zásuvce je efektivní hodnota; špičkové napětí je ve skutečnosti asi **325 V**.
 - **Fázové napětí 230 V** (mezi fází a nulákem), **sdružené 400 V** mezi dvěma fázemi – třífázová zásuvka pro sporák, motory, nabíjení elektromobilu.
 - Zásuvka má **fázi** (L, nebezpečná), **nulový vodič** (N) a **ochranný vodič** (PE, žlutozelený – uzemnění kovových krytů).
-- Cívky a kondenzátory se ve střídavém obvodu chovají jinak než v DC: kondenzátor stejnosměrný proud nepropustí, střídavý ano; cívka střídavému proudu brání tím víc, čím vyšší je frekvence. Toho využívají **filtry** a výhybky reproduktorů.
-- U spotřebičů s cívkami a kondenzátory (motory, zdroje) se část energie jen přelévá tam a zpět – **jalový výkon**. Poměr užitečného výkonu k celkovému je **účiník**; proto mají UPS a zdroje uvedený výkon ve **VA** i ve **W** a zdroje PC mají **PFC** (korekci účiníku).
+- **Cívka** (navinutý drát, často na železném jádře) vytváří magnetické pole a brání změnám proudu; **kondenzátor** (dvě vodivé desky oddělené izolantem) uchovává náboj a brání změnám napětí. Ve střídavém obvodu se proto chovají jinak než v DC: kondenzátor stejnosměrný proud nepropustí, střídavý ano; cívka střídavému proudu brání tím víc, čím vyšší je frekvence. Toho využívají **filtry** a výhybky reproduktorů.
+- U spotřebičů s cívkami a kondenzátory (motory, zdroje) se část energie jen přelévá tam a zpět mezi zdrojem a spotřebičem a nekoná práci – **jalový výkon** (jako pěna na pivu: zabírá místo ve sklenici, ale nenapije se z ní). Poměr užitečného výkonu k celkovému je **účiník**; proto mají UPS a zdroje uvedený výkon ve **VA** i ve **W** a zdroje PC mají **PFC** (korekci účiníku).
 
 ### Proč se v síti používá AC
 - **Transformátor** umí velmi jednoduše a s malými ztrátami měnit velikost střídavého napětí – se stejnosměrným proudem nefunguje.
 - Ztráty ve vedení vznikají ohříváním vodičů a rostou s **proudem**. Když se stejný výkon přenáší vyšším napětím, stačí menší proud → menší ztráty a tenčí vodiče.
 - Proto se napětí z elektrárny zvýší na **400 nebo 220 kV** (přenosová soustava), v rozvodnách se postupně snižuje na **110 kV** a **22 kV** (distribuční soustava) a v trafostanici na **400/230 V** pro domácnosti.
 - **Alternátory** jsou jednodušší a spolehlivější než stejnosměrná dynama, **třífázové motory** jsou jednoduché a odolné.
-- Historicky šlo o „válku proudů“ – Edison prosazoval DC, Tesla a Westinghouse AC, které zvítězilo právě díky transformátorům.
+- Historicky šlo o „válku proudů“ (80. a 90. léta 19. století) – Edison prosazoval DC, Tesla a Westinghouse AC, které zvítězilo právě díky transformátorům. Edisonovy DC elektrárny musely stát nejvýš asi kilometr od zákazníků, AC šlo přenášet desítky kilometrů.
+- Dnes se DC zase vrací: solární panely a baterie vyrábějí a ukládají DC, elektronika DC spotřebovává a výkonová elektronika umí DC měnit levně a účinně.
 
 ### Použití
 - Rozvodná síť, osvětlení, topení, domácí spotřebiče
@@ -115,10 +129,10 @@ Příklad z praxe: LED potřebuje asi 2 V a 20 mA. Když ji připojíme na 5 V, 
 ## Přeměny mezi AC a DC
 | Zařízení | Převod | Princip a příklad |
 |---|---|---|
-| **Usměrňovač** | AC → DC | diody propustí proud jen jedním směrem, **kondenzátor** zvlnění vyhladí; nabíječky, zdroje |
-| **Spínaný zdroj** | AC → DC | usměrní síť, rychle spíná tranzistory (desítky kHz) přes malý transformátor; zdroj PC, adaptér notebooku |
-| **Střídač (invertor)** | DC → AC | tranzistory rychle přepínají směr proudu; solární elektrárna, UPS, elektromobil |
-| **Transformátor** | AC → AC | mění velikost střídavého napětí (dvě cívky na jádře); rozvodná síť, starší zdroje |
+| **Usměrňovač** | AC → DC | **diody** (součástky, které propustí proud jen jedním směrem) obrátí nebo odříznou zápornou půlvlnu, **kondenzátor** zvlnění vyhladí; nabíječky, zdroje |
+| **Spínaný zdroj** | AC → DC | usměrní síť, rychle spíná tranzistory (desítky kHz) přes malý transformátor – při vysoké frekvenci stačí transformátor mnohem menší a lehčí; zdroj PC, adaptér notebooku, nabíječka mobilu |
+| **Střídač (invertor)** | DC → AC | tranzistory rychle přepínají směr proudu a pomocí **PWM** (rychlé spínání s proměnnou šířkou pulzů) skládají průběh podobný sinusovce; solární elektrárna, UPS, elektromobil |
+| **Transformátor** | AC → AC | dvě cívky na společném železném jádře; střídavý proud v první cívce vytvoří měnící se magnetické pole, které ve druhé cívce indukuje napětí. Poměr napětí odpovídá poměru počtu závitů (víc závitů = vyšší napětí); rozvodná síť, starší zdroje |
 | **DC/DC měnič** | DC → DC | mění velikost stejnosměrného napětí; napájení CPU na základní desce (VRM), powerbanky |
 
 Příklad – cesta energie k procesoru: elektrárna (AC) → přenosová soustava 400 kV → trafostanice 230 V → zdroj PC (usměrnění a spínání) → 12 V DC → **VRM na základní desce** → asi 1 V DC pro procesor. Při výpadku proudu UPS vezme DC z akumulátoru a střídačem z něj vyrobí AC.
@@ -155,15 +169,19 @@ Příklad – cesta energie k procesoru: elektrárna (AC) → přenosová sousta
 > **Shrnutí:** **Polovodiče** (křemík, germanium) mají vodivost mezi vodiči a izolanty a lze ji řídit příměsemi. Spojením vodivosti typu **P a N** vznikne **PN přechod** – základ **diody**, která propouští proud jedním směrem. Existují speciální diody (**Zenerova, LED, Schottkyho, fotodioda**), **transil** chrání obvody před přepětím a **optočlen** galvanicky odděluje obvody pomocí světla.
 
 ## Polovodiče
-- Materiály: **křemík (Si)** – nejpoužívanější, **germanium (Ge)**, **GaAs**, **SiC**, **GaN** (výkonová a vysokofrekvenční technika)
+- **Vodiče** (kovy) mají spoustu volných elektronů a vedou vždy, **izolanty** (plast, sklo) skoro žádné a nevedou. **Polovodiče** jsou mezi nimi – za normálních podmínek vedou málo, ale jejich vodivost lze cíleně změnit příměsí, teplotou, světlem nebo napětím. Právě tato „ovladatelnost“ z nich dělá základ elektroniky.
+- Materiály: **křemík (Si)** – nejpoužívanější, **germanium (Ge)**, **GaAs** (arsenid galia – LED, vysokofrekvenční obvody), **SiC** (karbid křemíku) a **GaN** (nitrid galia) – výkonová a vysokofrekvenční technika
 - Vodivost **roste s teplotou** (u kovů klesá) a se světlem
-- **Vlastní polovodič** – čistý krystal, malá vodivost (páry elektron–díra)
+- **Vlastní polovodič** – čistý krystal, malá vodivost (nosiče vznikají jen v párech elektron–díra)
+- **Nevlastní (dotovaný) polovodič** – do krystalu se přidá nepatrné množství jiného prvku (**dotování**, asi 1 atom na milion), čímž vodivost stoupne tisíckrát
 
 ### Nevlastní polovodiče (dotování)
 | Typ | Příměs | Valence příměsi | Majoritní nosiče |
 |---|---|---|---|
 | **N** | fosfor, arsen, antimon (**donory**) | 5 | **elektrony** |
 | **P** | bor, galium, indium (**akceptory**) | 3 | **díry** |
+
+Příměs s 5 valenčními elektrony (**donor** = dárce) má jeden elektron navíc – ten se uvolní a vede proud → typ **N** (negativní). Příměs se 3 elektrony (**akceptor** = příjemce) jeden elektron „nemá“, vznikne díra → typ **P** (pozitivní). **Majoritní nosiče** jsou ty, kterých je v materiálu většina. Valenční elektrony jsou elektrony ve vnější slupce atomu, které vytvářejí vazby se sousedy.
 
 ### Proč polovodiče vedou
 - Atom křemíku má **4 valenční elektrony** a v krystalu je sdílí se 4 sousedy – všechny elektrony jsou vázané, proto čistý křemík za nízké teploty skoro nevede.
@@ -175,11 +193,13 @@ Příklad – cesta energie k procesoru: elektrárna (AC) → přenosová sousta
 ![PN přechod a schematická značka diody](img/spi/02-pn.svg)
 : Nahoře je fyzická stavba diody: polovodič typu **P** (p-type silicon) připojený k **anodě** (Anode) a polovodič typu **N** (n-type silicon) připojený ke **katodě** (Cathode). Mezi nimi vzniká PN přechod. Dole je schematická značka: trojúhelník ukazuje směr, kterým proud teče (od anody ke katodě), a čárka je katoda. Na součástce bývá katoda označená proužkem.
 
-- Na rozhraní P a N difundují nosiče a vznikne **vyprázdněná (hradlová) oblast** bez volných nosičů s potenciálovou bariérou
+- Na rozhraní P a N nosiče **difundují** (samovolně pronikají na druhou stranu, jako kapka inkoustu ve vodě) a navzájem se ruší – vznikne **vyprázdněná (hradlová) oblast** bez volných nosičů a v ní **potenciálová bariéra** (napěťový „práh“, který musí proud překonat)
 - **Propustný směr** (+ na P/anodu, − na N/katodu) – bariéra se zúží, proud teče po překonání **prahového napětí**: **Si ≈ 0,6–0,7 V**, Ge ≈ 0,3 V, Schottky ≈ 0,2–0,4 V
-- **Závěrný směr** – bariéra se rozšíří, teče jen nepatrný závěrný proud; při překročení **průrazného napětí** nastane **průraz** (Zenerův nebo lavinový)
+- **Závěrný směr** – bariéra se rozšíří, teče jen nepatrný závěrný proud; při překročení **průrazného napětí** nastane **průraz** – bariéra náhle „povolí“ a proud prudce vzroste (Zenerův průraz u nízkých napětí, lavinový u vyšších, kdy rychlé elektrony vyráží další jako lavina)
 
 ### VA charakteristika diody
+**VA (voltampérová) charakteristika** je graf, který ukazuje, jaký proud součástkou teče při daném napětí. U rezistoru je to přímka, u diody zalomená křivka:
+
 | Oblast | Napětí | Proud |
 |---|---|---|
 | Propustný směr pod prahem | 0 až ~0,6 V | téměř nulový |
@@ -204,20 +224,21 @@ Dvě elektrody – **anoda (A)** a **katoda (K)**, katoda je označena proužkem
 | Dioda | Princip / vlastnost | Použití |
 |---|---|---|
 | **Usměrňovací** | propouští jen jedním směrem, velké proudy | usměrňovače (1N4007) |
-| **Zenerova** | pracuje v **závěrném směru** v oblasti průrazu, stálé napětí UZ | stabilizace napětí, reference |
-| **Schottkyho** | přechod kov–polovodič, malý úbytek, rychlá | spínané zdroje, ochrana |
+| **Zenerova** | pracuje v **závěrném směru** v oblasti průrazu – napětí na ní zůstává stálé (UZ, např. 5,1 V), i když se proud mění; průraz ji nezničí, pokud se proud omezí rezistorem | stabilizace napětí, reference |
+| **Schottkyho** | přechod kov–polovodič, malý úbytek napětí (méně tepla), velmi rychle přepíná | spínané zdroje, ochrana |
 | **LED** | při průchodu proudu **vyzařuje světlo** (barvu určuje materiál) | indikace, osvětlení, displeje; nutný **předřadný rezistor** |
 | **Fotodioda** | světlo vytváří proud (zapojení v závěrném směru) | senzory, optické přijímače |
-| **Varikap** | kapacita závisí na závěrném napětí | ladění oscilátorů |
-| **Laserová** | koherentní světlo | optické mechaniky, optická vlákna |
+| **Varikap** | kapacita závisí na závěrném napětí (chová se jako napětím řízený kondenzátor) | ladění oscilátorů a rádií |
+| **Laserová** | koherentní světlo (jedna vlnová délka, úzký svazek, vlny „v kroku“) | optické mechaniky, optická vlákna |
 
 ### Usměrňovače
-- **Jednocestný** – 1 dioda, propustí jen jednu půlvlnu
-- **Dvoucestný** – využije obě půlvlny; nejčastěji jako **Graetzův můstek** (4 diody), případně 2 diody s transformátorem s vyvedeným středem
+**Usměrňovač** mění střídavý proud na stejnosměrný.
+- **Jednocestný** – 1 dioda, propustí jen jednu půlvlnu (druhá se „ztratí“, velké zvlnění)
+- **Dvoucestný** – využije obě půlvlny (zápornou převrátí na kladnou); nejčastěji jako **Graetzův můstek** (4 diody zapojené do čtverce – v každé půlvlně vedou dvě protilehlé), případně 2 diody s transformátorem s vyvedeným středem
 - Za usměrňovačem **filtrační kondenzátor** vyhladí zvlnění, dále stabilizátor
 
 ### Výpočet předřadného rezistoru LED
-R = (Uzdroje − ULED) / ILED. Např. 5 V, červená LED 2 V, 20 mA → R = 3 / 0,02 = **150 Ω**.
+LED nemá sama žádné omezení proudu – nad prahovým napětím by proud vyskočil a LED shořela. Rezistor v sérii „spotřebuje“ přebytečné napětí: od napětí zdroje se odečte napětí LED a zbytek se vydělí požadovaným proudem (Ohmův zákon). Např. 5 V, červená LED 2 V, 20 mA → na rezistoru 3 V → R = 3 / 0,02 = **150 Ω**.
 
 ### Jak poznat a ověřit diodu
 - Katoda je na pouzdře označena **proužkem**, u LED kratší nožičkou a seříznutým okrajem pouzdra.
@@ -226,7 +247,7 @@ R = (Uzdroje − ULED) / ILED. Např. 5 V, červená LED 2 V, 20 mA → R = 3 / 
 ## Dioda v praxi – kde ji najdeme
 - **Zdroj PC a nabíječka** – usměrňovací můstek na vstupu, Schottkyho diody na výstupu.
 - **Ochrana proti přepólování** – dioda v sérii s napájením zabrání zničení obvodu při obráceném zapojení baterie.
-- **Nulová dioda** u cívky relé nebo motoru – svede napěťovou špičku při vypnutí.
+- **Nulová dioda** u cívky relé nebo motoru – svede napěťovou špičku při vypnutí (cívka se brání náhlé změně proudu a na okamžik vytvoří napětí desítek až stovek voltů, které by zničilo tranzistor).
 - **LED** – indikace stavu (síťová karta, switch), podsvícení displejů, osvětlení; má vysokou účinnost a dlouhou životnost.
 - **Fotodioda** – přijímač v optickém vlákně, dálkové ovládání, snímač v optické myši.
 - **Laserová dioda** – optické vysílače SFP modulů, čtečky čárových kódů, mechaniky DVD/Blu-ray.
@@ -236,22 +257,27 @@ R = (Uzdroje − ULED) / ILED. Např. 5 V, červená LED 2 V, 20 mA → R = 3 / 
 - Zapojuje se **paralelně** k chráněnému obvodu (v závěrném směru)
 - Při překročení napětí se velmi rychle (katalogově **< 1 ns**) otevře a přepětí svede, krátkodobě zvládne velký špičkový výkon
 - **Jednosměrný** (DC obvody) a **obousměrný** (AC, datové linky)
-- Použití: ochrana vstupů proti **ESD** (USB, Ethernet), napájení, automotive, průmysl
-- Srovnání ochran: **varistor** (pomalejší, větší energie, síť 230 V), **bleskojistka** (výboj v plynu), transil (nejrychlejší)
+- Použití: ochrana vstupů proti **ESD** (*elektrostatický výboj* – jiskra z prstu nabitého člověka má tisíce voltů) u USB a Ethernetu, napájení, automotive, průmysl
+
+> **Analogie:** transil je jako přepadový jez na řece. Za normálního stavu jím nic neteče, ale když hladina (napětí) vystoupí nad hranu, přebytečná voda odteče bokem a chráněné město za ním zůstane v suchu.
+- Srovnání ochran viz tabulka níže: **varistor** (pomalejší, větší energie, síť 230 V), **bleskojistka** (výboj v plynu), transil (nejrychlejší)
 
 ## Optočlen
 ![Optočlen: LED a fototranzistor v jednom pouzdře](img/spi/02-opto.svg)
 : Vlevo je vstupní obvod: zdroj napětí vi, spínač S1, rezistor R1 a LED **D1**. Vpravo výstupní obvod: fototranzistor **Q1** s rezistorem R2 a napájením Vcc, výstup je vo. Obě části spojuje jen světlo (šipky v obdélníku), elektricky jsou oddělené. Po sepnutí S1 se rozsvítí LED, fototranzistor sepne a výstup vo klesne k nule.
 
 - **LED** (vysílač) a **fototranzistor / fotodioda / fototriak** (přijímač) v jednom pouzdře
-- Signál se přenáší **světlem** → **galvanické oddělení** obvodů (izolační napětí jednotky kV)
+- Signál se přenáší **světlem** → **galvanické oddělení** obvodů: mezi vstupem a výstupem není žádné vodivé spojení, takže přepětí, zkrat nebo rušení z jedné strany se nedostane na druhou (izolační napětí jednotky kV)
+
+> **Analogie:** optočlen je jako dva lidé za skleněnou stěnou, kteří si dávají znamení baterkou. Informace projde, ale elektřina (ani blesk) přes sklo neprojde.
 - Typy výstupu: **fototranzistor** (běžný, PC817), fotodarlington, **fototriak** (spínání AC zátěže), logický výstup
 - Použití:
   - oddělení **řídicí logiky (mikrořadič) od výkonové části**
   - **vstupy PLC** (24 V signály z průmyslu)
   - zpětná vazba ve **spínaných zdrojích**
   - ochrana před rušením a zemními smyčkami
-- Parametr **CTR** (Current Transfer Ratio) – poměr výstupního a vstupního proudu
+- Parametr **CTR** (*Current Transfer Ratio*) – poměr výstupního a vstupního proudu v procentech; CTR 100 % znamená, že 10 mA do LED dovolí na výstupu sepnout 10 mA
+- **Zemní smyčka** – když jsou dvě zařízení uzemněná v různých místech, mezi jejich zeměmi teče nežádoucí proud a ruší signál; galvanické oddělení ji přeruší
 
 ## Srovnání ochran proti přepětí
 | Ochrana | Rychlost | Energie | Typické použití | Nevýhoda |
@@ -295,6 +321,8 @@ V praxi se ochrany **kombinují kaskádově** – hrubou ochranu (bleskojistka, 
 - Díky rychlosti umožňuje **PWM** (pulzní šířkovou modulaci) – rychlým zapínáním a vypínáním plynule řídíme jas LED, otáčky motoru nebo výstupní napětí zdroje.
 - Tranzistor je také **zesilovač** (malý proud nebo napětí řídí velký), ale v této otázce nás zajímá hlavně jako spínač.
 
+> **Analogie PWM:** když se světlo v místnosti zapíná a vypíná tak rychle, že to oko nepostřehne, a je zapnuté jen čtvrtinu času, vnímáme ho jako čtvrtinový jas. Poměr doby zapnutí k celé periodě se nazývá **střída** (duty cycle).
+
 ## Tranzistor jako spínač
 Tranzistor pracuje ve dvou krajních stavech:
 - **Rozepnuto (cut-off, nevodivý stav)** – neprotéká proud
@@ -304,10 +332,10 @@ Spínač má malé ztráty, protože buď neteče proud, nebo je na něm malé n
 
 ## Bipolární tranzistor (BJT)
 - Tři vrstvy: **NPN** nebo **PNP**; elektrody **báze (B), kolektor (C), emitor (E)**
-- **Řízen proudem** báze: IC = **h21E (β) · IB** (zesilovací činitel 50–500)
+- **Řízen proudem** báze: proud kolektoru je **β-krát** větší než proud báze (**proudový zesilovací činitel β**, v katalogu h21E, bývá 50–500). Např. při β = 100 stačí 1 mA do báze, aby mohlo téct 100 mA zátěží.
 - NPN sepne, když do báze teče proud (UBE ≈ 0,7 V)
-- V saturaci UCE ≈ 0,1–0,3 V
-- **Darlingtonovo zapojení** – dva tranzistory za sebou, velké zesílení (ULN2003 pro relé a krokové motory)
+- **Saturace** = tranzistor je „otevřený naplno“, další zvětšení proudu báze už nic nezmění; na tranzistoru zůstane jen malé napětí UCE ≈ 0,1–0,3 V
+- **Darlingtonovo zapojení** – dva tranzistory za sebou, první řídí druhý, zesílení se násobí (ULN2003 – obvod se 7 Darlingtony pro relé a krokové motory)
 
 ### Příklad – spínání relé z mikrořadiče
 - Výstup MCU přes **rezistor do báze** (např. 1 kΩ) → NPN tranzistor spíná cívku relé proti zemi
@@ -321,11 +349,12 @@ Spínač má malé ztráty, protože buď neteče proud, nebo je na něm malé n
 : Řez tranzistorem MOSFET s kanálem N. Vývody: **Gate (G)** = hradlo, **Source (S)** = emitor/zdroj, **Drain (D)** = kolektor/odtok. Šedá oblast p je substrát (substrate), světlé oblasti n jsou dotované oblasti (n-doped region) pod source a drain. Hradlo je od polovodiče oddělené tenkou izolací z oxidu křemičitého (Silicon di Oxide Insulation). Kladné napětí na hradle vytvoří mezi oblastmi n vodivý **kanál n** (n-channel) a tranzistor sepne. Metal contacts = kovové kontakty.
 
 - Elektrody **gate (G), drain (D), source (S)**; kanál **N** nebo **P**
+- MOSFET = *Metal-Oxide-Semiconductor Field-Effect Transistor* – tranzistor řízený elektrickým polem; „unipolární“, protože proud vedou jen jedny nosiče (elektrony u kanálu N)
 - **Řízen napětím** na gate – gate je izolovaný, v ustáleném stavu **neodebírá proud**
-- Parametry: **UGS(th)** – prahové napětí, **RDS(on)** – odpor v sepnutém stavu (miliohmy), max. UDS a ID
+- Parametry: **UGS(th)** – prahové napětí mezi gate a source, od kterého tranzistor začne vést; **RDS(on)** – odpor v sepnutém stavu (miliohmy; čím menší, tím méně tepla); max. UDS (napětí) a ID (proud)
 - **Logic-level MOSFET** – plně sepne už při 3,3–5 V z mikrořadiče
 - Rychlé spínání (stovky kHz) → **spínané zdroje, DC/DC měniče, PWM řízení motorů a LED**
-- Na čipech (CMOS) tvoří MOSFETy veškerou číslicovou logiku
+- Na čipech (**CMOS** – dvojice MOSFETů s kanálem N a P, vždy jeden sepnutý a druhý rozepnutý) tvoří MOSFETy veškerou číslicovou logiku
 - Citlivý na **statickou elektřinu (ESD)**
 
 ### MOSFET vs. BJT v praxi
@@ -336,7 +365,7 @@ Spínač má malé ztráty, protože buď neteče proud, nebo je na něm malé n
 ## IGBT
 - **Insulated Gate Bipolar Transistor** – kombinace: řízení napětím jako MOSFET + výkon a nízké ztráty při vysokém napětí jako BJT
 - Elektrody: gate, kolektor, emitor
-- Napětí stovky V až kV, proudy stovky A, frekvence do desítek kHz
+- Napětí stovky V až kV, proudy stovky A, frekvence spínání do desítek kHz (pomalejší než MOSFET, ale při vysokém napětí účinnější)
 - Použití: **frekvenční měniče**, střídače fotovoltaiky, elektromobily, indukční vaření, svářečky
 
 ## Tyristor (SCR)
@@ -344,17 +373,19 @@ Spínač má malé ztráty, protože buď neteče proud, nebo je na něm malé n
 : Sovětský triak (symetrický tyristor) КУ208Б, označený azbukou, ve šroubovacím kovovém pouzdře – stejné pouzdro mají výkonové tyristory. Závit dole slouží k přišroubování na chladič a zároveň je to vývod jedné hlavní elektrody (u tyristoru anoda), nahoře je druhá hlavní elektroda (u tyristoru katoda) a řídicí elektroda (gate). Používal se ve stmívačích, regulátorech otáček a spínačích střídavého proudu.
 
 - Čtyřvrstvá struktura **PNPN**, elektrody **anoda, katoda, řídicí elektroda (gate)**
-- Sepne se **impulzem do gate** a pak **zůstává sepnutý**, dokud proud neklesne pod **přídržný proud**
+- Sepne se **impulzem do gate** a pak **zůstává sepnutý**, dokud proud neklesne pod **přídržný proud** (nejmenší proud, při kterém tyristor ještě drží) – gate ho umí jen zapnout, ne vypnout
+
+> **Analogie:** tyristor je jako past na myši. Stačí malý dotek (impulz do gate) a past sklapne. Sama se už neotevře – musí se „natáhnout“ znovu, tj. přerušit proud.
 - Ve střídavém obvodu se sám vypne při průchodu nulou
 - Vede jen **jedním směrem**
-- Použití: řízené usměrňovače, regulace výkonu, ochrany (crowbar)
+- Použití: řízené usměrňovače, regulace výkonu, ochrany (**crowbar** – při přepětí tyristor zkratuje napájení a tím přepálí pojistku, aby chráněná elektronika přežila)
 
 ## Triak a diak
 - **Triak** – obousměrný tyristor, vede v **obou půlvlnách** → spínání a regulace **střídavé** zátěže
-  - **Fázová regulace** – sepnutí v určitém okamžiku každé půlvlny → stmívače, regulace otáček vrtačky, topení
+  - **Fázová regulace** – sepnutí v určitém okamžiku každé půlvlny (fázový úhel); čím později sepne, tím menší část půlvlny projde → stmívače, regulace otáček vrtačky, topení
   - Elektrody: A1 (MT1), A2 (MT2), gate
 - **Diak** – obousměrná dioda bez řídicí elektrody, sepne po dosažení průrazného napětí (~30 V); používá se ke **spouštění triaku**
-- **Polovodičové relé (SSR)** – optotriak + triak v pouzdře, často se spínáním v nule (zero-cross; existují i varianty s okamžitým spínáním a DC SSR s MOSFETy), bez jisker a opotřebení
+- **Polovodičové relé (SSR**, *Solid State Relay*) – optotriak + triak v pouzdře, často se spínáním v nule (zero-cross; existují i varianty s okamžitým spínáním a DC SSR s MOSFETy), bez jisker a opotřebení
 
 ### Příklad – stmívač žárovky
 Triak je zapojen v sérii se žárovkou na 230 V. Potenciometr s kondenzátorem určuje, jak dlouho po začátku každé půlvlny se nabíjí kondenzátor, až diak „prorazí“ a pošle impulz do gate triaku. Čím později triak sepne, tím menší část půlvlny projde do žárovky a tím méně svítí. Stejný princip se používá k regulaci otáček vrtačky nebo vysavače.
@@ -378,10 +409,10 @@ Triak je zapojen v sérii se žárovkou na 230 V. Potenciometr s kondenzátorem 
 | **Relé** (pro srovnání) | cívka | AC i DC | mechanicky | galvanické oddělení, malá frekvence spínání |
 
 ## Ochrany a chlazení
-- Ztrátový výkon se mění na teplo → **chladič**, teplovodivá pasta, výpočet teploty přechodu
+- Ztrátový výkon se mění na teplo → **chladič**, teplovodivá pasta, kontrola, že vnitřní teplota čipu (teplota přechodu, obvykle max. 150–175 °C) nepřekročí katalogovou hodnotu
 - **Nulová dioda** u indukčních zátěží (cívky, motory)
-- **RC člen (snubber)** u triaků a relé, **transil / varistor** proti přepětí
-- **Budiče (drivery) gate** pro rychlé spínání MOSFET/IGBT
+- **RC člen (snubber)** – rezistor a kondenzátor v sérii paralelně ke spínači, který tlumí napěťové špičky a rychlé změny napětí u triaků a relé; **transil / varistor** proti přepětí
+- **Budiče (drivery) gate** – obvody, které dodají velký krátký proud pro rychlé nabití a vybití gate MOSFET/IGBT (mikrořadič by to sám nezvládl)
 - Galvanické oddělení řízení – **optočlen**
 
 ## Výhody polovodičových spínačů oproti relé
@@ -397,7 +428,7 @@ Bez opotřebení, **vysoká frekvence spínání** (PWM), tichý chod, malé roz
 ## Typické chyby při návrhu spínače
 - **Chybí rezistor v bázi** – tranzistor nebo výstup mikrořadiče se zničí nadměrným proudem.
 - **Obyčejný MOSFET buzený 3,3 V** – nesepne úplně, má velký odpor a přehřeje se; řešení: logic-level MOSFET nebo budič.
-- **Plovoucí gate** – bez **pull-down rezistoru** se MOSFET při startu mikrořadiče náhodně spíná.
+- **Plovoucí gate** – bez **pull-down rezistoru** (rezistor z gate na zem, který drží gate v nule, dokud ho mikrořadič aktivně neřídí) se MOSFET při startu mikrořadiče náhodně spíná.
 - **Chybí nulová dioda** u relé nebo motoru – napěťová špička zničí tranzistor.
 - **Podhodnocené chlazení** – součástka projde zkouškou na stole, ale po hodině v krabičce se přehřeje.
 - **Triak pro DC zátěž** – v obvodu stejnosměrného proudu se triak sám nevypne (chybí průchod nulou).
@@ -424,9 +455,11 @@ Bez opotřebení, **vysoká frekvence spínání** (PWM), tichý chod, malé roz
 
 ## Analogový vs. číslicový signál
 - **Analogový** – spojitý, libovolná hodnota (mikrofon, teplota)
-- **Číslicový** – diskrétní úrovně; v logice **L = 0** a **H = 1** (např. TTL: 0–0,8 V = 0, 2–5 V = 1)
+- **Číslicový** – jen několik přesně rozlišených (diskrétních) úrovní; v logice **L** (*Low*) **= 0** a **H** (*High*) **= 1** (např. TTL: 0–0,8 V = 0, 2–5 V = 1)
+
+> **Analogie:** analogový signál je jako rampa – lze stát v libovolné výšce. Číslicový je jako schodiště – stojí se jen na schodech, nikdy mezi nimi. **Bit** je nejmenší jednotka informace – jedna 0 nebo 1.
 - Výhody digitálu: odolnost proti šumu, snadné ukládání, zpracování počítačem, kopírování bez ztráty
-- Převod: **A/D převodník** (vzorkování + kvantování) a **D/A převodník**
+- Převod: **A/D převodník** (analog → číslo; **vzorkování** = měření hodnoty v pravidelných okamžicích, např. 44 100× za sekundu u zvuku CD; **kvantování** = zaokrouhlení naměřené hodnoty na nejbližší dostupný „schod“) a **D/A převodník** (číslo → napětí, např. ve zvukové kartě)
 
 ### Proč počítače používají dvojkovou soustavu
 Dvě úrovně se elektronicky rozliší nejsnáze a nejspolehlivěji – tranzistor je buď sepnutý, nebo rozepnutý. I když se napětí kvůli rušení trochu změní, stále je jasné, jestli jde o 0 nebo 1. Kdyby obvod musel rozlišovat deset úrovní, byl by mnohem citlivější na rušení a dražší.
@@ -443,6 +476,8 @@ Dvě úrovně se elektronicky rozliší nejsnáze a nejspolehlivěji – tranzis
 | 255 | 1111 1111 | 377 | FF |
 
 ### Převody
+Každá soustava má **základ** (2, 8, 10, 16) a každá pozice číslice má **váhu** – mocninu základu. V desítkové soustavě jsou váhy 1, 10, 100…, ve dvojkové 1, 2, 4, 8, 16, 32… Šestnáctková soustava potřebuje 16 číslic, proto po 9 následují písmena A (10) až F (15). Používá se jako zkrácený zápis dvojkových čísel – MAC adresy, IPv6, barvy v HTML (#FF0000).
+
 - **Desítková → dvojková:** opakované dělení 2, zbytky odspodu. 13 = 1101 (13 : 2 = 6 z. 1, 6 : 2 = 3 z. 0, 3 : 2 = 1 z. 1, 1 : 2 = 0 z. 1)
 - **Dvojková → desítková:** součet vah. 1101 = 8 + 4 + 0 + 1 = **13**
 - **Dvojková ↔ šestnáctková:** po čtveřicích bitů (nibble). 1010 1111 = **AF**
@@ -452,8 +487,9 @@ Dvě úrovně se elektronicky rozliší nejsnáze a nejspolehlivěji – tranzis
 - **BCD** – každá desítková číslice samostatně ve 4 bitech (59 = 0101 1001), displeje, hodiny
 - **Grayův kód** – sousední hodnoty se liší jen v **jednom bitu** → snímače polohy (enkodéry)
 - **ASCII, Unicode (UTF-8)** – kódování znaků
-- **Dvojkový doplněk** – záporná čísla (invertovat bity + 1); 8 bitů = −128 až 127
+- **Dvojkový doplněk** – způsob zápisu záporných čísel (všechny bity se obrátí a přičte se 1; nejvyšší bit pak znamená znaménko); 8 bitů = −128 až 127
 - Jednotky: **bit, bajt (8 b)**, kB/KiB (1000 vs. 1024)
+- **Kód** obecně = dohoda, jak se informace zapíše pomocí bitů; stejná čtveřice bitů může v různých kódech znamenat něco jiného
 
 ## Logické funkce a hradla
 ![Schematické značky logických hradel](img/spi/04-hradla.png)
@@ -477,7 +513,11 @@ Dvě úrovně se elektronicky rozliší nejsnáze a nejspolehlivěji – tranzis
 | 1 | 0 | 0 | 1 | 1 | 1 | 0 |
 | 1 | 1 | 1 | 1 | 0 | 0 | 0 |
 
-**NAND a NOR jsou univerzální** – z každého z nich lze sestavit libovolnou logickou funkci.
+**Pravdivostní tabulka** vypisuje pro všechny kombinace vstupů, jaký bude výstup. Při n vstupech má 2ⁿ řádků.
+
+**NAND a NOR jsou univerzální** – z každého z nich lze sestavit libovolnou logickou funkci. Proto se v čipech a dříve v paměťových obvodech používají nejčastěji – stačí vyrábět jeden typ hradla.
+
+> **Analogie:** AND je jako dva vypínače zapojené **za sebou** – žárovka svítí, jen když jsou sepnuté oba. OR jsou dva vypínače **vedle sebe** – stačí jeden. XOR je schodišťový vypínač – stav se změní, kdykoli kdokoli přepne.
 
 ## Booleova algebra
 Algebra pro počítání s hodnotami 0 a 1. Pomocí jejích pravidel lze logický výraz **zjednodušit**, a ušetřit tak hradla.
@@ -491,7 +531,7 @@ Zadání: alarm se rozezní (Y = 1), když je systém **zapnutý (A)** a zárove
 - Tabulka má 8 řádků (3 vstupy = 2³ kombinací), jednička je ve 3 z nich.
 
 ### Minimalizace
-**Karnaughova mapa** – tabulka, kde se sousední buňky liší v jedné proměnné. Sdružováním jedniček do skupin (1, 2, 4, 8) získáme nejjednodušší výraz → méně hradel, levnější a rychlejší obvod.
+**Minimalizace** = nalezení co nejjednoduššího zápisu stejné funkce. **Karnaughova mapa** – tabulka, kde se sousední buňky liší v jedné proměnné. Sdružováním jedniček do skupin (1, 2, 4, 8) získáme nejjednodušší výraz → méně hradel, levnější a rychlejší obvod.
 
 ## Kombinační obvody
 ![Polosčítačka z hradel XOR a AND](img/spi/04-scitacka.svg)
@@ -502,13 +542,15 @@ Výstup závisí **jen na aktuálních vstupech**.
 |---|---|
 | **Kodér** | z aktivního vstupu vytvoří binární kód (klávesnice) |
 | **Dekodér** | z binárního kódu aktivuje jeden výstup (výběr paměti, BCD → 7segment) |
-| **Multiplexer (MUX)** | podle adresy vybere jeden z více vstupů na výstup |
+| **Multiplexer (MUX)** | podle adresy vybere jeden z více vstupů na výstup (jako přepínač vstupu u televize) |
 | **Demultiplexer** | jeden vstup rozešle na vybraný výstup |
-| **Sčítačka** | poloviční (XOR + AND), úplná (s přenosem), základ ALU |
+| **Sčítačka** | poloviční (XOR + AND), úplná (počítá i s přenosem z nižšího řádu – jako „jedna dál“ při písemném sčítání), základ **ALU** (aritmeticko-logická jednotka procesoru) |
 | **Komparátor** | porovná dvě čísla (=, <, >) |
 
 ## Sekvenční obvody
-Výstup závisí na vstupech **i na vnitřním stavu** (paměti); obvykle řízeny **hodinovým signálem**.
+Výstup závisí na vstupech **i na vnitřním stavu** (paměti); obvykle řízeny **hodinovým signálem** – pravidelnými impulzy (takt), podle kterých se všechny klopné obvody přepínají najednou. Frekvence hodin u procesoru (např. 4 GHz) udává, kolikrát za sekundu se tak stane.
+
+**Klopný obvod** (*flip-flop*) je nejjednodušší paměť – uchová 1 bit, dokud ho něco nezmění.
 
 ### Klopné obvody
 | Klopný obvod | Vlastnost |
@@ -518,11 +560,11 @@ Výstup závisí na vstupech **i na vnitřním stavu** (paměti); obvykle říze
 | **JK** | jako RS, ale J = K = 1 → překlopení (negace) |
 | **T** | při T = 1 se s každým impulzem překlopí → dělička frekvence 2 |
 
-Klopné obvody: **bistabilní** (paměť 1 bitu), **monostabilní** (impulz dané délky), **astabilní** (generátor – např. obvod 555).
+Klopné obvody: **bistabilní** (dva stabilní stavy – paměť 1 bitu), **monostabilní** (jeden stabilní stav; po spuštění vydá impulz dané délky a vrátí se – např. časové spínání světla na chodbě), **astabilní** (žádný stabilní stav, stále se překlápí – generátor obdélníkového signálu, např. obvod 555).
 
 ### Registry a čítače
 - **Registr** – skupina klopných obvodů D, uchovává slovo (8, 16, 32 bitů); **posuvný registr** – převod sériový ↔ paralelní (74HC595)
-- **Čítač** – počítá impulzy; asynchronní / synchronní, nahoru / dolů, modulo N (např. dekadický 0–9)
+- **Čítač** – počítá impulzy; asynchronní (každý klopný obvod spouští až ten předchozí – jednodušší, pomalejší) / synchronní (všechny na společných hodinách), nahoru / dolů, modulo N (počítá do N−1 a začne znovu, např. dekadický 0–9)
 
 ### Příklad – jak funguje čítač
 Čítač ze tří klopných obvodů T: první se překlopí s každým hodinovým impulzem, druhý s každým druhým, třetí s každým čtvrtým. Výstupy pak postupně ukazují 000, 001, 010, 011 … 111 a znovu 000 – obvod počítá impulzy od 0 do 7. Takové čítače se používají v hodinách, časovačích, děličkách frekvence a v procesoru (čítač instrukcí).
@@ -535,8 +577,8 @@ Klopné obvody: **bistabilní** (paměť 1 bitu), **monostabilní** (impulz dan�
 - **Zpoždění hradel** – každé hradlo reaguje s malým zpožděním, proto mají rychlé obvody **hodinový signál** a výsledek se čte až po ustálení.
 
 ## Realizace
-- Logické řady **TTL (74xx)** a **CMOS (74HC, 4000)** – CMOS má minimální klidovou spotřebu
-- **Programovatelné obvody: PLD, CPLD, FPGA** (popis v jazycích VHDL, Verilog)
+- Logické řady **TTL (74xx**, *Transistor-Transistor Logic* z bipolárních tranzistorů) a **CMOS (74HC, 4000**, z MOSFETů) – CMOS má minimální klidovou spotřebu, proto se dnes používá téměř výhradně
+- **Programovatelné obvody: PLD, CPLD, FPGA** – čipy obsahující tisíce až miliony hradel, jejichž propojení se nastaví programem; obvod se popisuje v jazycích **VHDL, Verilog** (nepíše se postup, ale „jak je obvod zapojen“). Využití: prototypy procesorů, zpracování signálu, síťové karty
 - **Mikroprocesory a mikrořadiče** – logika řízená programem
 
 ## Kde se číslicová technika uplatní v IT
@@ -585,6 +627,7 @@ Klopné obvody: **bistabilní** (paměť 1 bitu), **monostabilní** (impulz dan�
 Linka plní lahve nápojem. **Optický snímač** zjistí, že pod plnicí hlavou stojí lahev, **PLC** zastaví dopravník (stykač motoru), otevře **elektromagnetický ventil** a podle **průtokoměru** odměří 0,5 l. Pak ventil zavře, **pneumatický válec** nasadí víčko a dopravník se rozjede. Obsluha na dotykovém **HMI panelu** vidí počet lahví, poruchy a může změnit objem. Data o výrobě jdou do **SCADA** a dál do **MES/ERP**, kde se plánuje výroba a objednává materiál. Jeden člověk tak dohlíží na linku, která naplní tisíce lahví za hodinu.
 
 ## Řízení – základní pojmy
+**Proces** = to, co řídíme (ohřev vody, plnění lahví, pohyb robota). **Řídicí systém** rozhoduje, **akční člen** provádí, **snímač** měří.
 - **Ovládání (otevřená smyčka)** – řídicí systém působí na proces, ale **nezná výsledek** (pračka podle času, semafor)
 - **Regulace (uzavřená smyčka)** – výsledek se měří a porovnává s požadovanou hodnotou → **zpětná vazba** (termostat, tempomat) – viz SPI 12
 - **Logické (binární) řízení** – zapnuto/vypnuto, sekvence kroků
@@ -610,11 +653,13 @@ Linka plní lahve nápojem. **Optický snímač** zjistí, že pod plnicí hlavo
 ![PLC Siemens SIMATIC S7-1200](img/spi/05-plc.jpg)
 : Vlevo je procesorová jednotka S7-1200 (CPU 1214C), vpravo jsou k ní připojené dva rozšiřující moduly. Pod výklopnými kryty nahoře a dole jsou svorkovnice pro napájení, vstupy a výstupy, nad nimi řady LED, které ukazují stav každého vstupu a výstupu. Dole je ethernetový port PROFINET pro programování a komunikaci.
 
-**Programovatelný logický automat** – průmyslový počítač odolný vůči prostředí (teplota, vibrace, rušení), navržený pro spolehlivý nepřetržitý provoz.
+**Programovatelný logický automat** – průmyslový počítač odolný vůči prostředí (teplota, vibrace, rušení), navržený pro spolehlivý nepřetržitý provoz. Montuje se na **DIN lištu** (normalizovaná kovová lišta) do rozvaděče vedle jističů a stykačů.
+
+> **Analogie:** PLC je „mozek“ stroje, snímače jsou jeho „smysly“ a akční členy „svaly“. Mozek nic nedělá sám – jen podle programu vyhodnocuje, co smysly hlásí, a posílá povely svalům.
 
 ### Části PLC
 - **CPU** s pamětí programu a dat
-- **Vstupní moduly** – digitální (24 V DC) a analogové (0–10 V, **4–20 mA**)
+- **Vstupní moduly** – digitální (24 V DC; zapnuto/vypnuto – tlačítka, koncové spínače) a analogové (0–10 V, **4–20 mA**; spojitá hodnota – teplota, tlak)
 - **Výstupní moduly** – reléové, tranzistorové, analogové – SPI 10
 - Napájecí zdroj (**24 V DC**), komunikační moduly, speciální moduly (čítače, polohování)
 - Provedení: **kompaktní** (vše v jednom) nebo **modulární** (na liště/sběrnici)
@@ -625,16 +670,18 @@ Linka plní lahve nápojem. **Optický snímač** zjistí, že pod plnicí hlavo
 2. **Vykonání programu** od začátku do konce
 3. **Zápis výstupů** z obrazu výstupů
 4. Diagnostika a komunikace → opakuje se (typicky jednotky až desítky ms)
-**Watchdog** hlídá, zda cyklus nepřekročil povolenou dobu.
+**Watchdog** („hlídací pes“) hlídá, zda cyklus nepřekročil povolenou dobu; když se program zasekne (např. nekonečná smyčka), PLC přejde do bezpečného stavu STOP a vypne výstupy.
+
+Proč obraz vstupů: během jednoho cyklu program pracuje s „fotkou“ vstupů z jeho začátku, takže se mu hodnoty uprostřed výpočtu nemění pod rukama.
 
 ### Programovací jazyky – norma IEC 61131-3
 | Jazyk | Typ | Popis |
 |---|---|---|
-| **LD (Ladder Diagram)** | grafický | **příčkový diagram** – kontakty a cívky jako reléové schéma |
+| **LD (Ladder Diagram)** | grafický | **příčkový diagram** – vypadá jako žebřík: vlevo a vpravo napájecí „sloupy“, mezi nimi příčky s kontakty (vstupy) a cívkami (výstupy) jako v reléovém schématu |
 | **FBD (Function Block Diagram)** | grafický | propojené funkční bloky (hradla, časovače) |
 | **ST (Structured Text)** | textový | podobný Pascalu (IF, FOR, CASE) – výpočty |
 | **IL (Instruction List)** | textový | jako assembler (zastaralý) |
-| **SFC (Sequential Function Chart)** | grafický | kroky a přechody – sekvenční řízení |
+| **SFC (Sequential Function Chart)** | grafický | kroky a přechody – sekvenční řízení (např. myčka: napustit → ohřát → mýt → vypustit) |
 
 Příklad v ST – samodržný obvod (start/stop motoru), tlačítko Stop je rozpínací (NC), v klidu tedy dává 1:
 ~~~pascal
@@ -650,7 +697,7 @@ Motor := (Start OR Motor) AND Stop;
 - Dříve se stejné řízení dělalo **reléovou logikou** – stovky relé a vodičů; změna funkce znamenala přepojování. U PLC se jen změní program.
 
 ### Samodržný obvod – vysvětlení
-Tlačítko **Start** motor zapne a výstup **Motor** se sám „drží“ (je ve výrazu znovu jako vstup), i když tlačítko pustíme. Tlačítko **Stop** (v praxi rozpínací kontakt kvůli bezpečnosti – přerušený vodič motor zastaví) cestu přeruší. Je to nejzákladnější úloha PLC, kterou komise často chce popsat v příčkovém diagramu.
+Zápis čte takto: motor poběží, když je stisknuto Start **nebo** už motor běží, **a zároveň** není stisknuto Stop. Tlačítko **Start** motor zapne a výstup **Motor** se sám „drží“ (je ve výrazu znovu jako vstup), i když tlačítko pustíme. Tlačítko **Stop** (v praxi rozpínací kontakt kvůli bezpečnosti – přerušený vodič motor zastaví) cestu přeruší. Je to nejzákladnější úloha PLC, kterou komise často chce popsat v příčkovém diagramu.
 
 ### Příklad programu – start/stop motoru s ochranou
 Na lince je tlačítko START, STOP a nouzové zastavení. Program v příčkovém diagramu (LD) obsahuje samodržný obvod motoru, do kterého je v sérii zapojen kontakt STOP, kontakt nadproudového relé a stav bezpečnostního obvodu. Motor tedy nepoběží, pokud je stisknutý STOP, motor je přetížený nebo je aktivní nouzové zastavení. Vizualizace na HMI ukazuje stav motoru, počet hodin provozu a poruchová hlášení.
@@ -667,26 +714,29 @@ Na lince je tlačítko START, STOP a nouzové zastavení. Program v příčkové
 | 1 | **Řídicí** | **PLC**, regulátory, DCS |
 | 0 | **Technologická (polní)** | snímače, akční členy |
 
-- **SCADA** (Supervisory Control And Data Acquisition) – dohled a sběr dat z rozsáhlých systémů (vodárny, energetika)
+- **SCADA** (*Supervisory Control And Data Acquisition*) – dohled a sběr dat z rozsáhlých systémů (vodárny, energetika); dispečer na velké obrazovce vidí schéma celého provozu, alarmy a grafy
+- **HMI** (*Human-Machine Interface*) – ovládací panel přímo u stroje
+- **MES** (*Manufacturing Execution System*) – sleduje zakázky ve výrobě, spotřebu materiálu a kvalitu
+- **ERP** (*Enterprise Resource Planning*) – podnikový systém pro objednávky, sklad, účetnictví a personalistiku
 - **DCS** (distribuovaný řídicí systém) – rozsáhlé spojité procesy (chemie, rafinerie)
 
 ## Průmyslová komunikace
-- **Unifikované signály**: **4–20 mA** (odolný proti rušení, 4 mA = 0 %, poznáme přerušení vodiče), 0–10 V
-- **Průmyslové sběrnice (fieldbus)**: **PROFIBUS**, **Modbus RTU** (RS-485), CAN/CANopen, AS-i; **IO-Link** není sběrnice, ale spojení bod–bod mezi masterem a jedním snímačem
+- **Unifikované signály** (dohodnuté rozsahy, takže snímač libovolného výrobce lze připojit k libovolnému PLC): **4–20 mA** (proud se po cestě neztrácí jako napětí, je odolný proti rušení; 4 mA = 0 %, 20 mA = 100 %, 0 mA znamená přerušený vodič), 0–10 V
+- **Průmyslové sběrnice (fieldbus)** – jeden kabel místo stovek vodičů, zařízení se rozlišují adresou: **PROFIBUS**, **Modbus RTU** (RS-485), CAN/CANopen, AS-i; **IO-Link** není sběrnice, ale spojení bod–bod mezi masterem a jedním snímačem
 - **Průmyslový Ethernet**: **PROFINET**, **EtherNet/IP**, EtherCAT, **Modbus TCP**
-- **OPC UA** – nezávislá komunikace mezi PLC, SCADA a IT systémy
-- Požadavek **reálného času** (deterministická odezva)
+- **OPC UA** – nezávislá komunikace mezi PLC, SCADA a IT systémy (společný „jazyk“ pro zařízení různých výrobců, se šifrováním)
+- Požadavek **reálného času** (deterministická odezva – zpráva dorazí vždy do zaručené doby, např. do 1 ms; běžný Ethernet to nezaručuje, proto existují průmyslové varianty)
 
 ## Bezpečnost strojů
-- **Bezpečnostní PLC**, **nouzové zastavení (E-STOP)** – rozpínací kontakt, červené tlačítko na žlutém poli
+- **Bezpečnostní PLC** (zdvojené procesory, které se navzájem kontrolují; při jakékoli chybě stroj bezpečně zastaví), **nouzové zastavení (E-STOP)** – rozpínací kontakt (přerušený kabel = zastavení), červené hřibové tlačítko na žlutém poli
 - Světelné závory, bezpečnostní zámky dveří, dvouruční ovládání
-- Normy: **ISO 13849** (úrovně PL), IEC 62061, směrnice o strojních zařízeních
+- Normy: **ISO 13849** (úrovně **PL** a–e – *Performance Level*, čím vyšší riziko úrazu, tím spolehlivější musí být bezpečnostní obvod), IEC 62061, směrnice o strojních zařízeních
 - **Kybernetická bezpečnost** průmyslu (IEC 62443) – oddělení OT a IT sítí
 
 ## Robotizace a trendy
-- **Průmyslové roboty** (KUKA, ABB, Fanuc), **koboty** (spolupracující roboti)
-- **Průmysl 4.0** – propojení výroby s IT, **IIoT** (SPI 11), digitální dvojče, prediktivní údržba, umělá inteligence
-- Strojové vidění, autonomní mobilní roboti (AGV/AMR) ve skladech
+- **Průmyslové roboty** (KUKA, ABB, Fanuc), **koboty** (spolupracující roboti – pracují vedle lidí bez ochranného plotu, při dotyku s člověkem se zastaví)
+- **Průmysl 4.0** – propojení výroby s IT, **IIoT** (průmyslový internet věcí, SPI 11), **digitální dvojče** (virtuální model stroje, na kterém se zkouší změny bez rizika), **prediktivní údržba** (z vibrací a teplot se předpoví porucha dřív, než nastane), umělá inteligence
+- Strojové vidění (kamera kontroluje výrobky), autonomní mobilní roboti (**AGV** jezdí po vyznačené trase, **AMR** si trasu najdou sami) ve skladech
 
 ## Historie automatizace
 - **18. století** – Wattův odstředivý regulátor otáček parního stroje – první široce rozšířená průmyslová zpětnovazební regulace (starší jsou např. plovákové regulátory starověku).
@@ -707,7 +757,7 @@ Na lince je tlačítko START, STOP a nouzové zastavení. Program v příčkové
 
 ## Automatizace a IT – kde se potkávají
 - PLC a HMI jsou **síťová zařízení** – mají IP adresu, komunikují přes **Profinet, Modbus TCP, OPC UA**.
-- Výrobní síť (**OT**) se odděluje od kancelářské (**IT**) pomocí VLAN a firewallu, protože útok na PLC může zastavit výrobu (známý případ **Stuxnet**).
+- Výrobní síť (**OT**) se odděluje od kancelářské (**IT**) pomocí VLAN a firewallu, protože útok na PLC může zastavit výrobu (známý případ **Stuxnet** – počítačový červ, který kolem roku 2010 přeprogramoval PLC íránských centrifug na obohacování uranu a nenápadně je ničil).
 - Data z výroby se ukládají do databází (MES, ERP), vyhodnocují v cloudu a zobrazují na dashboardech.
 
 ## Výhody a nevýhody automatizace
@@ -727,10 +777,12 @@ Na lince je tlačítko START, STOP a nouzové zastavení. Program v příčkové
 > **Shrnutí:** **Snímač (senzor)** převádí fyzikální veličinu (teplotu, polohu, tlak, světlo…) na **elektrický signál**, se kterým pracuje řídicí systém. Snímače dělíme podle měřené veličiny, principu, výstupu (**binární, analogový, digitální**) a podle toho, zda potřebují napájení. U výběru rozhoduje **rozsah, přesnost, citlivost, rychlost odezvy** a odolnost prostředí.
 
 ## Pojmy
+> **Analogie:** snímače jsou pro stroj tím, čím jsou pro člověka smysly. Oko (optický snímač) vidí, kůže (teplotní čidlo) cítí teplo, vnitřní ucho (akcelerometr) hlídá rovnováhu.
+
 - **Senzor (čidlo)** – citlivý prvek, který reaguje na veličinu
 - **Snímač** – senzor + obvody pro úpravu signálu
 - **Převodník (transmitter)** – převede signál na **unifikovaný** (4–20 mA, 0–10 V) nebo digitální
-- **Inteligentní snímač** – obsahuje mikrořadič, kalibraci, komunikaci (IO-Link, I²C)
+- **Inteligentní snímač** – obsahuje mikrořadič, kalibraci, komunikaci (IO-Link, I²C) a umí hlásit i vlastní poruchu nebo znečištění
 
 ### Jak snímač funguje – řetězec
 Fyzikální veličina (např. teplota) → **citlivý prvek** změní nějakou vlastnost (odpor, napětí, kapacitu) → **úprava signálu** (zesílení, filtrace) → **převod** na signál, kterému rozumí řídicí systém (24 V, 4–20 mA, číslo po sběrnici) → **PLC nebo mikrořadič** hodnotu vyhodnotí. Kvalita měření závisí na celém řetězci, ne jen na čidle.
@@ -745,11 +797,11 @@ Fyzikální veličina (např. teplota) → **citlivý prvek** změní nějakou v
 
 ## Parametry snímačů
 - **Rozsah** – minimální a maximální měřená hodnota
-- **Citlivost** – změna výstupu na jednotku vstupu
-- **Přesnost**, chyba měření, **linearita**, **rozlišení**, opakovatelnost
+- **Citlivost** – o kolik se změní výstup, když se měřená veličina změní o jednotku (např. LM35: 10 mV na 1 °C)
+- **Přesnost** (jak blízko je údaj skutečné hodnotě), chyba měření, **linearita** (výstup roste rovnoměrně se vstupem, graf je přímka), **rozlišení** (nejmenší změna, kterou snímač rozpozná), **opakovatelnost** (při stejném vstupu dává pokaždé stejný výsledek)
 - **Dynamika** – doba odezvy
-- **Hystereze** – rozdíl spínacích bodů při zvyšování a snižování
-- Odolnost – **krytí IP** (IP67), teplota, vibrace, EMC
+- **Hystereze** – rozdíl spínacích bodů při zvyšování a snižování (termostat zapne topení při 20 °C a vypne při 22 °C – díky tomu „necvaká“ neustále)
+- Odolnost – **krytí IP** (první číslice = ochrana proti prachu 0–6, druhá = proti vodě 0–8; IP67 = prachotěsný, vydrží krátké ponoření), teplota, vibrace, **EMC** (elektromagnetická kompatibilita – snímač neruší okolí a sám odolá rušení)
 
 ## Snímače polohy a přítomnosti
 ![Indukční snímač přiblížení](img/spi/06-indukcni.jpg)
@@ -758,14 +810,14 @@ Fyzikální veličina (např. teplota) → **citlivý prvek** změní nějakou v
 | Snímač | Princip | Detekuje | Poznámka |
 |---|---|---|---|
 | **Mechanický koncový spínač** | kontakt sepnut tlakem | cokoliv | jednoduchý, opotřebení |
-| **Indukční** | změna magnetického pole cívky (vířivé proudy) | **jen kovy** | dosah mm, velmi spolehlivý |
-| **Kapacitní** | změna kapacity | i nekovy – plast, dřevo, kapaliny | hladina, přes stěnu nádoby |
-| **Optický (fotoelektrický)** | přerušení / odraz světelného paprsku | téměř vše | jednocestný, reflexní, difuzní; dosah až desítky m |
+| **Indukční** | cívka vytváří střídavé magnetické pole; kov v jeho blízkosti v sobě vytvoří **vířivé proudy**, které pole utlumí, a snímač to pozná | **jen kovy** | dosah mm, velmi spolehlivý |
+| **Kapacitní** | snímač tvoří jednu „desku“ kondenzátoru; přiblížený předmět změní jeho kapacitu | i nekovy – plast, dřevo, kapaliny | hladina, přes stěnu nádoby |
+| **Optický (fotoelektrický)** | přerušení / odraz světelného paprsku | téměř vše | jednocestný (vysílač a přijímač proti sobě), reflexní (paprsek se vrací od odrazky), difuzní (odráží se přímo od předmětu); dosah až desítky m |
 | **Ultrazvukový** | doba letu zvuku | vzdálenost, hladina | nezávislý na barvě, průhlednosti |
-| **Magnetický (jazýčkový kontakt, Hallova sonda)** | magnetické pole | magnet | píst pneumatického válce, dveře |
-| **Laserový / ToF / LiDAR** | doba letu světla | vzdálenost | přesný, roboti, auta |
+| **Magnetický (jazýčkový kontakt, Hallova sonda)** | magnetické pole – jazýčky v skleněné trubičce se magnetem přitáhnou; **Hallova sonda** je polovodič, na kterém v magnetickém poli vznikne napětí | magnet | píst pneumatického válce, dveře |
+| **Laserový / ToF / LiDAR** | doba letu světla (*Time of Flight* – změří se, za jak dlouho se paprsek vrátí; LiDAR tak skenuje celé okolí) | vzdálenost | přesný, roboti, auta |
 
-Binární snímače mají výstup **PNP** (spíná +24 V – běžné v Evropě) nebo **NPN** (spíná k 0 V), NO/NC.
+Binární snímače mají výstup **PNP** (spíná +24 V – běžné v Evropě) nebo **NPN** (spíná k 0 V), **NO** (*normally open* – v klidu rozepnutý, při detekci sepne) / **NC** (*normally closed* – v klidu sepnutý, při detekci rozepne).
 
 ### Výběr snímače – příklad
 - Detekce **kovového** dílu na dopravníku → **indukční** snímač (levný, odolný proti prachu a oleji).
@@ -775,17 +827,18 @@ Binární snímače mají výstup **PNP** (spíná +24 V – běžné v Evropě)
 - Poloha pístu pneumatického válce → **magnetický** snímač na plášti válce.
 
 ## Snímače otáčení a posuvu
-- **Inkrementální enkodér** – generuje pulzy při otáčení (dva kanály A, B posunuté o 90° → i směr); po zapnutí nutné najetí do reference
+- **Enkodér** = snímač natočení nebo polohy.
+- **Inkrementální enkodér** – generuje pulzy při otáčení (např. 1 000 pulzů na otáčku; dva kanály A, B posunuté o čtvrt pulzu → podle toho, který přijde dřív, se pozná směr); po zapnutí neví, kde je, a musí najet do výchozí polohy (reference)
 - **Absolutní enkodér** – každé poloze odpovídá jedinečný kód (**Grayův kód**), polohu zná i po výpadku
-- **Resolver**, **lineární pravítka (magnetická, optická)**, potenciometr
-- **Tachodynamo**, Hallova sonda pro otáčky
+- **Resolver** (odolný snímač úhlu s cívkami, letectví a servomotory), **lineární pravítka (magnetická, optická)** pro přímý posuv, potenciometr (proměnný rezistor)
+- **Tachodynamo** (malý generátor, jehož napětí roste s otáčkami), Hallova sonda pro otáčky
 
 ## Snímače teploty
 | Snímač | Princip | Rozsah | Vlastnosti |
 |---|---|---|---|
 | **Odporový kovový (Pt100, Pt1000)** | odpor platiny roste s teplotou (100 Ω při 0 °C) | −200 až 850 °C | přesný, lineární, průmysl |
 | **Termistor NTC / PTC** | odpor polovodiče klesá (NTC) / roste (PTC) | −50 až 150 °C | levný, citlivý, nelineární; PTC jako ochrana |
-| **Termočlánek** | **termoelektrický jev** – napětí úměrné **rozdílu teplot** měřicího a srovnávacího spoje dvou kovů (typ K, J) – nutná kompenzace studeného konce | až 1800 °C | aktivní, vysoké teploty, malé napětí (µV/°C) |
+| **Termočlánek** | **termoelektrický jev** – na spoji dvou různých kovů vzniká napětí úměrné **rozdílu teplot** měřicího (horkého) a srovnávacího (studeného) konce (typ K, J); měřicí přístroj proto musí znát i teplotu studeného konce (kompenzace) | až 1800 °C | aktivní, vysoké teploty, malé napětí (µV/°C) |
 | **Polovodičový (integrovaný)** | PN přechod | −55 až 150 °C | analogový (LM35, 10 mV/°C) i digitální výstup (DS18B20) |
 | **Pyrometr / termokamera** | infračervené záření | bezdotykově | pohyblivé a horké předměty |
 
@@ -794,10 +847,10 @@ Pro monitorování serverovny se používají digitální snímače teploty a vl
 
 ## Snímače tlaku, síly a dalších veličin
 - **Tlak** – piezorezistivní, kapacitní, **piezoelektrické** (dynamický tlak), membránové
-- **Síla, hmotnost** – **tenzometr** (změna odporu při deformaci) v **Wheatstoneově můstku**, siloměrné čidlo (váhy)
-- **Průtok** – indukční (vodivé kapaliny), ultrazvukový, turbínkový, **Coriolisův** (hmotnostní)
+- **Síla, hmotnost** – **tenzometr** (tenký drátek nalepený na kov; při prohnutí se natáhne a změní odpor) zapojený ve **Wheatstoneově můstku** (zapojení čtyř odporů, které i nepatrnou změnu odporu převede na měřitelné napětí), siloměrné čidlo (váhy)
+- **Průtok** – indukční (vodivé kapaliny), ultrazvukový, turbínkový (lopatkové kolečko se točí proudem), **Coriolisův** (měří přímo hmotnost protékající látky podle kroucení rozkmitané trubice)
 - **Hladina** – plovák, kapacitní, ultrazvukový, radarový, hydrostatický
-- **Zrychlení a náklon** – **MEMS akcelerometr a gyroskop** (mobily, drony, airbagy)
+- **Zrychlení a náklon** – **MEMS akcelerometr a gyroskop** (*mikroelektromechanické systémy* – miniaturní pohyblivé struktury vyleptané přímo v křemíkovém čipu; mobily, drony, airbagy)
 - **Světlo** – fotorezistor, fotodioda, fototranzistor; **obrazové snímače CCD/CMOS**
 - **Vlhkost** – kapacitní (DHT22, SHT31), **plyny** (CO2, kouř), **proud** (Hallův, bočník)
 
@@ -830,13 +883,14 @@ Pro monitorování serverovny se používají digitální snímače teploty a vl
 
 ## Kalibrace a chyby měření
 - **Kalibrace** – porovnání snímače s přesným etalonem a nastavení korekce.
-- Chyby: **offset** (posun nuly), **chyba zesílení**, **nelinearita**, **hystereze**, **drift** (stárnutím a teplotou).
+- **Etalon** = přesné měřidlo nebo vzor, se kterým se ostatní porovnávají.
+- Chyby: **offset** (posun nuly – váha ukazuje 0,2 kg i prázdná), **chyba zesílení** (údaj je o určité procento vyšší či nižší), **nelinearita**, **hystereze**, **drift** (pomalá změna údaje stárnutím a teplotou).
 - Rušení se omezuje **stíněnými kabely**, oddělením od silových vodičů, filtrací a průměrováním v programu.
 
 ## Připojení k řídicímu systému
 - Binární: digitální vstup PLC (24 V), mikrořadič (3,3 / 5 V, často přes optočlen nebo dělič)
 - Analogový: **4–20 mA**, 0–10 V → **A/D převodník**
-- Digitální: **I²C, SPI, 1-Wire, UART**, IO-Link, průmyslové sběrnice
+- Digitální: **I²C, SPI, 1-Wire, UART** (sériové sběrnice mikrořadičů – SPI 9), IO-Link, průmyslové sběrnice
 - Úprava signálu: zesílení, filtrace, linearizace, kalibrace
 
 ## Snímače v IT a běžném životě
@@ -859,7 +913,9 @@ Pro monitorování serverovny se používají digitální snímače teploty a vl
 Na vodič, kterým prochází proud v **magnetickém poli**, působí **síla** – tím větší, čím silnější je pole a čím větší proud vodičem teče. Motor má:
 - **Stator** – nepohyblivá část (magnety nebo vinutí)
 - **Rotor** – otáčející se část
-- Vzájemné působení magnetických polí vytváří **točivý moment**
+- Vzájemné působení magnetických polí vytváří **točivý moment** (síla, která otáčí – čím větší moment, tím těžší zátěž motor roztočí; jako síla na klíči při povolování šroubu)
+
+> **Analogie:** dva magnety se přitahují opačnými póly. Motor neustále „uhýbá“ cílovému postavení – jakmile se rotor přiblíží k pólu, který ho přitahuje, přepne se proud a cíl se posune dál. Rotor ho honí stále dokola jako osel mrkev na tyči.
 
 Jak to funguje krok za krokem (DC motor): proud prochází cívkou rotoru, cívka se stane elektromagnetem a její póly jsou přitahovány a odpuzovány póly magnetů statoru – rotor se pootočí. Aby se točil dál, musí se ve správnou chvíli **přepnout směr proudu** v cívce (to dělá komutátor nebo elektronika). U střídavých motorů tuto práci obstarává samotný střídavý proud, který vytváří **točivé magnetické pole**, a rotor ho „následuje“.
 
@@ -870,20 +926,20 @@ Motor a generátor jsou ve skutečnosti stejný stroj: když motor roztočíme z
 - **Napájení a výkonový měnič** (frekvenční měnič, H-můstek, servozesilovač)
 - **Řídicí jednotka** (PLC, mikrořadič) a **zpětná vazba** (enkodér, proud)
 - **Mechanický převod** (převodovka, řemen, šroub)
-- **Ochrany** – jistič, motorová ochrana (tepelné relé), stykač
+- **Ochrany** – jistič, motorová ochrana (tepelné relé – vypne, když motor dlouho odebírá příliš velký proud), **stykač** (silové relé, které spíná motor; ovládá se malým proudem z PLC nebo tlačítek)
 
 ## Stejnosměrné motory (DC)
 - **Kartáčový (s komutátorem)** – kartáče a komutátor přepínají proud v rotoru
-  - otáčky ~ **napětí**, moment ~ **proud**, směr = polarita napětí
+  - otáčky rostou s **napětím**, moment s **proudem**, směr se změní přepólováním napětí
   - snadné řízení, ale **opotřebení kartáčů**, jiskření, údržba
-  - buzení: permanentní magnety, cizí, sériové (velký záběrný moment – startéry), derivační
-- **BLDC (bezkartáčový)** – magnety na rotoru, vinutí na statoru, komutaci provádí **elektronika** podle polohy (Hallovy sondy)
+  - **buzení** = způsob, jak vzniká magnetické pole statoru: permanentní magnety, cizí (samostatný zdroj), sériové (vinutí statoru v sérii s rotorem – velký záběrný moment, startéry aut), derivační (paralelně – stálé otáčky)
+- **BLDC** (*Brushless DC*, bezkartáčový) – magnety na rotoru, vinutí na statoru, komutaci (přepínání proudu v cívkách) provádí **elektronika** podle polohy rotoru zjištěné Hallovými sondami
   - vysoká účinnost, dlouhá životnost, malá údržba
   - ventilátory PC, disky, drony, elektrokola, e-auta
 
 ### Řízení DC motoru
-- **PWM** (pulzně šířková modulace) – rychlé spínání napájení, střída určuje průměrné napětí → otáčky
-- **H-můstek** – 4 spínače, umožní **změnu směru** a brzdění (L298N, DRV8833)
+- **PWM** (pulzně šířková modulace) – napájení se rychle zapíná a vypíná (tisíckrát za sekundu); **střída** (poměr doby zapnutí k celé periodě) určuje průměrné napětí → otáčky. Motor díky setrvačnosti jednotlivé pulzy „necítí“.
+- **H-můstek** – 4 spínače zapojené do tvaru písmene H s motorem uprostřed; sepnutím jedné úhlopříčky teče proud motorem jedním směrem, druhé úhlopříčky opačným → **změna směru** a brzdění (L298N, DRV8833). Nikdy se nesmí sepnout oba spínače na jedné straně – vznikl by zkrat.
 
 ### Příklad – řízení motoru robota z Arduina
 Mikrořadič nedokáže motor napájet přímo (výstup dá jen desítky mA). Mezi něj a motor se zapojí **driver s H-můstkem**. Mikrořadič posílá dva signály: směr a PWM. Při střídě 25 % jede robot pomalu, při 100 % plnou rychlostí; prohozením směru couvá. Motory napájí samostatná baterie, mikrořadič má jen společnou zem.
@@ -891,31 +947,32 @@ Mikrořadič nedokáže motor napájet přímo (výstup dá jen desítky mA). Me
 ## Střídavé motory
 ### Asynchronní (indukční) motor
 - **Nejrozšířenější průmyslový motor** – jednoduchý, levný, spolehlivý, bez údržby
-- Trojfázové vinutí statoru vytváří **točivé magnetické pole**, to v rotoru **indukuje proud** → rotor se otáčí
+- Trojfázové vinutí statoru vytváří **točivé magnetické pole** (tři cívky napájené třemi posunutými fázemi – pole „obíhá“ dokola, aniž se cokoli mechanicky točí), to v rotoru **indukuje proud** (jako v transformátoru) → rotor se stane magnetem a otáčí se za polem
+- Rotor nemá žádné přívody ani kartáče – proto je motor tak jednoduchý a odolný
 - Rotor se otáčí **pomaleji** než pole – **skluz** (asi 2–6 %) – proto „asynchronní“. Kdyby se točil stejně rychle, pole by vůči němu stálo, neindukoval by se proud a nevznikl by moment.
-- Rotor nakrátko (**klec**) nebo kroužkový
+- Rotor nakrátko (**klec** – hliníkové nebo měděné tyče spojené na koncích kruhy, vypadá jako veverčí kolo) nebo kroužkový (vinutí vyvedené přes kroužky, dnes vzácné)
 - **Otáčky pole** závisí na frekvenci a počtu pólů motoru → při 50 Hz: 3000, 1500, 1000 ot/min; motor se štítkem 1450 ot/min je tedy čtyřpólový se skluzem
 - Jednofázový asynchronní motor potřebuje rozběhové opatření, nejčastěji **kondenzátor** (pračky, čerpadla); malé ventilátory mají **stíněný pól**
-- Problém: velký **záběrný proud** (5–8× jmenovitý)
+- Problém: velký **záběrný proud** (5–8× jmenovitý) – při rozběhu rotor stojí a chová se jako zkratovaný transformátor; **jmenovitý** = hodnota při běžném provozu podle štítku
 
 ### Synchronní motor
 - Rotor s **permanentními magnety** nebo buzený, otáčí se **přesně synchronně** s polem
-- **PMSM** – motory elektromobilů, servomotory, vysoká účinnost
+- **PMSM** (*Permanent Magnet Synchronous Motor*) – motory elektromobilů, servomotory, vysoká účinnost; principem je podobný BLDC, jen je napájen plynulým sinusovým průběhem
 - Generátory v elektrárnách (alternátory)
 
 ## Krokový motor
 ![Krokový motor: postupné spínání cívek otáčí rotorem po krocích](img/spi/07-krokovy.gif)
 : Uprostřed je ozubený rotor, kolem něj cívky statoru očíslované 1–4 (1 nahoře, 2 vpravo, 3 dole, 4 vlevo). Vždy je napájená jen určitá cívka (zeleně zvýrazněná), ta přitáhne nejbližší zub rotoru a rotor se pootočí o jeden krok. Postupným přepínáním cívek se rotor otáčí; počet kroků určuje přesnou polohu bez snímače.
 
-- Otáčí se po **krocích** (např. 200 kroků = 1,8° na krok, mikrokrokování až 1/256)
+- Otáčí se po **krocích** (např. 200 kroků na otáčku = 1,8° na krok; **mikrokrokování** – driver napájí dvě cívky současně různým proudem, takže rotor zastaví i mezi kroky, až v 1/256 kroku – jemnější a tišší chod)
 - Řízení pulzy z **driveru** (A4988, TMC2209) – počet pulzů = úhel, frekvence = rychlost
-- Přesné polohování **bez zpětné vazby** (otevřená smyčka); riziko **ztráty kroku** při přetížení
+- Přesné polohování **bez zpětné vazby** (otevřená smyčka – řídicí systém nekontroluje, kde motor skutečně je, jen počítá vyslané kroky); riziko **ztráty kroku** při přetížení – motor nestihne krok udělat, řízení o tom neví a poloha je od té chvíle posunutá (u 3D tiskárny posunuté vrstvy)
 - Velký moment v klidu (přídržný moment), malý při vysokých otáčkách
 - Použití: **3D tiskárny, CNC**, plottery, tiskárny, ventily
 
 ## Servomotor
 - Motor + **snímač polohy (enkodér)** + regulátor → **uzavřená smyčka**
-- Přesné řízení **polohy, rychlosti a momentu**, dynamický, nezaostává
+- Přesné řízení **polohy, rychlosti a momentu**, dynamický (rychle zrychlí i zastaví), díky zpětné vazbě nezaostává – regulátor stále porovnává požadovanou a skutečnou polohu a chybu hned opraví
 - **Modelářské servo** – úhel 0–180° řízený pulzem 1–2 ms (perioda 20 ms)
 - **Průmyslové servopohony** – roboty, CNC, balicí stroje
 
@@ -928,11 +985,11 @@ Mikrořadič nedokáže motor napájet přímo (výstup dá jen desítky mA). Me
 | Způsob | Princip | Vlastnosti |
 |---|---|---|
 | **Přímé připojení** | stykač na síť | jednoduché, velký záběrný proud – malé motory |
-| **Hvězda–trojúhelník** | rozběh na nižší napětí | asi třetinový záběrný proud |
+| **Hvězda–trojúhelník** | vinutí se při rozběhu zapojí do hvězdy (na každé cívce je nižší napětí), po rozběhu se přepne do trojúhelníku (plné napětí) | asi třetinový záběrný proud |
 | **Softstartér** | plynulé zvyšování napětí (tyristory) | měkký rozběh, ne regulace otáček |
-| **Frekvenční měnič** | mění **frekvenci i napětí** (usměrňovač → DC meziobvod → střídač s IGBT a PWM) | **plynulá regulace otáček**, úspora energie, ochrany, brzdění |
+| **Frekvenční měnič** | mění **frekvenci i napětí** (usměrňovač → DC meziobvod s kondenzátory → střídač s IGBT a PWM, který vyrobí nový střídavý proud libovolné frekvence) | **plynulá regulace otáček** (otáčky asynchronního motoru jsou dané frekvencí), úspora energie, ochrany, brzdění |
 
-Reverzace trojfázového motoru – **prohozením dvou fází**.
+Reverzace (změna směru otáčení) trojfázového motoru – **prohozením dvou fází**; pole pak obíhá opačným směrem.
 
 ## Srovnání motorů
 | Motor | Řízení otáček | Přesnost polohy | Údržba | Použití |
@@ -961,7 +1018,7 @@ Reverzace trojfázového motoru – **prohozením dvou fází**.
 - **Současnost** – **frekvenční měniče** pro úsporu energie, BLDC v domácnosti a drony, synchronní motory v elektromobilech.
 
 ## Parametry motoru (štítek)
-Jmenovitý výkon (kW), napětí, proud, **otáčky**, **moment** (N·m), účinnost (třída **IE3/IE4**), účiník cos φ, krytí IP, zapojení Y/Δ. Výkon roste s momentem i otáčkami.
+Jmenovitý výkon (kW, mechanický výkon na hřídeli), napětí, proud, **otáčky**, **moment** (N·m), **účinnost** (kolik z odebrané elektřiny se změní na pohyb, zbytek je teplo; třída **IE3/IE4**), účiník cos φ, krytí IP, zapojení Y/Δ (hvězda/trojúhelník). Výkon roste s momentem i otáčkami – motor s převodovkou má na výstupu nižší otáčky, ale vyšší moment.
 
 ## Pohony v IT a v praxi
 - **PC**: ventilátory (BLDC řízené PWM signálem ze základní desky – 4pinový konektor), HDD (BLDC pro plotny, lineární „voice coil“ pro hlavičky), optické mechaniky (krokový motor posuvu).
@@ -973,7 +1030,7 @@ Jmenovitý výkon (kW), napětí, proud, **otáčky**, **moment** (N·m), účin
 - **Motorový jistič / nadproudové relé** – chrání motor před přetížením a zkratem.
 - **Ochrana proti výpadku fáze** – trojfázový motor běžící na dvě fáze se rychle přehřeje.
 - **Termistor nebo teplotní spínač ve vinutí** – vypne motor při přehřátí.
-- **Nouzové zastavení (STOP kategorie 0, 1)** a bezpečné vypnutí momentu (**STO**) u měničů.
+- **Nouzové zastavení (STOP kategorie 0** – okamžité odpojení energie, motor dobíhá volně; **kategorie 1** – nejprve řízené zabrzdění, pak odpojení) a bezpečné vypnutí momentu (**STO**, *Safe Torque Off* – měnič přestane motor napájet a ten nemůže vyvinout sílu) u měničů.
 - **Kryty a blokování** pohyblivých částí, aby obsluha nesáhla do běžícího stroje.
 
 ## Energetická účinnost
@@ -986,6 +1043,10 @@ Elektromotory spotřebují zhruba **dvě třetiny elektrické energie v průmysl
       body: `
 > **Shrnutí:** **Mikrořadič (MCU)** je jednočipový počítač – v jednom pouzdře obsahuje **procesor, paměť programu (Flash), RAM a periferie** (vstupy/výstupy, časovače, A/D převodník, komunikační rozhraní). Je určen pro **řízení zařízení** (vestavěné systémy): pračky, auta, IoT, hračky. Programuje se v **C/C++**, MicroPythonu nebo assembleru.
 
+> **Analogie:** mikroprocesor je jako motor auta – výkonný, ale sám nikam nedojede, potřebuje kola, nádrž a karoserii (paměť, disk, čipset). Mikrořadič je jako koloběžka – všechno v jednom kuse, slabší, ale levná, úsporná a hned připravená k jízdě.
+
+**Vestavěný (embedded) systém** = počítač zabudovaný do zařízení, který plní jednu konkrétní úlohu a uživatel ho často ani nevidí.
+
 ## Mikroprocesor vs. mikrořadič
 | | **Mikroprocesor (CPU)** | **Mikrořadič (MCU)** |
 |---|---|---|
@@ -994,36 +1055,38 @@ Elektromotory spotřebují zhruba **dvě třetiny elektrické energie v průmysl
 | Výkon | vysoký (GHz) | nízký až střední (MHz) |
 | Spotřeba | vysoká (W) | velmi nízká (mW, µA ve spánku) |
 | Cena | vyšší | nízká (desítky Kč) |
-| OS | plnohodnotný (Windows, Linux) | žádný nebo **RTOS** |
+| OS | plnohodnotný (Windows, Linux) | žádný nebo **RTOS** (*Real-Time OS* – malý operační systém, který zaručí reakci úloh v přesně daném čase, např. FreeRTOS) |
 | Použití | PC, servery | vestavěné (embedded) systémy |
 
 ### Kde mikrořadiče najdeme
 V běžné domácnosti jich jsou desítky až stovky: v pračce, mikrovlnce, dálkovém ovladači, klávesnici, myši, nabíječce, routeru, televizi, kotli, chytrých žárovkách. Moderní auto jich má **50 až 100**. Jsou tak všudypřítomné, protože jsou **levné, malé, úsporné** a jeden čip zvládne celé řízení zařízení.
 
 ## Architektura
-- **Harvardská** – oddělená paměť a sběrnice pro **program a data** → současný přístup, typické pro MCU (AVR, PIC)
+- **Architektura** popisuje, jak je procesor propojen s pamětí.
+- **Harvardská** – oddělená paměť a sběrnice pro **program a data** → procesor může současně číst instrukci i data, je rychlejší; typické pro MCU (AVR, PIC)
 - **Von Neumannova** – společná paměť pro program i data (klasické PC; ARM Cortex-M3/M4/M7 jsou modifikované harvardské, Cortex-M0/M0+ von Neumannovy)
-- **RISC** – malá sada jednoduchých instrukcí, většina za 1 takt (AVR, ARM, RISC-V)
-- **CISC** – složité instrukce (x86, 8051)
-- Šířka: **8bitové** (AVR, PIC, 8051), **16bitové** (MSP430), **32bitové** (ARM Cortex-M, ESP32, RISC-V)
+- **Instrukční sada** = seznam příkazů, kterým procesor rozumí (sečti, přesuň, skoč…).
+- **RISC** (*Reduced Instruction Set Computer*) – malá sada jednoduchých instrukcí, většina za 1 takt (AVR, ARM, RISC-V)
+- **CISC** (*Complex Instruction Set Computer*) – složité instrukce, jedna udělá více práce, ale trvá déle (x86, 8051)
+- Šířka (kolik bitů zpracuje najednou): **8bitové** (AVR, PIC, 8051), **16bitové** (MSP430), **32bitové** (ARM Cortex-M, ESP32, RISC-V)
 
 ## Vnitřní bloky mikrořadiče
 
 | Blok | Funkce |
 |---|---|
-| **CPU (jádro)** | ALU, registry, řadič, čítač instrukcí (PC), ukazatel zásobníku (SP) |
-| **Flash** | paměť programu (jednotky kB až MB), nevolatilní |
-| **SRAM** | proměnné, zásobník |
+| **CPU (jádro)** | **ALU** (počítá), registry (nejrychlejší malé paměti přímo v jádře), řadič (řídí provádění instrukcí), čítač instrukcí (PC – adresa další instrukce), ukazatel zásobníku (SP) |
+| **Flash** | paměť programu (jednotky kB až MB), nevolatilní (obsah zůstane i bez napájení) |
+| **SRAM** | proměnné, **zásobník** (paměť pro návratové adresy a lokální proměnné funkcí); po vypnutí se smaže |
 | **EEPROM** | trvalé uložení dat (nastavení) |
-| **Oscilátor a hodiny** | interní RC nebo externí **krystal**, PLL násobička |
-| **GPIO** | univerzální digitální vstupy/výstupy, pull-up rezistory |
+| **Oscilátor a hodiny** | „srdce“, které udává takt; interní RC (levný, méně přesný) nebo externí **krystal** (přesný), **PLL** násobička frekvence (z 8 MHz krystalu vyrobí např. 168 MHz) |
+| **GPIO** (*General Purpose Input/Output*) | univerzální digitální vstupy/výstupy, pull-up rezistory |
 | **Časovače / čítače** | měření času, **PWM**, počítání impulzů – SPI 9 |
 | **A/D převodník** | měření analogového napětí (10–12 bitů) |
 | D/A převodník, komparátor | analogový výstup, porovnání |
 | **Řadič přerušení** | reakce na události – SPI 9 |
 | **Watchdog** | reset při zaseknutí programu |
 | **Komunikace** | UART, SPI, I²C, CAN, USB, Ethernet, Wi-Fi/BT |
-| Napájení a reset | BOD (hlídání poklesu napětí), režimy spánku |
+| Napájení a reset | **BOD** (*Brown-Out Detection* – při poklesu napětí MCU raději resetuje, než by počítal nesmysly), režimy spánku |
 
 ### Co se děje po zapnutí
 1. Obvod **resetu** počká, až se ustálí napájení a oscilátor.
@@ -1042,11 +1105,11 @@ Program zůstává ve Flash i bez napájení, proto zařízení funguje hned po 
 ## Komunikační rozhraní
 | Rozhraní | Vodiče | Typ | Použití |
 |---|---|---|---|
-| **UART** | TX, RX (+ GND) | asynchronní, bod–bod | sériová linka do PC, GPS, moduly (přes převodník RS-232/RS-485) |
-| **SPI** | MOSI, MISO, SCK, CS | synchronní, master–slave, rychlé | displeje, SD karty, paměti |
+| **UART** | TX, RX (+ GND) | asynchronní (bez společných hodin, obě strany se dohodnou na rychlosti, např. 9600 b/s), bod–bod | sériová linka do PC, GPS, moduly (přes převodník RS-232/RS-485) |
+| **SPI** | MOSI, MISO, SCK, CS | synchronní (master posílá hodinový signál SCK), master–slave (řídicí a podřízené zařízení; CS vybere, se kterým se mluví), rychlé | displeje, SD karty, paměti |
 | **I²C** | SDA, SCL | synchronní, sběrnice s adresami | senzory, RTC, EEPROM, malé displeje |
 | **1-Wire** | 1 datový | sběrnice | teploměr DS18B20 |
-| **CAN** | CAN-H, CAN-L | diferenciální sběrnice | automobily, průmysl |
+| **CAN** | CAN-H, CAN-L | diferenciální sběrnice (informace je v rozdílu napětí dvou vodičů, rušení zasáhne oba stejně a vyruší se) | automobily, průmysl |
 | **USB** | D+, D− | – | připojení k PC |
 
 ## Rodiny mikrořadičů
@@ -1065,7 +1128,7 @@ Program zůstává ve Flash i bez napájení, proto zařízení funguje hned po 
 ## Programování a vývoj
 - Jazyky: **C/C++** (nejčastěji), assembler, **MicroPython**, Rust, vizuální (Scratch, Blockly)
 - Prostředí: **Arduino IDE**, PlatformIO (VS Code), STM32CubeIDE, MPLAB X
-- Nahrání programu: **programátor** (ISP, JTAG, **SWD**) nebo **bootloader** přes USB/UART
+- Nahrání programu: **programátor** (ISP, JTAG, **SWD** – ladicí a programovací rozhraní přímo do čipu) nebo **bootloader** (malý program trvale uložený v MCU, který po resetu umí přijmout nový program přes USB/UART – tak funguje Arduino)
 - Ladění: debugger (krokování, breakpointy), sériový výpis, logický analyzátor, osciloskop
 
 ### Struktura programu
@@ -1080,10 +1143,12 @@ void loop() {             // nekonečná smyčka
   delay(500);
 }
 ~~~
-Bez Arduina: funkce **main()** s inicializací a nekonečnou smyčkou **while(1)**, práce přímo s **registry** periferií.
+Program bliká LED na pinu 13: v **setup()** nastaví pin jako výstup, v **loop()** ho střídavě zapíná a vypíná po půl sekundě.
+
+Bez Arduina: funkce **main()** s inicializací a nekonečnou smyčkou **while(1)**, práce přímo s **registry** periferií (speciální paměťová místa, jejichž bity ovládají hardware – zapsáním 1 do určitého bitu se rozsvítí LED).
 
 ### Příklad projektu – meteostanice
-ESP32 čte každou minutu teplotu, vlhkost a tlak ze **snímače BME280 přes I²C**, výsledky zobrazí na malém **OLED displeji** a přes **Wi-Fi** je pošle protokolem MQTT na server, kde se kreslí grafy. Mezi měřeními mikrořadič přejde do **hlubokého spánku** a probudí ho časovač – na baterii tak vydrží měsíce.
+ESP32 čte každou minutu teplotu, vlhkost a tlak ze **snímače BME280 přes I²C**, výsledky zobrazí na malém **OLED displeji** a přes **Wi-Fi** je pošle protokolem **MQTT** (lehký protokol pro IoT, SPI 11) na server, kde se kreslí grafy. Mezi měřeními mikrořadič přejde do **hlubokého spánku** a probudí ho časovač – na baterii tak vydrží měsíce.
 
 ## Srovnání komunikačních rozhraní
 | Rozhraní | Vodiče | Rychlost | Počet zařízení | Typické použití |
@@ -1130,7 +1195,7 @@ Domácí spotřebiče, **automobily** (desítky MCU – ABS, motor, okna), **IoT
 - **Watchdog** – při zaseknutí programu mikrořadič sám restartuje.
 
 ## Bezpečnost firmwaru
-Připojená zařízení potřebují **zabezpečené aktualizace (OTA)** s podpisem firmwaru, **secure boot**, zákaz ladicího rozhraní ve výrobě a šifrování uložených klíčů – jinak je útočník může přeprogramovat nebo z nich vyčíst hesla k Wi-Fi.
+**Firmware** = program trvale uložený v zařízení. Připojená zařízení potřebují **zabezpečené aktualizace (OTA** – *Over The Air*, přes síť) s podpisem firmwaru, **secure boot** (čip spustí jen firmware podepsaný výrobcem), zákaz ladicího rozhraní ve výrobě a šifrování uložených klíčů – jinak je útočník může přeprogramovat nebo z nich vyčíst hesla k Wi-Fi.
 `
     },
     {
@@ -1145,7 +1210,9 @@ Připojená zařízení potřebují **zabezpečené aktualizace (OTA)** s podpis
 - A řídicí systém musí reagovat **okamžitě** na důležité události (nouzové tlačítko, příchozí data, pulz z enkodéru) – na to slouží přerušení.
 
 ## Časovače v PLC (IEC 61131-3)
-Každý časovač má vstup **IN**, přednastavený čas **PT**, výstup **Q** a uplynulý čas **ET**.
+Každý časovač má vstup **IN** (spouští ho), přednastavený čas **PT** (*Preset Time*, např. T#5s), výstup **Q** a uplynulý čas **ET** (*Elapsed Time*).
+
+> **Analogie:** TON je jako tlačítko na mikrovlnce, které je potřeba držet 3 sekundy, aby se něco stalo – pustí-li se dřív, nic se nestane. TOF je světlo na chodbě, které po vypnutí ještě chvíli svítí. TP je zvonek s pevnou délkou zvonění bez ohledu na to, jak dlouho se drží tlačítko.
 
 | Blok | Název | Chování |
 |---|---|---|
@@ -1163,10 +1230,10 @@ TP   ‾‾‾‾‾‾|__________________   (pulz 3 s)
 ~~~
 
 ### Použití
-- **TON** – rozběh dopravníku se zpožděním, filtrace zákmitů, hlídání doby
+- **TON** – rozběh dopravníku se zpožděním, filtrace zákmitů (signál se bere vážně, až když trvá určitou dobu), hlídání doby
 - **TOF** – doběh ventilátoru po vypnutí, světlo na schodišti
 - **TP** – impulz pro ovládání, zvonek, dávkování
-- Blikač – dva TON za sebou, systémové takty (clock memory)
+- Blikač – dva TON za sebou (první odměří dobu svitu, druhý dobu tmy a resetuje první), nebo systémové takty PLC (clock memory – bity, které se samy přepínají např. 1× za sekundu)
 
 ## Čítače v PLC
 | Blok | Funkce | Vstupy / výstupy |
@@ -1175,7 +1242,7 @@ TP   ‾‾‾‾‾‾|__________________   (pulz 3 s)
 | **CTD** | čítač dolů | CD, LD (načtení PV) → Q = 1 při CV ≤ 0 |
 | **CTUD** | obousměrný | CU, CD, R, LD → QU, QD |
 
-- Čítá **náběžné hrany** vstupu, **CV** = aktuální hodnota
+- Čítá **náběžné hrany** vstupu (okamžik změny z 0 na 1 – dlouhé držení se počítá jen jednou), **CV** (*Current Value*) = aktuální hodnota, **PV** (*Preset Value*) = cílová hodnota
 - Použití: počet výrobků v krabici, počet cyklů stroje, parkoviště (příjezd/odjezd)
 - **Rychlé čítače (HSC)** – hardwarové, pro kHz pulzy z enkodéru (běžný vstup by je v cyklu PLC nestihl)
 
@@ -1183,14 +1250,14 @@ TP   ‾‾‾‾‾‾|__________________   (pulz 3 s)
 Optický snímač dává pulz za každý výrobek. **CTU** s předvolbou PV = 12 je počítá; když dosáhne 12, výstup Q spustí **TP** s pulzem 2 s pro přesun krabice, a zároveň čítač vynuluje. Druhý čítač počítá plné krabice za směnu a zobrazuje je na HMI. Když snímač 10 s nezaznamená výrobek (hlídá **TON**), linka hlásí poruchu „chybí materiál“.
 
 ## Časovače a čítače v mikrořadiči
-Hardwarový **časovač/čítač** je registr, který se automaticky zvyšuje.
-- **Zdroj hodin**: interní takt přes **předděličku (prescaler)** → režim časovač; externí pin → režim čítač
+Hardwarový **časovač/čítač** je registr, který se automaticky zvyšuje – nezávisle na tom, co právě dělá program. Když počítá takty hodin, měří čas (časovač); když počítá impulzy z pinu, počítá události (čítač).
+- **Zdroj hodin**: interní takt přes **předděličku (prescaler** – „zpomalovač“, který propustí jen každý N-tý takt) → režim časovač; externí pin → režim čítač
 - **Přetečení (overflow)** – při dosažení maxima (8bit = 255, 16bit = 65 535) → nastaví příznak / vyvolá přerušení
-- **Režim CTC (Compare)** – porovnání s registrem → periodické přerušení s přesnou frekvencí
+- **Režim CTC** (*Clear Timer on Compare*) – když časovač dosáhne hodnoty v porovnávacím registru, vynuluje se a vyvolá přerušení → periodické přerušení s přesnou frekvencí
 - **PWM režim** – výstupní pin se přepíná podle porovnávacího registru (střída)
 - **Input capture** – zachytí hodnotu časovače při hraně vstupu → měření periody, frekvence
 - **Watchdog** – časovač, který resetuje MCU, pokud jej program včas „nenakrmí“
-- **RTC** – hodiny reálného času (32 768 Hz krystal)
+- **RTC** – hodiny reálného času (krystal 32 768 Hz = 2¹⁵, takže 15× dělením dvěma vznikne přesně 1 impulz za sekundu)
 
 ### Nastavení periody časovače
 Časovač počítá takty procesoru zpomalené **předděličkou** – např. procesor 16 MHz s předděličkou 64 posune časovač každé 4 µs, takže 1 ms odpovídá 250 tikům. Nastavením předděličky a porovnávací hodnoty se získá libovolná perioda přerušení. V Arduinu to za nás dělá funkce **millis()**, která běží na hardwarovém časovači.
@@ -1213,15 +1280,15 @@ Funkce **delay()** zastaví celý program – mikrořadič během čekání ned�
 ![Průběh obsluhy přerušení](img/spi/09-preruseni.png)
 : Diagram ukazuje tři zdroje přerušení (Interrupt Process – from three potential sources): **Hardware** – zařízení pošle žádost IRQ, **Processor** – výjimka nebo trap ve vlastním procesoru (např. dělení nulou), **Software** – program provede instrukci přerušení. Pak je postup vždy stejný: procesor zastaví aktuální vlákno (halts), uloží jeho stav (saves state), spustí obsluhu přerušení (interrupt handler) a nakonec se vrátí k přerušenému programu (resumes).
 
-**Přerušení** je signál, který zastaví běžný program, aby procesor obsloužil důležitou událost.
+**Přerušení** je signál, který zastaví běžný program, aby procesor obsloužil důležitou událost. **ISR** (*Interrupt Service Routine*, obsluha přerušení) je krátká funkce, která se pro danou událost spustí.
 
 ### Průběh obsluhy přerušení
 1. Vznik události → nastaví se **příznak (flag)**
 2. Procesor dokončí aktuální instrukci
 3. Uloží **návratovou adresu (PC)** a stav (registry) na **zásobník**
-4. Podle **vektoru přerušení** skočí na **ISR** (Interrupt Service Routine)
+4. Podle **vektoru přerušení** (tabulka v paměti, kde je pro každý zdroj přerušení uložena adresa jeho obsluhy) skočí na **ISR**
 5. Vykoná obsluhu, vynuluje příznak
-6. Obnoví stav a pokračuje v hlavním programu (instrukce RETI)
+6. Obnoví stav a pokračuje v hlavním programu (instrukce RETI – *return from interrupt*)
 
 ### Zdroje přerušení
 | Typ | Příklady |
@@ -1235,17 +1302,18 @@ Funkce **delay()** zastaví celý program – mikrořadič během čekání ned�
 
 ### Pojmy
 - **Maskování** – povolení/zakázání přerušení (globálně i jednotlivě)
-- **Priorita** a **vnořování** – důležitější přerušení může přerušit méně důležité (řadič **NVIC** u ARM)
-- **NMI** – nemaskovatelné přerušení (kritické chyby)
+- **Priorita** a **vnořování** – důležitější přerušení může přerušit méně důležité (řadič **NVIC** – *Nested Vectored Interrupt Controller* u ARM)
+- **NMI** (*Non-Maskable Interrupt*) – nemaskovatelné přerušení, které nelze zakázat (kritické chyby, výpadek napájení)
 - **Latence** – doba od události po začátek obsluhy
 - **Polling (dotazování)** – alternativa: program opakovaně kontroluje stav → plýtvá výkonem, pomalejší reakce
 
 ### Zásady psaní ISR
 - Co **nejkratší** – jen nastavit příznak / uložit data, zpracovat v hlavní smyčce
 - Bez **delay()**, výpisů a dlouhých výpočtů
-- Sdílené proměnné označit **volatile**
-- Pozor na **atomicitu** přístupu k vícebajtovým proměnným
+- Sdílené proměnné označit **volatile** – překladač je pak pokaždé skutečně čte z paměti; jinak by si hodnotu mohl „zapamatovat“ a změnu z ISR by hlavní program neviděl
+- Pozor na **atomicitu** přístupu k vícebajtovým proměnným – 8bitový procesor čte 16bitové číslo ve dvou krocích; když mezi nimi přijde přerušení a číslo změní, hlavní program přečte nesmysl. Řeší se krátkým zákazem přerušení během čtení.
 
+Ukázka: při stisku tlačítka na pinu 2 (sestupná hrana – FALLING, protože tlačítko s pull-up rezistorem stiskem přivede pin na 0) ISR jen nastaví příznak; vlastní zpracování proběhne v hlavní smyčce.
 ~~~cpp
 volatile bool stisk = false;
 void isr() { stisk = true; }
@@ -1261,6 +1329,7 @@ void loop() {
 Přirovnání: student píše úkol (hlavní program). Zazvoní telefon (přerušení) – založí si stránku (uloží stav), vyřídí hovor (obsluha) a pokračuje přesně tam, kde skončil. Bez přerušení by musel každou chvíli kontrolovat, jestli telefon nezvoní (polling).
 
 ## Přerušení v PLC
+- U Siemens se program dělí na **organizační bloky (OB)** – každý se spouští při jiné události.
 - **Cyklická přerušení** (Siemens OB30–38) – program běží v pevné periodě (regulace)
 - **Hardwarová (procesní) přerušení** (OB40) – reakce na hranu vstupu mimo cyklus
 - **Časová přerušení** (OB10) – v daný čas; **zpožděná** (OB20)
@@ -1308,6 +1377,17 @@ Přirovnání: student píše úkol (hlavní program). Zazvoní telefon (přeru�
 - Mezi řídicí a silovou částí proto stojí **zesilovací a spínací prvky** a často i **galvanické oddělení**, aby porucha nebo rušení v silové části nezničily řídicí elektroniku.
 - Typický řetězec: **mikrořadič → tranzistor → relé → stykač → motor 400 V**.
 
+> **Analogie:** Výstup mikrořadiče je jako prst, který zmáčkne vypínač. Prst sám dveře garáže nezvedne, ale zmáčkne tlačítko, které zapne silný motor. Budič (tranzistor, relé) je takové „tlačítko“ mezi slabým signálem a silnou zátěží.
+
+### Základní pojmy
+- **Akční člen** – zařízení, které podle příkazu něco fyzicky dělá: motor, ventil, topné těleso, žárovka, siréna.
+- **Budič (driver)** – obvod, který slabým signálem řídí velký proud nebo napětí.
+- **Galvanické oddělení** – řídicí a silová část nejsou spojeny vodičem, signál se přenáší světlem (optočlen), magneticky (transformátor, cívka relé) nebo mechanicky. Přepětí ze silové části se tak nedostane do řídicí elektroniky.
+- **Stykač** – velké relé pro spínání motorů a silových obvodů (desítky až stovky ampérů, třífázově).
+- **Optočlen** – v jednom pouzdře LED a fototranzistor; LED svítí, fototranzistor sepne, ale elektricky spolu nejsou propojené.
+- **Triak** – polovodičový spínač pro střídavý proud; vede v obou směrech a sám se vypne při průchodu proudu nulou.
+- **SSR (Solid State Relay, polovodičové relé)** – „relé bez pohyblivých částí“: optočlen + triak (nebo MOSFET), spíná tiše a bez opotřebení.
+
 ## Digitální výstupy PLC
 | Typ | Princip | Spínané napětí | Rychlost | Životnost | Použití |
 |---|---|---|---|---|---|
@@ -1316,8 +1396,9 @@ Přirovnání: student píše úkol (hlavní program). Zazvoní telefon (přeru�
 | **Triakový** | triak (polovodič) | **jen AC** | střední | neomezená | střídavé zátěže, topení |
 
 - Reléové výstupy jsou **galvanicky odděleny** kontaktem; tranzistorové **optočlenem**
+- Reléový výstup je vlastně „vypínač ovládaný programem“ – je mu jedno, jaké napětí spíná, proto je nejuniverzálnější. Mechanický kontakt se ale každým sepnutím trochu opálí, a proto se nehodí pro časté spínání.
 - Tranzistorové výstupy **PNP (sourcing)** – spínají +24 V k zátěži; **NPN (sinking)** – spínají zátěž k 0 V
-- Indukční zátěž (cívky) → **ochranná dioda**, varistor nebo RC člen proti napěťovým špičkám
+- Indukční zátěž (cívky) → **ochranná dioda**, varistor nebo RC člen proti napěťovým špičkám. Cívka se brání změně proudu – při rozepnutí vytvoří krátkou špičku o napětí i stovek voltů, která by zničila tranzistor nebo opalovala kontakty. Dioda tuto energii „nechá doběhnout“ v cívce.
 - Pro větší výkony výstup PLC spíná **stykač** nebo **polovodičové relé (SSR)**
 
 ### Jak vybrat typ výstupu – příklady
@@ -1327,7 +1408,10 @@ Přirovnání: student píše úkol (hlavní program). Zazvoní telefon (přeru�
 - Signálka 24 V DC, elektromagnetický ventil 24 V DC → **tranzistorový** výstup.
 
 ## Analogové výstupy PLC
+- Analogový výstup nedává jen 0/1, ale **plynulou hodnotu** – např. „otevři ventil na 37 %“.
 - Unifikované signály **0–10 V**, **4–20 mA** (proudová smyčka – odolná vůči rušení a délce vedení)
+- Proč **4** mA a ne 0: hodnota 0 mA znamená přerušený vodič nebo poruchu, takže systém pozná rozdíl mezi „minimem“ (4 mA) a „kabel je přerušený“ (0 mA). Proud je v celé smyčce stejný, takže odpor dlouhého vedení signál nezkreslí.
+- **D/A převodník** (digitálně-analogový) převádí číslo z programu na napětí nebo proud; rozlišení udává, na kolik kroků se rozsah dělí (12 bitů = 4096 kroků).
 - Rozlišení D/A převodníku typicky 12–16 bitů (hodnota v PLC např. 0–27 648 u Siemens)
 - Ovládání: **frekvenční měniče** (žádané otáčky), proporcionální ventily, regulační klapky, ukazatele
 
@@ -1338,7 +1422,8 @@ Přirovnání: student píše úkol (hlavní program). Zazvoní telefon (přeru�
   - **Push-pull** – aktivně tlačí do 1 i 0 (standard)
   - **Open-drain / open-collector** – umí jen stáhnout k 0, log. 1 dává **pull-up rezistor** (I²C, sdílené linky, jiné napětí)
   - Vysoká impedance (vstup) – třetí stav
-- LED: rezistor **R = (U − U_LED) / I** → (5 − 2) / 0,01 = **300 Ω** (volíme 330 Ω)
+- **Pull-up rezistor** je odpor připojený z linky na napájení – když nikdo linku nestahuje k zemi, drží ji v log. 1. Díky open-drain může na jedné lince být víc zařízení a žádné se nepoškodí, když jedno dává 0 a jiné 1.
+- LED: rezistor **R = (U − U_LED) / I** → (5 − 2) / 0,01 = **300 Ω** (volíme 330 Ω). Bez rezistoru by LED odebírala tolik proudu, kolik by pin dovolil, a zničila by sebe i výstup.
 
 ## Spínání větších zátěží z mikrořadiče
 | Budič | Zátěž | Poznámka |
@@ -1365,6 +1450,11 @@ Přirovnání: student píše úkol (hlavní program). Zazvoní telefon (přeru�
  GND ────┴─────────
 ~~~
 
+Význam schématu: Zátěž (např. motorek 12 V) je trvale připojena na +12 V. MOSFET funguje jako vypínač mezi zátěží a zemí. Když mikrořadič dá na **gate (G)** log. 1, MOSFET sepne a proud teče z +12 V přes zátěž, **drain (D)** a **source (S)** do země. Rezistor R omezuje proud do gate, dioda paralelně se zátěží zachytí napěťovou špičku při vypnutí. Mikrořadič i zdroj 12 V musí mít **společnou zem**. **Logic-level** MOSFET je takový, který plně sepne už při 3,3–5 V na gate.
+
+- **H-můstek** – čtyři spínače zapojené do písmene H kolem motoru; podle toho, která dvojice sepne, teče proud motorem jedním nebo druhým směrem → motor se točí dopředu nebo dozadu.
+- **Posuvný registr** – data se do něj pošlou po bitech po jednom vodiči a on je pak vystaví na 8 výstupů najednou; tak lze třemi piny ovládat desítky LED.
+
 ## PWM (pulzně šířková modulace)
 ![PWM se střídou 50 %, 75 % a 25 %](img/spi/10-pwm.png)
 : Tři obdélníkové signály se stejnou periodou, ale různou **střídou** (duty cycle). Nahoře 50 % – polovinu periody je signál zapnutý (on), polovinu vypnutý (off). Uprostřed 75 % – zapnuto tři čtvrtiny periody, LED by svítila jasněji, motor by se točil rychleji. Dole 25 % – zapnuto jen čtvrtinu periody. Průměrné napětí odpovídá střídě, např. 25 % z 5 V = 1,25 V.
@@ -1380,9 +1470,11 @@ analogWrite(9, 64);   // Arduino: PWM se střídou 64/255 ≈ 25 %
 
 Proč to funguje: LED bliká tak rychle, že oko vnímá jen průměrný jas; motor má setrvačnost, takže reaguje na průměrné napětí. Na tranzistoru, který jen spíná, vzniká málo tepla – proto je PWM **mnohem úspornější** než regulace odporem, kde se přebytečná energie mění v teplo.
 
+> **Analogie:** PWM je jako rychlé zapínání a vypínání vypínače světla. Kdyby to šlo stokrát za sekundu a světlo by bylo zapnuté jen čtvrtinu času, oko by vidělo tlumené světlo se čtvrtinovým jasem.
+
 ## Analogový výstup mikrořadiče
 - **D/A převodník** (ESP32, STM32) – skutečné napětí (rozlišení 8–12 bit)
-- **PWM + RC filtr (dolní propust)** – levná náhrada D/A
+- **PWM + RC filtr (dolní propust)** – levná náhrada D/A; rezistor a kondenzátor „vyhladí“ obdélníkový signál na téměř stálé napětí odpovídající střídě
 - Externí DAC přes I²C/SPI (MCP4725)
 
 ## Další typy výstupů
@@ -1410,7 +1502,7 @@ Proč to funguje: LED bliká tak rychle, že oko vnímá jen průměrný jas; mo
 - **Nulová (zhášecí) dioda** u cívek relé, ventilů a motorů
 - Pojistky, omezení proudu, ochrana proti zkratu (u tranzistorových výstupů PLC elektronická)
 - **Galvanické oddělení** (optočlen, relé) mezi řídicí a silovou částí
-- Pull-down rezistor na gate MOSFETu – definovaný stav po startu MCU
+- Pull-down rezistor na gate MOSFETu – definovaný stav po startu MCU (během startu je pin ve vysoké impedanci a „plave“ – bez rezistoru by zátěž mohla nahodile sepnout)
 
 ## Příklad – chytré ovládání zavlažování
 ESP32 podle vlhkosti půdy zapíná **čerpadlo 12 V** přes **logic-level MOSFET** (s nulovou diodou) a **ventil 230 V** přes **reléový modul** s optočlenem. Stav ukazuje **OLED displej** a RGB LED řízená **PWM**. Řídicí elektronika (3,3 V) je od síťové části oddělena relé, takže porucha ventilu nemůže zničit mikrořadič.
@@ -1431,6 +1523,15 @@ ESP32 podle vlhkosti půdy zapíná **čerpadlo 12 V** přes **logic-level MOSFE
       title: "IoT a IIOT",
       body: `
 > **Shrnutí:** **IoT (Internet of Things, internet věcí)** je síť fyzických zařízení se senzory a akčními členy, která komunikují přes internet a sbírají nebo vyměňují data. **IIoT (Industrial IoT)** je jeho průmyslová podoba – propojuje stroje, PLC a senzory s cloudem a analytikou (Průmysl 4.0). Klíčové jsou **úsporné bezdrátové technologie**, lehké protokoly (**MQTT**) a hlavně **bezpečnost**.
+
+> **Analogie:** IoT funguje jako nervová soustava: senzory jsou smysly, síť jsou nervy, cloud je mozek, který vyhodnocuje a rozhoduje, a akční členy jsou svaly, které příkaz vykonají.
+
+### Základní pojmy
+- **Senzor (čidlo)** – měří veličinu (teplotu, vlhkost, pohyb) a převádí ji na data.
+- **Akční člen** – podle příkazu něco provede (relé sepne topení, ventil se otevře).
+- **Brána (gateway)** – „tlumočník“ mezi místní sítí zařízení (Zigbee, Bluetooth, Modbus) a internetem; zprávy přeloží do jiného protokolu.
+- **Cloud** – servery poskytovatele na internetu, kam se data ukládají a kde běží aplikace.
+- **Průmysl 4.0** – čtvrtá průmyslová revoluce: stroje jsou propojené, sbírají data a výroba se podle nich sama optimalizuje.
 
 ## Architektura IoT – vrstvy
 | Vrstva | Úkol | Příklady |
@@ -1475,6 +1576,10 @@ ESP32 podle vlhkosti půdy zapíná **čerpadlo 12 V** přes **logic-level MOSFE
 
 **LPWAN** (Low Power Wide Area Network) – velký dosah a roky provozu z baterie za cenu malého objemu dat.
 
+- **Mesh (síť typu oka)** – zařízení si předávají zprávy navzájem, takže síť sahá dál, než by dosáhlo jedno rádio, a výpadek jednoho uzlu nevadí – zpráva najde jinou cestu.
+- **Matter** – společný standard Apple, Google, Amazon a dalších, aby zařízení různých výrobců fungovala spolu bez ohledu na aplikaci.
+- **NB-IoT / LTE-M** – využívají běžnou mobilní síť operátora, zařízení má SIM kartu; není potřeba stavět vlastní bránu.
+
 ### Jak vybrat technologii
 - Senzor na baterii, posílá pár bajtů za hodinu, je daleko (pole, vodoměr ve sklepě) → **LoRaWAN** nebo **NB-IoT**.
 - Zařízení v bytě napájené ze sítě, potřebuje přenášet video → **Wi-Fi**.
@@ -1501,7 +1606,15 @@ Platí kompromis: **čím větší dosah a menší spotřeba, tím méně dat**.
 - **Broker** přijímá zprávy a rozesílá je odběratelům; odesílatel a příjemce se neznají
 - **Topic** – hierarchie oddělená lomítkem, zástupné znaky **+** (jedna úroveň) a **#** (vše pod)
 - **QoS 0** – nejvýše jednou, **QoS 1** – alespoň jednou, **QoS 2** – právě jednou
-- **Retained** zpráva, **Last Will** (oznámení výpadku zařízení)
+- **Retained** zpráva – broker si pamatuje poslední hodnotu tématu a pošle ji každému novému odběrateli hned po přihlášení (aplikace tak hned vidí aktuální teplotu, nemusí čekat na další měření)
+- **Last Will** (poslední vůle) – zpráva, kterou zařízení předem uloží na brokeru; když se nečekaně odpojí (výpadek proudu, Wi-Fi), broker ji sám rozešle, např. „zařízení offline“
+
+> **Analogie:** MQTT broker funguje jako nástěnka nebo časopisecké předplatné. Senzor „vyvěsí“ zprávu pod určitým nadpisem (topic) a kdo si daný nadpis „předplatil“, dostane ji. Senzor nemusí vědět, kdo zprávu čte, a čtenáři nemusí znát senzor.
+
+- **QoS (Quality of Service)** volí kompromis mezi spolehlivostí a režií: QoS 0 se hodí pro časté měření (jedna ztracená hodnota nevadí), QoS 1–2 pro příkazy a alarmy.
+- Příklad topicu: \`dum/obyvak/teplota\`; odběr \`dum/+/teplota\` dostane teploty ze všech místností, \`dum/#\` úplně vše z domu.
+- **REST/HTTP** proti MQTT: u HTTP se klient musí sám ptát („je něco nového?“), u MQTT mu broker zprávu pošle sám, jakmile vznikne – šetří to přenos i baterii.
+- **OPC UA** – průmyslový standard, který kromě hodnoty přenáší i její význam (jednotku, popis, strukturu stroje) a má zabudované šifrování a ověřování.
 
 ### Edge, fog a cloud
 - **Edge (okraj)** – data se zpracovávají přímo v zařízení nebo bráně u senzoru; rychlá reakce, funguje i bez internetu, šetří přenos.
@@ -1524,11 +1637,13 @@ Platí kompromis: **čím větší dosah a menší spotřeba, tím méně dat**.
 | Bezpečnost | soukromí uživatele | kritická infrastruktura |
 
 ## IIoT a Průmysl 4.0
-- Propojení **OT** (provozní technologie – PLC, SCADA) a **IT**
+- Propojení **OT** (provozní technologie – PLC, SCADA) a **IT** (kancelářské systémy, databáze, ERP). Dříve byly tyto světy oddělené; dnes data ze strojů putují do plánování výroby a zpět.
+- **SCADA** – nadřazený systém pro sledování a ovládání technologie z velína (vizualizace, alarmy, historie)
 - **Prediktivní údržba** – analýza vibrací a teploty předpoví poruchu dříve, než nastane
-- **Digitální dvojče** – virtuální model stroje nebo linky v reálném čase
+- **Digitální dvojče** – virtuální model stroje nebo linky v reálném čase; na něm lze vyzkoušet změnu nastavení nebo simulovat poruchu dřív, než se sáhne na skutečný stroj
 - **Big data, AI, strojové učení** – optimalizace výroby
-- **Monitorování energií**, sledování výroby (OEE), sledovatelnost výrobků
+- **Monitorování energií**, sledování výroby (**OEE** – celková efektivita zařízení: kolik času stroj skutečně vyráběl, jak rychle a kolik bylo dobrých kusů), sledovatelnost výrobků
+- Příklad prediktivní údržby: senzor vibrací na ložisku čerpadla posílá data; když se začne měnit „otisk“ vibrací, systém naplánuje výměnu ložiska na víkend, místo aby čerpadlo nečekaně selhalo uprostřed výroby.
 - Průmyslové brány převádějí Modbus/PROFINET na MQTT/OPC UA do cloudu
 
 ## Příklady využití
@@ -1558,13 +1673,15 @@ Platí kompromis: **čím větší dosah a menší spotřeba, tím méně dat**.
 
 ## Bezpečnost IoT
 - **Rizika**: výchozí hesla, neaktualizovaný firmware, nešifrovaná komunikace, zneužití zařízení do **botnetů** (Mirai → DDoS)
+  - **Botnet** – síť napadených zařízení, která útočník ovládá na dálku. Malware **Mirai** (2016) zkoušel výchozí hesla typu admin/admin na kamerách a routerech a statisíce z nich pak najednou zahltily servery (**DDoS** – distribuované odepření služby), takže na čas nefungovaly velké weby.
+  - IoT zařízení jsou zranitelná, protože bývají levná, výrobce je dlouho neaktualizuje, běží nepřetržitě a uživatel na ně „zapomene“.
 - **Opatření**:
   - změna výchozích hesel, unikátní přihlašovací údaje zařízení
   - **šifrování (TLS)**, certifikáty, autentizace na brokeru
   - **aktualizace firmwaru (OTA)**, secure boot
   - **segmentace sítě** – IoT do samostatné VLAN, oddělení OT a IT
   - minimalizace otevřených portů a služeb
-- Legislativa: **Cyber Resilience Act (EU)**, NIS2, norma **IEC 62443** pro průmysl
+- Legislativa: **Cyber Resilience Act (EU)** – výrobci musí dodávat bezpečnostní aktualizace a nesmí prodávat zařízení se známými zranitelnostmi; **NIS2** – povinnosti kybernetické bezpečnosti pro důležité firmy a instituce; norma **IEC 62443** pro průmysl
 - **Soukromí** – IoT sbírá osobní data (GDPR)
 
 ## Síťové aspekty IoT
@@ -1612,6 +1729,7 @@ Platí kompromis: **čím větší dosah a menší spotřeba, tím méně dat**.
 - **Akční člen** – „ruka“: zásah fyzicky provede (ventil, stykač topení, motor, frekvenční měnič).
 - **Regulovaná soustava** – řízený objekt nebo proces (místnost, nádrž, motor, auto).
 - **Snímač (měřicí člen)** – „oko“: měří regulovanou veličinu (teploměr Pt100, tlakoměr, enkodér).
+- **Porucha** – vnější vliv, který regulovanou veličinu mění bez přání regulátoru (otevřené okno, mráz venku, auto vjede do kopce). Právě kvůli poruchám je potřeba zpětná vazba – ovládání bez měření by je nepoznalo.
 
 ### Zpětná vazba
 - **Záporná zpětná vazba** – naměřená hodnota se od žádané **odečítá**. Když je teplo moc, regulátor ubere, když málo, přidá → systém se **uklidňuje**. Na ní je založena každá regulace.
@@ -1656,14 +1774,15 @@ Spojitý regulátor mění akční veličinu **plynule** (ventil otevře na 37 %
 | **PD** | polohování, kde je potřeba rychlost |
 | **PID** | náročné soustavy – motory, drony, procesní regulace |
 
-### PID v programu (diskrétní)
-~~~cpp
-e = w - y;
-integral += e * dt;
-derivace = (e - e_minule) / dt;
-u = Kp * e + Ki * integral + Kd * derivace;
-e_minule = e;
-~~~
+### Jak PID pracuje v PLC nebo mikrořadiči
+Číslicový regulátor nepočítá spojitě, ale v **pravidelných krocích** (např. každých 100 ms). V každém kroku:
+1. Změří regulovanou veličinu a spočítá odchylku (žádaná − skutečná).
+2. **P** část vezme odchylku a vynásobí ji svou konstantou.
+3. **I** část přičte aktuální odchylku k dosavadnímu „součtu chyb“ a ten vynásobí svou konstantou.
+4. **D** část porovná odchylku s tou z minulého kroku – jak rychle se mění.
+5. Všechny tři části sečte, výsledek omezí na rozsah akčního členu (0–100 %) a pošle ho ven (např. jako PWM nebo 4–20 mA).
+
+V PLC se PID nepíše ručně – používá se hotový **funkční blok** (Siemens PID_Compact), kterému se zadá žádaná hodnota, vstup ze snímače a konstanty.
 
 ### Jak složky PID fungují – příklad tempomatu
 - **P**: auto jede 80 km/h, požadováno 90 km/h → odchylka 10 km/h → přidá plyn úměrně odchylce. Čím blíž cíli, tím méně přidává – do kopce ale nikdy úplně nedojede (zůstane např. 88 km/h = trvalá odchylka).
@@ -1678,21 +1797,9 @@ e_minule = e;
 - **Trvalá regulační odchylka** – rozdíl, který zůstane po ustálení
 - **Počet kmitů** – kolikrát veličina přejde přes žádanou hodnotu, než se uklidní
 
-~~~text
-  y │      překmit
-    │     ╭─╮
-  w ┼ ─ ─╱─ ╰─╮─╭── ─ ─ ─  ustálení
-    │   ╱      ╰╯
-    │  ╱
-    │_╱______________________ t
-~~~
+![Přechodový děj regulace po změně žádané hodnoty](img/spi/12-prechod.svg)
+: Termostat se v čase 0 přenastaví z 20 na 22 °C. Modrá křivka je skutečná teplota: nejdřív roste (**doba náběhu** končí, když poprvé dosáhne 22 °C), pak žádanou hodnotu „přestřelí“ (**překmit**), několikrát se zhoupne kolem ní a nakonec zůstane v zeleném pásmu tolerance – tím končí **doba regulace**. Teplota se ustálila přesně na 22 °C, takže **trvalá odchylka** tu není.
 
-### Popis přechodového děje slovy
-Při skokové změně žádané hodnoty (např. termostat z 20 na 22 °C) sledujeme:
-- **Dobu náběhu** – jak rychle se regulovaná veličina dostane k nové hodnotě.
-- **Překmit** – o kolik ji přechází (místnost se přetopí na 23 °C).
-- **Dobu ustálení** – za jak dlouho se uklidní v toleranci kolem žádané hodnoty.
-- **Trvalou regulační odchylku** – zda nakonec zůstane rozdíl (typické pro samotný P regulátor).
 Dobrý regulátor je **rychlý, s malým nebo žádným překmitem a bez trvalé odchylky** – tyto požadavky jdou často proti sobě a nastavení je kompromis.
 
 ## Stabilita
@@ -1704,6 +1811,9 @@ Dobrý regulátor je **rychlý, s malým nebo žádným překmitem a bez trvalé
 | **Stabilní, tlumené kmity** | jednou dvakrát překmitne, kmity rychle **zanikají** – v praxi nejčastější kompromis | voda je chvíli moc teplá, pak trochu studená, pak správná |
 | **Na mezi stability** | kmitá **pořád stejně** (netlumené kmity stálé amplitudy) | voda je pořád střídavě horká a studená |
 | **Nestabilní** | kmity nebo výstup se **zvětšují** nade všechny meze | točím čím dál prudčeji, výkyvy jsou stále větší |
+
+![Čtyři typy chování regulačního obvodu](img/spi/12-stabilita.svg)
+: Odezva na stejnou změnu žádané hodnoty (červená čára) u čtyř různě nastavených regulátorů. Nahoře dva stabilní případy – vlevo pomalý bez překmitu, vpravo rychlejší s tlumenými kmity. Dole vlevo kmity, které nezanikají (mez stability), vpravo kmity, které rostou (nestabilní). Čím prudčeji regulátor zasahuje (větší zesílení), tím víc se chování posouvá zleva nahoře ke spodnímu pravému obrázku.
 
 - Příčiny nestability: **příliš velké zesílení** (regulátor zasahuje moc prudce), velké **dopravní zpoždění** (regulátor reaguje na starou informaci), příliš silná I složka
 - Stabilitu lze ověřit zkouškou – změnou žádané hodnoty nebo vyvolanou poruchou – a sledováním průběhu; prakticky se regulátor nastavuje s **rezervou**, aby kmitání nehrozilo ani při změně podmínek.
@@ -1766,6 +1876,8 @@ Seřídit regulátor znamená najít vhodné konstanty K_P, K_I, K_D pro konkré
       body: `
 > **Shrnutí:** **Počítač** je zařízení, které podle **programu** zpracovává **data**: přijímá vstupy, provádí výpočty a vrací výstupy. Většina dnešních počítačů vychází z **von Neumannovy architektury** – procesor, operační paměť, vstupní a výstupní zařízení propojené **sběrnicemi**, program i data ve stejné paměti. Data jsou uložena ve **dvojkové soustavě** (bity, bajty).
 
+> **Analogie:** Počítač funguje jako kuchař v kuchyni. **Procesor** je kuchař, **program** je recept, **data** jsou suroviny, **operační paměť** je pracovní linka (rychle po ruce, ale omezená a po skončení se uklidí), **disk** je spíž (velká, trvalá, ale dál) a **sběrnice** jsou cesty, kterými se suroviny nosí.
+
 ## Historie – generace počítačů
 | Generace | Období | Technologie | Příklad |
 |---|---|---|---|
@@ -1775,6 +1887,9 @@ Seřídit regulátor znamená najít vhodné konstanty K_P, K_I, K_D pro konkré
 | 3. | 1965–1980 | **integrované obvody** | IBM System/360 |
 | 4. | od 1971 | **mikroprocesory** (VLSI) | Intel 4004, IBM PC (1981) |
 | 5. | současnost | paralelismus, AI, mobilní zařízení | vícejádrové CPU, GPU |
+
+- Každá generace přinesla **menší, rychlejší, levnější a spolehlivější** spínací prvek: relé (mechanický kontakt) → elektronka (žhavená, velká, často se pálila) → tranzistor → mnoho tranzistorů na jednom čipu (integrovaný obvod) → celý procesor na jednom čipu (mikroprocesor).
+- ENIAC (1946) vážil asi 27 tun, měl přes 17 000 elektronek a spotřebu kolem 150 kW; dnešní mobil je milionkrát výkonnější.
 
 ## Von Neumannova architektura (1945)
 ![Von Neumannova architektura](img/spi/13-vonneumann.svg)
@@ -1791,23 +1906,26 @@ Seřídit regulátor znamená najít vhodné konstanty K_P, K_I, K_D pro konkré
 ~~~
 
 ### Principy
+- **Řadič (CU)** – „dirigent“: čte instrukce, dekóduje je a řídí ostatní části, co a kdy mají dělat.
+- **ALU (aritmeticko-logická jednotka)** – „kalkulačka“: sčítá, odečítá, porovnává, provádí logické operace AND/OR.
+- **Registry** – několik nejrychlejších paměťových míst přímo v procesoru, kde jsou právě zpracovávaná čísla.
 - Počítač se skládá z **řadiče, ALU, paměti, vstupních a výstupních zařízení**
 - **Program a data** jsou ve **společné paměti** → program lze měnit bez přestavby stroje
 - Instrukce se vykonávají **postupně (sekvenčně)**, jedna po druhé
 - Paměť je rozdělena na **buňky s adresami**
 - Práce ve **dvojkové soustavě**
-- Nevýhoda: **von Neumannovo úzké hrdlo** – program a data sdílejí jednu sběrnici
+- Nevýhoda: **von Neumannovo úzké hrdlo** – program a data sdílejí jednu sběrnici. Procesor je mnohem rychlejší než paměť a často čeká, až mu data „dojdou“ – jako rychlý kuchař, kterému suroviny nosí jediný pomocník po úzké chodbě. Řeší se to rychlou mezipamětí **cache**.
 
 ### Harvardská architektura
 - **Oddělená paměť** a sběrnice pro **program a data** → současný přístup, rychlejší
 - Mikrořadiče (AVR, PIC), DSP; moderní CPU ji používají uvnitř (**oddělená cache L1 pro instrukce a data**)
 
 ### Jak počítač vykonává program – instrukční cyklus
-1. **Načtení (fetch)** – řadič podle čítače instrukcí přečte z paměti další instrukci.
+1. **Načtení (fetch)** – řadič podle **čítače instrukcí** (registr, který ukazuje adresu další instrukce, „záložka v receptu“) přečte z paměti další instrukci.
 2. **Dekódování (decode)** – řadič zjistí, co má instrukce udělat a s jakými daty.
 3. **Vykonání (execute)** – ALU provede operaci (sečte, porovná…), případně se načtou nebo zapíšou data do paměti.
 4. **Uložení výsledku** a posun čítače instrukcí na další instrukci (nebo skok).
-Tento cyklus se opakuje miliardykrát za sekundu. Moderní procesory zpracovávají více instrukcí najednou v různých fázích (**pipeline**) a na více jádrech.
+Tento cyklus se opakuje miliardykrát za sekundu. Moderní procesory zpracovávají více instrukcí najednou v různých fázích (**pipeline** – jako výrobní linka, kde se zároveň jedna instrukce načítá, druhá dekóduje a třetí vykonává) a na více jádrech.
 
 ## Hlavní části počítače
 | Část | Funkce | Kde ve skříni |
@@ -1825,6 +1943,8 @@ Uživatel klikne myší (vstupní zařízení → přerušení). Operační syst
 
 ## Sběrnice
 **Sběrnice** = soustava vodičů pro přenos informací mezi částmi počítače.
+
+> **Analogie:** Při čtení z paměti procesor po **adresové** sběrnici řekne „číslo domu“ (adresu), po **řídicí** sběrnici „chci číst“ a paměť pošle obsah po **datové** sběrnici zpět. Šířka adresové sběrnice určuje, kolik „domů“ lze očíslovat.
 | Sběrnice | Směr | Co přenáší |
 |---|---|---|
 | **Datová** | obousměrná | data a instrukce; šířka 8/16/32/64 bitů |
@@ -1832,7 +1952,7 @@ Uživatel klikne myší (vstupní zařízení → přerušení). Operační syst
 | **Řídicí** | obousměrná | řídicí signály – čtení/zápis, hodiny, přerušení, reset |
 
 - **Paralelní** sběrnice (PCI, PATA) – více vodičů najednou, problém s přeslechy a synchronizací při vysokých frekvencích
-- **Sériové** sběrnice (PCIe, SATA, USB) – data po jednom páru, ale velmi vysokou frekvencí → dnes převládají
+- **Sériové** sběrnice (PCIe, SATA, USB) – data po jednom páru, ale velmi vysokou frekvencí → dnes převládají. U paralelní sběrnice při vysoké frekvenci nedorazí bity po různých vodičích přesně současně a vodiče se navzájem ruší; sériový přenos tento problém nemá.
 - Parametry: **šířka** (bity), **frekvence** (MHz), **propustnost** (GB/s)
 
 ## Reprezentace dat
@@ -1840,7 +1960,9 @@ Uživatel klikne myší (vstupní zařízení → přerušení). Operační syst
 - Předpony: **kB = 1000 B** (SI) × **KiB = 1024 B** (binární); výrobci disků používají SI → „chybějící“ kapacita
 - Soustavy: **dvojková**, **šestnáctková** (1 hexa číslice = 4 bity), desítková
 - Znaky: **ASCII** (7 bit), **Unicode / UTF-8** (1–4 bajty, čeština)
-- Celá čísla – **doplňkový kód** pro záporná; reálná čísla – **plovoucí řádová čárka** (IEEE 754)
+- Celá čísla – **doplňkový kód** pro záporná (nejvyšší bit určuje znaménko, díky tomu procesor odčítá stejnou sčítačkou); reálná čísla – **plovoucí řádová čárka** (IEEE 754 – číslo se ukládá jako mantisa a exponent, podobně jako vědecký zápis 1,5 · 10³)
+- Proč **dvojková** soustava: elektronika snadno a spolehlivě rozliší jen dva stavy – je napětí / není napětí. Rozlišovat deset úrovní by bylo citlivé na rušení.
+- Proč **šestnáctková**: dlouhá dvojková čísla jsou nepřehledná; jedna hexa číslice zastoupí přesně 4 bity, takže bajt se zapíše dvěma znaky (11111111 = FF). Používá se u adres paměti, barev (#FF0000) nebo MAC adres.
 
 | Desítkově | Dvojkově | Hexa |
 |---|---|---|
@@ -1853,6 +1975,9 @@ Uživatel klikne myší (vstupní zařízení → přerušení). Operační syst
 - **Operační systém** – správa HW, procesů, paměti, souborů (Windows, Linux, macOS, Android)
 - **Aplikační software**, ovladače (drivers)
 - Úrovně jazyků: **strojový kód** → assembler → vyšší jazyky (C, Python) – překladač / interpret
+  - **Strojový kód** – jedničky a nuly, kterým procesor přímo rozumí.
+  - **Assembler** – strojové instrukce zapsané zkratkami (MOV, ADD), každý příkaz = jedna instrukce.
+  - **Překladač (kompilátor)** převede celý program předem na strojový kód (C, C++); **interpret** čte a vykonává program řádek po řádku za běhu (Python, JavaScript).
 
 ## Von Neumann × Harvard – srovnání
 | Vlastnost | Von Neumannova | Harvardská |
@@ -1875,7 +2000,7 @@ Uživatel klikne myší (vstupní zařízení → přerušení). Operační syst
 | **Vestavěné (embedded)** | mikrořadiče v zařízeních – SPI 8 |
 
 ## Výkon počítače
-- **Frekvence** procesoru (GHz), počet jader, **IPC** (instrukcí za takt)
+- **Frekvence** procesoru (GHz), počet jader, **IPC** (instrukcí za takt). Výkon ≈ frekvence × IPC × počet využitých jader – proto může procesor s nižší frekvencí, ale novější architekturou, být rychlejší.
 - Jednotky: **FLOPS** (operace v plovoucí čárce), MIPS
 - **Benchmarky** – Cinebench, Geekbench, 3DMark
 - Výkon určuje nejslabší článek (**úzké hrdlo**) – např. pomalý disk nebo málo RAM
@@ -1913,6 +2038,16 @@ Při výkladu je dobré postupovat od obecného ke konkrétnímu: co je počíta
       body: `
 > **Shrnutí:** **Počítačový zdroj (PSU)** převádí střídavé síťové napětí **230 V AC** na stejnosměrná napětí **+12 V, +5 V, +3,3 V** pro komponenty. Dnešní zdroje jsou **spínané** – lehké a účinné (certifikace **80 PLUS**). Hlavní parametry: **výkon (W)**, **účinnost**, rozdělení výkonu na větve (hlavně 12 V), **konektory** a ochrany. Výpadkům sítě brání **UPS**.
 
+> **Analogie:** Zdroj je jako úpravna vody pro dům. Ze sítě přitéká „voda“ ve tvaru, který komponenty neumí použít (střídavé 230 V), zdroj ji upraví, rozdělí do několika potrubí s různým tlakem (12 V, 5 V, 3,3 V) a hlídá, aby nikde netekla moc velká nebo „špinavá“ voda.
+
+### Základní pojmy
+- **AC / DC** – střídavý proud mění směr (v síti 50× za sekundu), stejnosměrný teče stále jedním směrem; elektronika potřebuje DC.
+- **Usměrňovač** – diody převedou střídavé napětí na stejnosměrné (pulzující), **kondenzátory** ho vyhladí.
+- **Výkon** P = U · I – kolik energie za sekundu zdroj dodá (W).
+- **Účinnost** – kolik procent energie odebrané ze sítě se dostane do komponent; zbytek se změní na teplo.
+- **Zvlnění (ripple)** – zbytkové kolísání výstupního napětí; čím menší, tím lépe.
+- **Hold-up time** – jak dlouho zdroj udrží výstup po krátkém výpadku sítě (běžně ≥ 16 ms).
+
 ## Výstupní napětí
 ![Počítačový zdroj s kabeláží a konektory (menší formát z all-in-one PC)](img/spi/14-zdroj.jpg)
 : Zdroj v kovovém krytu s ventilačními otvory, ze kterého vede svazek kabelů zakončený konektory. Tento kus je menší proprietární formát z all-in-one počítače Acer Aspire Z5763, princip je ale stejný jako u ATX: z 230 V AC vyrábí stejnosměrná napětí 12 V, 5 V a 3,3 V. Barvy vodičů: žlutá 12 V, červená 5 V, oranžová 3,3 V, černá zem. Nálepka na boku je produktová nálepka počítače (Windows 7, Core i5, NVIDIA…), štítek s výkonem a proudy zdroje na fotce vidět není.
@@ -1949,7 +2084,7 @@ Každá součástka potřebuje jiné napětí: motory a výkonné obvody pracuj�
                     └─── [regulace PWM] ◄───┘ (zpětná vazba přes optočlen)
 ~~~
 - **EMI filtr** – potlačí rušení do sítě
-- **Aktivní PFC** (korekce účiníku) – odběr proudu blízký sinusovce, účiník ~0,99
+- **Aktivní PFC** (korekce účiníku) – odběr proudu blízký sinusovce, účiník ~0,99. Bez PFC by zdroj odebíral proud jen v krátkých špičkách na vrcholu sinusovky, což zatěžuje rozvodnou síť a vodiče; PFC rozloží odběr rovnoměrně.
 - **Transformátor** – zajišťuje **galvanické oddělení** od sítě
 - Moderní zdroje: **DC-DC převodníky** – vyrábí jen 12 V a z něj 5 V a 3,3 V (stabilnější napětí)
 
@@ -1982,6 +2117,8 @@ Tento princip mají i nabíječky mobilů a adaptéry notebooků – proto jsou 
 
 Nižší účinnost = více **odpadního tepla** a vyšší spotřeba. Nově i certifikace **Cybenetics** (účinnost + hluk).
 
+Příklad: počítač potřebuje 450 W. Zdroj s účinností 85 % odebere ze sítě asi 530 W (80 W teplo), zdroj s účinností 92 % asi 490 W (40 W teplo). Rozdíl je znát na účtu za elektřinu i na hluku ventilátoru.
+
 ## Konektory
 | Konektor | Piny | Napájí |
 |---|---|---|
@@ -1996,12 +2133,13 @@ Nižší účinnost = více **odpadního tepla** a vyšší spotřeba. Nově i c
 - **OVP** – přepětí, **UVP** – podpětí
 - **OCP** – nadproud, **OPP** – přetížení
 - **SCP** – zkrat, **OTP** – přehřátí
+- Zkratky vycházejí z angličtiny: Over Voltage, Under Voltage, Over Current, Over Power, Short Circuit, Over Temperature Protection.
 - Pojistka, varistor proti přepětí ze sítě
 
 Kvalitní zdroj při poruše (zkrat, přetížení) **bezpečně vypne** výstupy. Levný zdroj bez ochran může při poruše poslat síťové nebo zvýšené napětí do komponent a zničit základní desku, grafiku i disky.
 
 ## Napájení komponent na desce
-- **VRM** (Voltage Regulator Module) na základní desce převádí 12 V na ~1,0–1,4 V pro CPU (vícefázový spínaný měnič)
+- **VRM** (Voltage Regulator Module) na základní desce převádí 12 V na ~1,0–1,4 V pro CPU (vícefázový spínaný měnič – několik menších měničů se střídá, každý nese část proudu, takže se méně zahřívají a napětí je stabilnější)
 - Notebooky – **externí adaptér** (19–20 V) nebo **USB-C Power Delivery** (až 100 W / 240 W)
 
 ## Formáty zdrojů a modularita
@@ -2025,11 +2163,15 @@ Kvalitní zdroj při poruše (zkrat, přetížení) **bezpečně vypne** výstup
 | **Line-interactive** | navíc **AVR** (vyrovnává kolísání napětí) | kancelář, malé servery |
 | **Online (dvojitá konverze)** | stále napájí přes usměrňovač a střídač | **bez přepnutí**, čisté napětí – servery, datacentra |
 
+- **UPS (Uninterruptible Power Supply)** = baterie + střídač; při výpadku sítě dodává napětí z baterie, aby se počítač stihl bezpečně vypnout nebo přečkal krátký výpadek.
 - Parametry: výkon **VA / W**, doba zálohy, tvar výstupu (**čistá sinusovka** × aproximovaná)
+- **VA × W**: VA je zdánlivý výkon (napětí × proud), W skutečný činný výkon; u počítačů je W obvykle 60–90 % z VA, proto je nutné hlídat obě hodnoty.
+- **Aproximovaná sinusovka** – „schodovitý“ průběh, levnější; některé zdroje s aktivním PFC s ní mohou mít potíže, proto je pro kvalitní techniku lepší čistá sinusovka.
 - Komunikace s PC přes USB → bezpečné vypnutí systému
 
 ## Výpočet a zásady
 - Spotřebu sečíst (CPU **TDP**, GPU **TGP**, + ~50–100 W na ostatní) a připočíst rezervu
+- **TDP / TGP** – výrobcem udávaný tepelný výkon procesoru / grafiky, přibližně jejich spotřeba pod zátěží (ve špičkách může být vyšší)
 - Zdroj má nejvyšší účinnost mezi **40–60 % zátěže**
 - Nešetřit na zdroji – levný zdroj může při poruše zničit ostatní komponenty
 - **Bezpečnost**: zdroj nerozebírat – kondenzátory drží vysoké napětí i po odpojení
@@ -2062,6 +2204,15 @@ Kvalitní zdroj při poruše (zkrat, přetížení) **bezpečně vypne** výstup
       title: "Základní desky",
       body: `
 > **Shrnutí:** **Základní deska (motherboard)** je hlavní deska plošných spojů, která propojuje a napájí všechny součásti počítače: **procesor** (patice), **paměti** (sloty DIMM), **rozšiřující karty** (PCIe), **úložiště** (M.2, SATA) a vnější konektory. O tom, co deska podporuje, rozhoduje **čipset** a **patice**. Dále obsahuje firmware **UEFI** a napájecí kaskádu **VRM**.
+
+> **Analogie:** Základní deska je jako silniční síť a infrastruktura města. Patice, sloty a konektory jsou „pozemky“ pro jednotlivé budovy (procesor, paměti, karty), vodivé cesty jsou silnice, čipset je dopravní uzel, který řídí provoz k okrajovým čtvrtím, a VRM je rozvodna elektřiny.
+
+### Základní pojmy
+- **Patice (socket)** – mechanický a elektrický „držák“ procesoru; každá generace procesorů má svou.
+- **Čipset** – pomocný čip, který rozšiřuje možnosti procesoru o další porty (USB, SATA, síť).
+- **Slot** – konektor pro zasunutí karty nebo modulu (RAM, grafická karta, M.2 disk).
+- **Linka PCIe (lane)** – jeden obousměrný sériový kanál; víc linek = vyšší propustnost (x16 = 16 linek).
+- **Firmware UEFI** – program uložený na desce, který po zapnutí otestuje a připraví hardware a spustí operační systém.
 
 ## Formáty (form factor)
 | Formát | Rozměry | Sloty PCIe | Použití |
@@ -2111,6 +2262,9 @@ Základní deska je **vícevrstvá deska plošných spojů** (obvykle 6–10 vrs
 
 Patice a čipset musí odpovídat generaci procesoru (kompatibilita!).
 
+- U **LGA** jsou jemné pružné piny v patici – při montáži je nutné je nepoškodit (krytka patice se sundává až těsně před vložením CPU). U **PGA** lze naopak ohnout piny na procesoru.
+- Procesor se vkládá bez síly podle **značky (trojúhelníčku)** v rohu a výřezů na okrajích.
+
 ## Čipset
 ![Starší uspořádání s northbridge a southbridge](img/spi/15-cipset.svg)
 : Procesor (CPU) je přes sběrnici FSB (Front-side bus) připojený k **northbridge** (memory controller hub). Ten obsluhuje rychlá zařízení: paměti (Memory slots) a grafickou kartu (AGP nebo PCI Express). Přes interní sběrnici je k němu připojený **southbridge** (I/O controller hub) s pomalejšími věcmi: PCI sloty, IDE, SATA, USB, Ethernet, zvuk a CMOS. Přes sběrnici LPC visí Super I/O (sériový a paralelní port, klávesnice, myš) a Flash ROM s BIOSem. Dnes je řadič paměti i grafiky přímo v procesoru.
@@ -2119,6 +2273,7 @@ Patice a čipset musí odpovídat generaci procesoru (kompatibilita!).
 - Dnes je řadič pamětí, PCIe linky pro grafiku a NVMe **přímo v procesoru**; čipset (**PCH** – Platform Controller Hub) obstarává zbytek
 - Spojení CPU–čipset: Intel **DMI**, AMD PCIe linky
 - Řady čipsetů určují funkce: Intel **Z** (přetaktování), B, H; AMD **X**, B, A
+- **Přetaktování (overclocking)** – nastavení vyšší frekvence nebo napětí, než udává výrobce; vyšší výkon za cenu vyšší spotřeby, tepla a rizika nestability.
 
 ## Sběrnice a rozhraní na desce
 | Rozhraní | Propustnost (orientačně) | Použití |
@@ -2132,16 +2287,21 @@ Patice a čipset musí odpovídat generaci procesoru (kompatibilita!).
 
 - **PCIe** je sériová, bod–bod, složená z **linek (lanes)**: x1, x4, x8, x16
 - **M.2** – formát slotu (2242, 2280 = šířka × délka v mm), rozhraní **NVMe** (PCIe) nebo SATA, klíč M / B+M
+- **NVMe** – protokol navržený přímo pro SSD na PCIe; má mnohem víc front příkazů a nižší zpoždění než starší SATA/AHCI určené pro pomalé točivé disky.
+- **Klíč** – výřez v konektoru M.2, který zabrání vložení nekompatibilního modulu.
 
 ## UEFI / BIOS
 - **BIOS** (Basic Input/Output System) – starší firmware, 16bitový, disk **MBR** (max 2 TB, 4 primární oddíly)
 - **UEFI** – moderní náhrada: grafické rozhraní s myší, disky **GPT** (velké disky, 128 oddílů), **Secure Boot**, rychlejší start, síťové funkce
+- **MBR / GPT** – způsob zápisu tabulky oddílů na začátku disku; MBR je starý a omezený, GPT je moderní a ukládá i záložní kopii tabulky
+- **CMOS** – malá paměť s nastavením firmwaru napájená baterií; dnes se nastavení ukládá do Flash a baterie drží hlavně hodiny reálného času (RTC)
 - Funkce:
   - **POST** (Power-On Self Test) – test HW po zapnutí, chyby hlásí **pípáním** nebo **diagnostickými LED / kódy**
   - inicializace HW, nalezení zavaděče OS (**boot order**)
   - nastavení: frekvence, napětí, **XMP/EXPO** profily RAM, ventilátory, virtualizace, TPM
 - Aktualizace (flash) firmwaru, funkce **BIOS Flashback**, záložní BIOS (Dual BIOS)
 - **TPM 2.0** – bezpečnostní čip (šifrování, BitLocker, požadavek Windows 11)
+- **XMP / EXPO** – profily uložené v pamětových modulech; paměti jinak běží na základní (nižší) frekvenci a teprve zapnutím profilu dosáhnou rychlosti uvedené na krabici
 
 ## Proces startu (boot)
 1. Stisk tlačítka → zdroj dostane signál **PS_ON**, po ustálení posílá **PWR_OK**
@@ -2196,6 +2356,14 @@ Patice a čipset musí odpovídat generaci procesoru (kompatibilita!).
       body: `
 > **Shrnutí:** **Procesor (CPU)** je „mozek“ počítače – vykonává instrukce programu. Skládá se z **řadiče** (řídí činnost), **ALU** (aritmetické a logické operace), **registrů** (nejrychlejší paměť) a **cache**. Pracuje v **instrukčním cyklu** načtení – dekódování – vykonání – zápis. Výkon zvyšuje **frekvence**, **počet jader**, **pipelining** a velikost cache.
 
+> **Analogie:** Procesor je jako kancelář s jedním velmi rychlým úředníkem. **Řadič** je vedoucí, který čte pokyny (instrukce) a rozděluje práci, **ALU** je kalkulačka na stole, **registry** jsou papírky přímo v ruce, **cache** je šuplík stolu a **RAM** je archiv na chodbě. Čím dál pro data musí, tím déle to trvá.
+
+### Základní pojmy
+- **Instrukce** – jeden elementární příkaz pro procesor (sečti, přesuň, porovnej, skoč).
+- **Takt (hodinový cyklus)** – jeden „tik“ hodin, které synchronizují práci procesoru; při 4 GHz jsou to 4 miliardy tiků za sekundu.
+- **Jádro** – kompletní výpočetní jednotka; vícejádrový procesor je několik procesorů v jednom čipu.
+- **Vlákno** – samostatný proud instrukcí programu, který může běžet na jednom jádře.
+
 ## Vnitřní struktura procesoru
 ![Blokové schéma procesoru Intel 8086](img/spi/16-8086.svg)
 : Blokové schéma je jen s čísly. **1** – obecné registry AX, BX, CX, DX (AH/AL…), SP, BP, SI, DI, **2** – segmentové registry CS, DS, SS, ES a registr IP, **3** – sčítačka adres, **4** – vnitřní adresová sběrnice, **5** – fronta instrukcí (6 bajtů; u 8088 4 bajty – obrázek ji zjednodušeně kreslí se 4 sloty), **6** – řadič, **7** – jednotka rozhraní sběrnice, **8** – vnitřní datová sběrnice, **9** – ALU s registrem příznaků F, **10–12** – vnější adresová, datová a řídicí sběrnice. Horní část (2–5, 7) načítá instrukce z paměti, dolní (1, 6, 9) je vykonává.
@@ -2207,10 +2375,13 @@ Patice a čipset musí odpovídat generaci procesoru (kompatibilita!).
 | **FPU** | operace s čísly v plovoucí řádové čárce |
 | **Registry** | malá, **nejrychlejší paměť** přímo v CPU |
 | **Cache L1, L2, L3** | rychlá vyrovnávací paměť mezi CPU a RAM |
-| **MMU** | správa paměti – převod virtuálních adres na fyzické, ochrana |
+| **MMU** | správa paměti – převod virtuálních adres na fyzické, ochrana (program nemůže sáhnout do paměti jiného programu) |
 | **Řadič paměti (IMC)** | přímé připojení RAM |
 | **Řadič PCIe, iGPU, NPU** | linky pro GPU a SSD, integrovaná grafika, AI akcelerátor |
 | **Hodiny (takt)** | synchronizace činnosti |
+
+- **FPU** (Floating Point Unit) počítá s desetinnými čísly – fyzika ve hrách, 3D grafika, vědecké výpočty.
+- **iGPU** – integrovaná grafika přímo v procesoru, stačí na kancelář a video; **NPU** – jednotka pro umělou inteligenci (rozmazání pozadí ve videohovoru, rozpoznání řeči).
 
 ### Jak se procesor vyrábí
 Procesor je tvořen **miliardami tranzistorů MOSFET** na křemíkovém čipu. Vyrábí se **fotolitografií** – vzory obvodů se po vrstvách promítají ultrafialovým světlem na křemíkový wafer, vrstvy se leptají a dotují. Výroba probíhá v čistých prostorách (továrny TSMC, Intel, Samsung) a trvá několik měsíců. Z jednoho waferu vznikne stovky čipů, které se otestují, rozdělí podle kvality (frekvence) a zapouzdří. Dnes se často skládá více menších čipů (**chiplety**) do jednoho pouzdra.
@@ -2225,6 +2396,9 @@ Procesor je tvořen **miliardami tranzistorů MOSFET** na křemíkovém čipu. V
 | **SP** (ukazatel zásobníku) | vrchol zásobníku – volání funkcí, přerušení |
 | MAR, MDR | adresa a data pro přístup do paměti |
 | Vektorové registry | SIMD instrukce (SSE, AVX – 128–512 bitů) |
+
+- **Příznaky (flags)** jsou jednotlivé bity, které si procesor nastaví po každé operaci. Podmínka v programu („když se rovnají, skoč“) se vyhodnotí právě podle nich – např. porovnání odečte dvě čísla a když je výsledek nula, nastaví příznak Z.
+- **Zásobník (stack)** – oblast paměti fungující jako komínek talířů: co se uloží poslední, vezme se první. Při volání funkce se na něj uloží návratová adresa, aby se procesor uměl vrátit.
 
 ## Instrukční cyklus
 1. **Fetch (načtení)** – instrukce z adresy v PC se načte z paměti do IR, PC se zvýší
@@ -2245,6 +2419,8 @@ cmp eax, 8      ; porovnání → nastaví příznaky
 je  hotovo      ; skok, pokud se rovnají (příznak Z = 1)
 ~~~
 
+Význam: ukázka je v **assembleru** x86. Do registru se uloží 5, přičte se 3, výsledek se porovná s 8, a protože se rovnají, program skočí na návěští „hotovo“. Takto vypadá na nejnižší úrovni i obyčejný příkaz \`if (a + 3 == 8)\` z vyššího jazyka.
+
 ### Příklad – sečtení dvou čísel
 Program má sečíst proměnné a a b. Procesor načte instrukci „ulož a do registru“, řadič ji dekóduje, hodnota a se přenese z paměti (ideálně z cache) do registru. Stejně se načte b. Instrukce ADD pošle oba registry do **ALU**, výsledek se uloží do registru a nastaví se příznaky (výsledek nula, přetečení…). Nakonec instrukce STORE zapíše výsledek zpět do paměti. Každý krok řídí řadič podle taktu hodin.
 
@@ -2263,10 +2439,11 @@ Instrukční cyklus se rozdělí na fáze a **každá fáze zpracovává jinou i
 
 - Ideálně **1 instrukce za takt**; moderní CPU mají 14–20 fází
 - **Hazardy**: datové (instrukce čeká na výsledek předchozí), řídicí (**skoky**) → **predikce skoků**, spekulativní vykonávání
+- **Predikce skoků** – procesor u podmínky odhadne, kudy program půjde (podle toho, jak to dopadlo minule), a začne vykonávat instrukce dopředu. Pokud se trefí, nic se neztratí; když ne, rozpracované instrukce zahodí.
 - Chybná predikce = vyprázdnění pipeline → ztráta výkonu
 
 ## Techniky zvyšování výkonu
-- **Superskalarita** – několik výpočetních jednotek, více instrukcí za takt
+- **Superskalarita** – několik výpočetních jednotek, více instrukcí za takt (jako víc pokladen v obchodě)
 - **Out-of-order execution** – vykonání instrukcí mimo pořadí, když na sebe nečekají
 - **Vícejádrovost** – více nezávislých procesorů v jednom čipu
 - **SMT / Hyper-Threading** – jedno fyzické jádro zpracovává 2 vlákna (lepší využití jednotek)
@@ -2283,6 +2460,9 @@ Instrukční cyklus se rozdělí na fáze a **každá fáze zpracovává jinou i
 | RAM | GB | ~60–100 ns | mimo CPU |
 
 **Princip lokality** – program opakovaně přistupuje ke stejným (časová) a sousedním (prostorová) datům. **Cache hit** × **cache miss**.
+
+- **Cache hit** – požadovaná data jsou v cache, procesor je má hned; **cache miss** – nejsou, musí se načíst z pomalejší úrovně nebo RAM a procesor mezitím čeká.
+- Příklad: cyklus, který prochází pole čísel, čte sousední prvky (prostorová lokalita) a stále stejné instrukce cyklu (časová lokalita) – proto se běžně trefí do cache z více než 90 %.
 
 ## Parametry procesoru
 - **Frekvence** (GHz) – základní a **boost/turbo**; takt = 1/f
@@ -2316,6 +2496,7 @@ Instrukční cyklus se rozdělí na fáze a **každá fáze zpracovává jinou i
 - **Chlazení**: pasivní chladič, vzduchový (heatpipe + ventilátor), **vodní (AIO)**
 - **Teplovodivá pasta** mezi CPU a chladičem
 - **Throttling** – snížení frekvence při přehřátí (ochrana)
+- Teplovodivá pasta vyplní mikroskopické nerovnosti mezi procesorem a chladičem, kde by jinak byl vzduch, který teplo vede špatně. **Heatpipe** – měděná trubička s kapalinou, která se u procesoru odpaří a u žeber chladiče zkondenzuje, a tím rychle přenáší teplo.
 
 ## Historie procesorů
 | Rok | Procesor | Význam |
@@ -2358,13 +2539,15 @@ Přirovnání: ISA je jako **pravidla silničního provozu** – platí pro vše
 Důsledek pro praxi: program přeložený pro **x86-64** nespustíme přímo na **ARM** – musí se přeložit znovu nebo spustit přes **emulaci / překlad** (Apple Rosetta 2, Windows on ARM Prism), což stojí část výkonu.
 
 ## CISC vs. RISC
+> **Analogie:** CISC je jako kuchař s mnoha specializovanými přístroji – jedním povelem „udělej knedlíky“ se stane hodně práce, ale přístroje jsou složité. RISC je kuchař s pár jednoduchými noži – každý povel je malý („nakrájej“, „přendej“), povelů je víc, ale každý proběhne rychle a předvídatelně, což se dobře hodí pro pipeline.
+
 | | **CISC** (Complex Instruction Set) | **RISC** (Reduced Instruction Set) |
 |---|---|---|
 | Instrukce | mnoho, složité, **proměnná délka** | málo, jednoduché, **pevná délka** (výjimky: ARM Thumb, RISC-V C – 16/32 bit) |
 | Doba vykonání | více taktů | většinou **1 takt** |
 | Přístup do paměti | operandy přímo v paměti | jen **LOAD/STORE**, výpočty v registrech |
 | Registry | méně | **mnoho** |
-| Řadič | mikroprogramový | **obvodový** (hardwired) |
+| Řadič | mikroprogramový (instrukce se rozkládá podle uloženého „podprogramu“) | **obvodový** (hardwired – logika přímo zapojená v obvodu) |
 | Program | kratší kód | delší kód, víc práce překladače |
 | Spotřeba | vyšší | **nižší** |
 | Příklady | **x86 (Intel, AMD)** | **ARM**, RISC-V, MIPS, PowerPC, AVR |
@@ -2380,6 +2563,8 @@ Moderní x86 procesory jsou **hybrid**: instrukce x86 (CISC) **dekodér přelož
 | MIPS, PowerPC, SPARC | RISC | | historické, síťové prvky, konzole |
 
 - **Rozšíření ISA**: SSE, **AVX/AVX-512** (vektory), AES-NI (šifrování), VT-x / AMD-V (virtualizace); u ARM **NEON**, SVE
+- **Vektorové (SIMD) instrukce** – jedna instrukce provede stejnou operaci s mnoha čísly najednou, např. zesvětlí 16 pixelů současně. Proto výrazně zrychlují práci s videem, obrázky a AI.
+- Proč ARM licencuje: firma ARM čipy sama nevyrábí, prodává licenci na instrukční sadu nebo hotová jádra; Apple, Qualcomm či Samsung pak navrhují vlastní procesory.
 
 ## Prvky mikroarchitektury
 ![Superskalární pipeline: dvě instrukce v jednom taktu](img/spi/17-superskalar.svg)
@@ -2396,6 +2581,10 @@ Moderní x86 procesory jsou **hybrid**: instrukce x86 (CISC) **dekodér přelož
 | **Back-end – výpočetní jednotky** | několik ALU, FPU, jednotky load/store, vektorové jednotky |
 | **Šířka (width)** | kolik instrukcí zvládne za takt dekódovat/vykonat (4–8+) |
 | **Hierarchie cache** | L1/L2/L3, asociativita, přednačítání |
+
+- **Front-end** je „příjem a příprava zakázek“ (načíst a dekódovat instrukce), **back-end** je „dílna“, kde výpočetní jednotky instrukce skutečně provádějí.
+- **Out-of-order** – představa: v kuchyni čeká polévka na uvaření vody, kuchař mezitím krájí zeleninu na salát. Pořadí výsledků navenek ale zůstane stejné, jako by šlo vše popořadě – o to se stará **reorder buffer**.
+- **Přejmenování registrů** – programátor vidí jen 16 registrů, ale procesor jich má uvnitř stovky; když dvě nezávislé instrukce používají „stejný“ registr, dostanou ve skutečnosti každá jiný a mohou běžet souběžně.
 
 ### Proč tolik složitosti – příklad
 Procesor s frekvencí 5 GHz má takt 0,2 ns, ale přístup do RAM trvá asi 80 ns – tedy **400 taktů** čekání. Kdyby procesor jen čekal, většinu času by nic nedělal. Proto: **cache** drží často používaná data blízko, **přednačítání** je přinese dopředu, **out-of-order** mezitím vykoná jiné nezávislé instrukce a **predikce skoků** odhadne, kudy program půjde, aby pipeline nemusela stát. Většina tranzistorů moderního jádra neslouží k samotnému počítání, ale k tomu, aby výpočetní jednotky neměly prázdný běh.
@@ -2427,6 +2616,7 @@ Procesor s frekvencí 5 GHz má takt 0,2 ns, ale přístup do RAM trvá asi 80 n
 
 ## Bezpečnost mikroarchitektury
 - **Spectre a Meltdown** (2018) – zneužití **spekulativního vykonávání** a cache ke čtení cizích dat (side-channel útok)
+  - Princip: procesor spekulativně načte data, ke kterým program nemá přístup; výsledek sice zahodí, ale data zůstanou v cache. Útočník pak měřením času přístupu (co je v cache, je rychlejší) zjistí, jaká data to byla. **Side-channel** = únik informace „postranním kanálem“ (čas, spotřeba), ne přímým čtením.
 - Oprava: aktualizace mikrokódu, OS a překladačů, s malou ztrátou výkonu
 - **Mikrokód** – firmware procesoru, aktualizuje se přes UEFI nebo OS
 
@@ -2474,6 +2664,14 @@ Třetí cestou je **RISC-V** – otevřená instrukční sada bez licenčních p
       body: `
 > **Shrnutí:** **Vnitřní paměti** jsou přímo přístupné procesoru: **registry, cache, operační paměť (RAM)** a paměti firmwaru (**ROM/Flash**). Dělí se na **volatilní** (RAM – ztratí obsah po vypnutí) a **nevolatilní** (ROM, Flash). Operační paměť je **DRAM** v modulech **DIMM** – dnes **DDR5**; cache je ze **SRAM**. Čím blíž procesoru, tím rychlejší, menší a dražší paměť.
 
+> **Analogie:** Paměťová hierarchie je jako místa, kde máme věci při učení: v ruce (registry), na stole (cache), v knihovně v pokoji (RAM), ve sklepě (SSD/HDD) a v archivu na druhém konci města (záloha na pásce). Co potřebujeme často, držíme blízko; ale blízko je málo místa.
+
+### Základní pojmy
+- **Volatilní paměť** – po vypnutí napájení ztratí obsah (RAM); **nevolatilní** – data drží i bez napájení (Flash, ROM, disk).
+- **Přístupová doba (latence)** – jak dlouho trvá, než paměť začne vracet požadovaná data.
+- **Propustnost** – kolik dat paměť přenese za sekundu (GB/s).
+- **Adresa** – číslo paměťové buňky; procesor podle ní určí, kterou buňku chce číst nebo zapisovat.
+
 ## Paměťová hierarchie
 ![Paměťová hierarchie: rychlost a cena vs. kapacita](img/spi/18-hierarchie.svg)
 : Pyramida paměti shora dolů: **registry** procesoru, **cache**, **RAM**, **flash/USB**, **pevné disky** a **páskové zálohy**. Vlevo je velikost a kapacita (small size → very large capacity), vpravo rychlost a cena (very fast, very expensive → very slow, affordable), uprostřed jak dlouho data drží: horní tři úrovně jen pod napětím (power on), spodní i bez napájení (power off). Nahoře je to nejrychlejší a nejdražší, dole nejpomalejší a největší.
@@ -2492,7 +2690,7 @@ Proč hierarchie: ideální paměť by byla obrovská, rychlá, levná a nevolat
 
 ## Dělení pamětí
 - Podle **závislosti na napájení**: **volatilní** (RAM) × **nevolatilní** (ROM, Flash)
-- Podle **přístupu**: **RAM** (libovolný – Random Access), sekvenční (páska)
+- Podle **přístupu**: **RAM** (libovolný – Random Access), sekvenční (páska). Náhodný přístup znamená, že ke kterékoli buňce se dostaneme stejně rychle; u pásky je nutné „přetočit“ až k místu dat.
 - Podle **operací**: čtení i zápis (RAM) × jen čtení (ROM)
 
 ## SRAM vs. DRAM
@@ -2506,6 +2704,8 @@ Proč hierarchie: ideální paměť by byla obrovská, rychlá, levná a nevolat
 | Spotřeba | nízká v klidu | refresh spotřebovává energii |
 | Použití | **cache CPU**, registry | **operační paměť**, paměť GPU |
 
+- **Klopný obvod** – zapojení tranzistorů se dvěma stabilními stavy; jednou nastavený stav drží, dokud je napájení. Je rychlý, ale na jeden bit potřebuje 6 tranzistorů, proto SRAM zabírá hodně místa.
+
 ### Jak funguje buňka DRAM
 Bit je uložen jako **náboj v malém kondenzátoru** – nabitý = 1, vybitý = 0. Tranzistor slouží jako „dvířka“, která kondenzátor připojí k datovému vodiči při čtení nebo zápisu. Kondenzátor se samovolně vybíjí, proto ho řadič musí pravidelně **obnovovat (refresh)**. Čtení je navíc destruktivní – náboj se při něm spotřebuje a musí se zapsat znovu. Buňky jsou uspořádány do **matice řádků a sloupců** v bankách; nejdřív se otevře řádek, pak se čte sloupec – odtud parametry časování.
 
@@ -2514,6 +2714,9 @@ Bit je uložen jako **náboj v malém kondenzátoru** – nabitý = 1, vybitý =
 : Modul DDR4 DIMM pro stolní počítač s červeným hliníkovým chladičem, který zakrývá paměťové čipy. Dole je řada 288 zlacených kontaktů s výřezem, který je posunutý jinam než u DDR3 nebo DDR5 – modul proto nejde zasunout do nesprávného slotu. Chladič je u herních modulů hlavně kvůli vyšším frekvencím a vzhledu.
 
 **SDRAM** = synchronní DRAM (řízená hodinami sběrnice). **DDR** (Double Data Rate) přenáší data na **náběžné i sestupné hraně** hodin → dvojnásobná rychlost.
+
+- **MT/s (megatransfery za sekundu)** – počet přenosů za sekundu; u DDR je dvojnásobkem skutečné frekvence hodin (DDR5-6000 má hodiny 3000 MHz).
+- **PMIC** u DDR5 – napájecí obvod přímo na modulu; stabilnější napětí, deska nemusí paměť napájet sama.
 
 | Generace | Napětí | Rychlost (MT/s) | Poznámka |
 |---|---|---|---|
@@ -2532,6 +2735,7 @@ Bit je uložen jako **náboj v malém kondenzátoru** – nabitý = 1, vybitý =
 - **Efektivní frekvence (MT/s)** – DDR5-6000 = 6000 milionů přenosů za sekundu
 - **Propustnost** – modul DDR5-6000 přenese asi **48 GB/s**, ve dvoukanálovém režimu dvojnásobek
 - **Časování (latence)** – **CL** (CAS Latency), tRCD, tRP, tRAS – např. 30-36-36-76; nižší je lepší
+  - **CL** udává, kolik taktů uplyne od požadavku na sloupec v otevřeném řádku do doby, kdy paměť začne posílat data
   - CL se udává v taktech, proto má vyšší frekvence vyšší CL – skutečné zpoždění v nanosekundách zůstává u DDR4 i DDR5 podobné (asi 10 ns)
 - **Vícekanálový režim** – **dual channel** (2 moduly v správných slotech = dvojnásobná šířka), quad channel u HEDT/serverů
 - **ECC** – opravné kódy, opraví jednobitové chyby (servery)
@@ -2566,12 +2770,13 @@ Bit je uložen jako **náboj v malém kondenzátoru** – nabitý = 1, vybitý =
 
 ## Virtuální paměť
 - OS umožní programům používat více paměti, než je fyzicky k dispozici
-- Paměť rozdělená na **stránky** (4 kB), **MMU** převádí virtuální adresy na fyzické (tabulka stránek, **TLB**)
+- Paměť rozdělená na **stránky** (4 kB), **MMU** převádí virtuální adresy na fyzické (tabulka stránek, **TLB** – malá cache naposledy použitých převodů adres)
+- Každý program si „myslí“, že má celou paměť jen pro sebe a že začíná od adresy 0; teprve MMU určí, kde v RAM data skutečně leží. Jako když každý student píše do „svého sešitu“ s čísly stran od 1, ale v knihovně jsou listy uložené kdekoli.
 - Nepoužívané stránky se **odkládají na disk** (Windows **pagefile.sys**, Linux **swap**)
 - Výhody: izolace procesů (bezpečnost), větší adresní prostor; nevýhoda – zpomalení při nedostatku RAM
 
 ## Nové paměťové technologie
-- **3D XPoint (Optane)** – ukončeno; **MRAM**, **ReRAM**, **FeRAM** – nevolatilní a rychlé
+- **3D XPoint (Optane)** – ukončeno; **MRAM** (magnetická), **ReRAM** (změna odporu), **FeRAM** (feroelektrická) – nevolatilní a rychlé, zatím hlavně ve speciálních a vestavěných aplikacích
 - **CXL** – rozšíření paměti přes PCIe (servery)
 
 ## Příklad – volba RAM do PC
@@ -2607,6 +2812,8 @@ Bit je uložen jako **náboj v malém kondenzátoru** – nabitý = 1, vybitý =
 - Při spuštění programu se jeho soubory **načtou z disku do RAM** a teprve tam s nimi pracuje procesor. Proto pomalý disk znamená pomalý start systému i aplikací, i když je procesor výkonný.
 - Různá média se hodí na různé úkoly: SSD pro systém a programy, HDD pro velké objemy dat, páska pro archivy, cloud pro sdílení a zálohu mimo budovu.
 
+> **Analogie:** RAM je pracovní stůl – rychle se na něm pracuje, ale večer se uklidí (vypnutí). Vnější paměť je knihovna nebo skříň: věci v ní zůstanou, ale než se s nimi dá pracovat, je nutné je přinést na stůl.
+
 ### Vnitřní × vnější paměť
 | Vlastnost | Vnitřní (registry, cache, RAM) | Vnější (SSD, HDD, páska, optika) |
 |---|---|---|
@@ -2629,7 +2836,8 @@ Bit je uložen jako **náboj v malém kondenzátoru** – nabitý = 1, vybitý =
 - **Přenosová rychlost** – sekvenční čtení/zápis (MB/s)
 - **Přístupová doba** a **IOPS** (náhodné operace za sekundu)
 - **Rozhraní** – SATA, NVMe (PCIe), USB, Thunderbolt
-- **Spolehlivost** – **MTBF**, **TBW** (zapsaná data za životnost SSD)
+- **Spolehlivost** – **MTBF** (Mean Time Between Failures – statistická střední doba mezi poruchami, např. 1 milion hodin; neznamená, že konkrétní disk vydrží tak dlouho, ale vyjadřuje poruchovost velkého množství kusů), **TBW** (Terabytes Written – kolik dat lze na SSD celkem zapsat během záruky)
+- **IOPS** (Input/Output Operations Per Second) – kolik malých čtení nebo zápisů zvládne médium za sekundu
 - Cena za GB, spotřeba, odolnost, rozměry
 
 ### Jak číst parametry v praxi
@@ -2649,7 +2857,8 @@ Data jsou zapsána jako **pity (prohlubně) a landy (plošky)** ve spirálové s
 | **DVD** | **4,7 GB** (dvouvrstvé 8,5 GB) | 650 nm (červený) | 1,385 MB/s |
 | **Blu-ray** | **25 GB** na vrstvu (50–128 GB) | **405 nm (modrofialový)** | 4,5 MB/s |
 
-- Kratší vlnová délka → menší stopa → **větší hustota záznamu**
+- Kratší vlnová délka → menší stopa → **větší hustota záznamu** (jako psaní tenčí tužkou – na stejný papír se vejde víc písmen)
+- **Barvivo (R)** – laser při zápisu barvivo v místě „spálí“, takže tam odráží jinak; je to nevratné. **Fázová změna (RW)** – materiál se laserem přepíná mezi krystalickým (lesklým) a amorfním (matným) stavem, a proto jde přepsat.
 - Typy: **ROM** (lisované), **R** (jednou zapisovatelné), **RW / RE** (přepisovatelné)
 - Životnost záznamu: běžné R desítky let, **M-Disc** až stovky let
 
@@ -2662,8 +2871,9 @@ Data jsou zapsána jako **pity (prohlubně) a landy (plošky)** ve spirálové s
 - Dnes se optické mechaniky do PC téměř nemontují – software se stahuje, filmy se streamují. Optika přežívá u herních konzolí, archivace (M-Disc) a ve starších systémech.
 
 ## Polovodičové paměti (Flash)
-- Buňka s **plovoucím hradlem** nebo **charge trap** uchovává náboj
+- Buňka s **plovoucím hradlem** nebo **charge trap** uchovává náboj – je to tranzistor s malou izolovanou „kapsou“, do které se při zápisu uzavřou elektrony; podle množství uzavřeného náboje tranzistor vede nebo nevede, a to se přečte jako 0 nebo 1. Díky izolaci náboj vydrží i bez napájení.
 - Typy buněk: **SLC** (1 bit), **MLC** (2), **TLC** (3), **QLC** (4 bity na buňku) → s více bity roste kapacita, klesá rychlost a životnost
+  - Více bitů v buňce znamená rozlišovat víc úrovní náboje (QLC 16 úrovní). Úrovně jsou blíž u sebe, takže zápis musí být přesnější (pomalejší) a menší opotřebení už vede k chybě.
 - **3D NAND** – buňky naskládané ve stovkách vrstev nad sebou
 - **USB flash disk** – USB 2.0 / 3.x, levné řadiče
 - **Paměťové karty**:
@@ -2686,7 +2896,8 @@ Při zápisu se do buňky „protlačí“ elektrony přes tenkou izolační vrs
 
 ## Magnetické pásky
 - **LTO** (Linear Tape-Open) – LTO-9: **18 TB** nativně (45 TB komprimovaně), LTO-10 větší
-- **Sekvenční přístup** – pomalé hledání, ale vysoká rychlost při zápisu celku
+- **Sekvenční přístup** – pomalé hledání, ale vysoká rychlost při zápisu celku (jako u kazety – pro poslední písničku je nutné přetočit celou pásku)
+- **Offline** znamená, že vyjmutá páska leží ve skříni bez spojení s počítačem – **ransomware** (vyděračský software, který zašifruje data) se k ní nedostane.
 - **Nejnižší cena za TB**, životnost 30 let, **offline uložení** (ochrana proti ransomwaru)
 - Použití: **archivace a zálohování** v datových centrech – pravidlo **3-2-1** (PSS 25)
 
@@ -2709,6 +2920,8 @@ Při zápisu se do buňky „protlačí“ elektrony přes tenkou izolační vrs
 | **ext4, Btrfs, XFS** | Linux | žurnálování; Btrfs snapshoty |
 | **APFS** | macOS | optimalizace pro SSD |
 
+- **Souborový systém** je „obsah a katalog knihovny“ – určuje, jak jsou na disku uložené soubory, složky, jejich názvy, velikosti a oprávnění, a kde přesně leží jejich data.
+- **Žurnál** – souborový systém si nejdřív zapíše, co se chystá změnit; když vypadne proud uprostřed zápisu, po startu podle žurnálu dokončí nebo vrátí změnu a disk zůstane konzistentní.
 - **Oddíly**: tabulka **MBR** (max 2 TB) nebo **GPT** (UEFI)
 - **Formátování** – rychlé (nová struktura) × úplné (kontrola sektorů / přepis)
 
@@ -2721,6 +2934,7 @@ Při zápisu se do buňky „protlačí“ elektrony přes tenkou izolační vrs
 ## Cloud a síťová úložiště
 - **NAS, SAN, iSCSI** – viz PSS 18
 - **Cloud** – OneDrive, Google Drive, Dropbox, S3; synchronizace × záloha
+- **Synchronizace není záloha**: když se soubor v počítači smaže nebo ho zašifruje ransomware, synchronizace změnu věrně přenese i do cloudu. Záloha naopak uchovává starší verze odděleně.
 - Výhoda: dostupnost a sdílení; nevýhoda: závislost na připojení, ochrana osobních údajů
 
 ## Volba média podle účelu
@@ -2760,6 +2974,8 @@ Při zápisu se do buňky „protlačí“ elektrony přes tenkou izolační vrs
 - Na disku jsou **všechna data uživatele** – porucha disku bez zálohy znamená jejich ztrátu.
 - HDD a SSD pracují na úplně jiném principu, a proto se jinak chovají, jinak se o ně pečuje a jinak se z nich mažou data.
 
+> **Analogie:** HDD je jako gramofon – deska (plotna) se točí a přenoska (hlava) se musí fyzicky přesunout na správné místo, což trvá. SSD je jako obrovská skříň se šuplíky, kde se do kteréhokoli šuplíku sáhne elektronicky okamžitě.
+
 ## Konstrukce HDD
 ![Otevřený pevný disk: plotna a čtecí hlava na raménku](img/spi/20-hdd.jpg)
 : Otevřený 2,5" disk z notebooku: velká lesklá **plotna** s magnetickou vrstvou, uprostřed osa motoru a vpravo **raménko** s čtecí a zápisovou hlavou, které je zrovna zaparkované mimo plotnu. Při práci hlava letí těsně nad povrchem na vzduchovém polštáři a raménko ji přesouvá mezi stopami. Prach nebo náraz může hlavu i plotnu poškodit, proto je disk normálně uzavřený.
@@ -2772,6 +2988,9 @@ Při zápisu se do buňky „protlačí“ elektrony přes tenkou izolační vrs
 | **Raménko a aktuátor** | vychyluje hlavy nad stopy (vystavovací cívka) |
 | **Elektronika (PCB)** | řadič, cache (64–512 MB), rozhraní SATA/SAS |
 | Hermetické pouzdro | u velkých disků **plněno heliem** (méně tření, víc ploten) |
+
+- Hlava letí nad plotnou ve vzdálenosti několika nanometrů – kdyby byla hlava velká jako letadlo, letěla by necelý centimetr nad zemí rychlostí stovek km/h. I zrnko prachu je pro ni balvan.
+- **Parkování hlav** – při vypnutí se hlavy odsunou mimo plotny na plastovou rampu, aby se plotny při rozjezdu ani otřesu nedotkly.
 
 ### Jak HDD čte a zapisuje
 1. Motor roztočí plotny na pracovní otáčky.
@@ -2788,11 +3007,11 @@ Hlava se nesmí dotknout plotny – náraz za chodu může způsobit **havárii 
 - **Cylindr** – stejné stopy na všech plotnách nad sebou
 - **Cluster (alokační jednotka)** – skupina sektorů, se kterou pracuje souborový systém
 - Adresování **LBA** (Logical Block Addressing) – sektory očíslované lineárně (dříve CHS)
-- **Fragmentace** – části souboru roztroušené po disku → zpomalení; řeší **defragmentace** (jen HDD!)
+- **Fragmentace** – části souboru roztroušené po disku → zpomalení; řeší **defragmentace** (jen HDD!). Hlava musí pro jeden soubor přeskakovat na různá místa plotny; defragmentace přeskládá části souboru za sebe.
 
 ### Technologie záznamu
 - **CMR/PMR** – kolmý záznam, standardní
-- **SMR** – překrývající se stopy (vyšší kapacita, pomalý přepis – nevhodné do RAID)
+- **SMR** – překrývající se stopy (vyšší kapacita, pomalý přepis – nevhodné do RAID). Stopy se překrývají jako tašky na střeše; při přepisu jedné stopy je nutné přepsat i sousední, proto je zápis pomalý.
 - **HAMR / MAMR** – zápis s ohřevem laserem / mikrovlnami → 30 TB+
 
 ### Rychlost HDD
@@ -2812,8 +3031,8 @@ Hlava se nesmí dotknout plotny – náraz za chodu může způsobit **havárii 
 
 ### Princip a správa SSD
 - Zápis po **stránkách** (4–16 kB), mazání jen po celých **blocích** (stovky stránek)
-- **Wear leveling** – rovnoměrné rozložení zápisů, aby se buňky opotřebovávaly stejně
-- **TRIM** – OS informuje SSD o smazaných blocích → udržuje výkon
+- **Wear leveling** – rovnoměrné rozložení zápisů, aby se buňky opotřebovávaly stejně (jako střídání pneumatik na autě, aby se nesjela jen jedna)
+- **TRIM** – OS informuje SSD o smazaných blocích → udržuje výkon. Bez TRIM by disk nevěděl, že data smazaného souboru už nejsou potřeba, a při úklidu by je zbytečně přesouval.
 - **Garbage collection** – řadič na pozadí uvolňuje bloky
 - **Over-provisioning** – rezervní kapacita pro výměnu opotřebených buněk
 - **Životnost** udávána v **TBW** (např. 600 TBW na 1 TB) nebo DWPD
@@ -2836,6 +3055,7 @@ Hlava se nesmí dotknout plotny – náraz za chodu může způsobit **havárii 
 | Serverové HDD | **SAS** | ~280 MB/s | datová centra |
 
 - **NVMe** – protokol navržený pro Flash: tisíce front, malá latence (oproti **AHCI** pro HDD)
+- **Rozhraní × protokol × formát**: M.2 je jen **tvar a konektor** modulu; po něm může vést rozhraní **SATA** (pomalejší) nebo **PCIe** a nad PCIe běží protokol **NVMe**. Proto dva stejně vypadající M.2 disky mohou mít rychlost 550 MB/s i 7000 MB/s.
 
 ### Na co si dát pozor při koupi a montáži
 - Slot **M.2** může podporovat jen SATA, jen NVMe nebo obojí – ověřit v manuálu desky. Odlišit se dají i podle zářezů (klíč **M** u NVMe, **B+M** u SATA).
@@ -2886,6 +3106,7 @@ Výsledek: start systému z minuty na několik sekund.
 
 ## Spolehlivost a diagnostika
 - **S.M.A.R.T.** – vnitřní monitorování stavu (realokované sektory, teplota, hodiny provozu, opotřebení SSD); nástroje CrystalDiskInfo, smartctl
+  - **Realokovaný sektor** – vadný sektor, který disk sám nahradil rezervním; rostoucí počet je varování, že disk dosluhuje a je čas zálohovat a vyměnit ho.
 - **MTBF** (střední doba mezi poruchami), AFR (roční poruchovost)
 - Typické poruchy HDD: **vadné sektory**, havárie hlav, motor; SSD: selhání řadiče, opotřebení
 - Ochrana: **RAID** (PSS 18) a hlavně **zálohy** – RAID není záloha!
@@ -2893,6 +3114,7 @@ Výsledek: start systému z minuty na několik sekund.
 ## Bezpečné mazání a šifrování
 - Prosté smazání / formátování **data neodstraní** – lze obnovit
 - HDD: **přepis** (nástroje shred, DBAN); SSD: **Secure Erase** příkazem řadiče, **kryptografické mazání**
+  - U SSD přepis souboru nestačí – řadič zapíše nová data jinam a stará mohou zůstat v neplatných blocích. **Kryptografické mazání**: disk data stále šifruje a při mazání jen zničí klíč, čímž se celý obsah stane nečitelným.
 - **Fyzická likvidace** – drcení (citlivá data)
 - **Šifrování disku**: **BitLocker** (Windows), **LUKS** (Linux), FileVault (macOS), samošifrovací disky (SED)
 
@@ -2925,6 +3147,13 @@ Při výměně HDD za SSD se systém **naklonuje** (Clonezilla, Macrium Reflect,
 | Vhodné úlohy | logika programu, OS, větvení | paralelní výpočty – pixely, matice, AI |
 | Přirovnání | několik profesorů | tisíce žáků počítajících jednoduché příklady |
 
+### Základní pojmy
+- **Pixel** – jeden bod obrazu se svou barvou; **rozlišení** = počet pixelů (Full HD 1920 × 1080, 4K 3840 × 2160).
+- **FPS** (frames per second) – kolik snímků za sekundu karta vytvoří; plynulý pohyb začíná kolem 60 FPS.
+- **VRAM** – paměť přímo na grafické kartě; jsou v ní textury (obrázky povrchů), 3D modely a hotové snímky.
+- **Framebuffer** – část VRAM, kde leží hotový snímek připravený k odeslání na monitor.
+- **Ovladač (driver)** – program, který překládá požadavky hry a systému do „jazyka“ konkrétní grafické karty.
+
 ## Integrovaná vs. dedikovaná grafika
 | | **Integrovaná (iGPU)** | **Dedikovaná (dGPU)** |
 |---|---|---|
@@ -2954,16 +3183,21 @@ Při výměně HDD za SSD se systém **naklonuje** (Clonezilla, Macrium Reflect,
 | **BIOS karty** | firmware GPU |
 
 ## Grafický řetězec (rendering pipeline)
+> **Analogie:** Vykreslení snímku připomíná výrobu fotky z makety: nejdřív se rozestaví modely a kamera (vrcholy, perspektiva), pak se scéna „vyfotí“ do mřížky bodů (rasterizace), každý bod se vybarví podle materiálu a světla (pixel shader) a nakonec se dořeší, co je vpředu a co schované za tím (Z-buffer).
+
 1. **Aplikace** (hra) posílá přes **API** a ovladač data scény – vrcholy, textury, příkazy
 2. **Vertex shader** – transformace vrcholů 3D modelů (pozice, kamera, perspektiva)
 3. **Geometrie / teselace** – zjemnění sítě trojúhelníků
 4. **Rasterizace** – převod trojúhelníků na **pixely (fragmenty)**
 5. **Pixel (fragment) shader** – barva pixelu: **textury, osvětlení, stíny**
 6. **ROP** – hloubkový test (Z-buffer), průhlednost, **antialiasing** → zápis do **framebufferu**
+   - **Shader** = malý program, který GPU spouští pro každý vrchol nebo pixel zvlášť – proto se hodí tisíce jader.
+   - **Z-buffer** si u každého pixelu pamatuje vzdálenost od kamery, aby bližší objekt překryl vzdálenější.
+   - **Antialiasing** vyhlazuje „zubaté“ šikmé hrany smícháním barev na okraji.
 7. Výstup na monitor
 
 ### Moderní technologie
-- **Ray tracing** – fyzikálně přesné **sledování paprsků** (odrazy, stíny, globální osvětlení); jednotky **RT cores**
+- **Ray tracing** – fyzikálně přesné **sledování paprsků** (odrazy, stíny, globální osvětlení); jednotky **RT cores**. Pro každý pixel se „vystřelí“ paprsek z kamery a sleduje se, od čeho se odrazí a odkud na místo dopadá světlo – výsledek je realistický, ale výpočetně velmi náročný.
 - **Upscaling** – hra se vykreslí v nižším rozlišení a dopočítá – **NVIDIA DLSS** a Intel XeSS (AI), **AMD FSR** (do verze 3 bez AI, FSR 4 s AI)
 - **Generování snímků (Frame Generation)** – vkládání dopočítaných mezisnímků (DLSS pomocí AI, FSR 3 bez AI)
 - **Tensor cores** – akcelerace maticových výpočtů (AI)
@@ -2981,8 +3215,11 @@ Hra pošle grafické kartě seznam objektů (postava, budovy, terén) složenýc
 | **Metal** | Apple |
 | **CUDA** (NVIDIA), **OpenCL**, ROCm (AMD) | **výpočty na GPU (GPGPU)** |
 
+- **API** (Application Programming Interface) – jednotné rozhraní, přes které hra řekne „nakresli tento trojúhelník s touto texturou“, aniž by musela znát konkrétní kartu. Ovladač výrobce pak požadavek převede pro svůj čip.
+- **GPGPU** – použití grafického čipu pro obecné výpočty mimo grafiku.
+
 ## Parametry grafické karty
-- **Výkon GPU** – počet jader (shaderů), **frekvence**, výkon v **TFLOPS**
+- **Výkon GPU** – počet jader (shaderů), **frekvence**, výkon v **TFLOPS** (biliony operací s desetinnými čísly za sekundu; jako orientační číslo, karty různých výrobců a generací se jím nedají přesně srovnat)
 - **Velikost VRAM** – 8 GB minimum pro hry, 12–16 GB pro 1440p/4K, 24–32 GB pro AI
 - **Propustnost paměti** – kolik dat stihne GPU přečíst z VRAM za sekundu; roste se **šířkou sběrnice** a **rychlostí pamětí** (stovky GB/s až přes 1 TB/s)
 - **TGP / TBP** – spotřeba celé karty → dimenzování zdroje
@@ -3077,11 +3314,16 @@ Hra pošle grafické kartě seznam objektů (postava, budovy, terén) složenýc
 : Červená křivka je původní analogový signál. Svislé čáry jsou **okamžiky vzorkování** (vzorkovací frekvence), modré body jsou naměřené vzorky. Svislá osa má 16 úrovní 0–15, tedy **4bitové kvantování**: každý vzorek se zaokrouhlí na nejbližší úroveň a uloží jako číslo. Čím víc úrovní (16 bitů = 65 536) a vzorků za sekundu, tím věrnější zvuk.
 
 - **Zvuk** = mechanické vlnění vzduchu; člověk slyší **20 Hz – 20 kHz**
+- **Frekvence** určuje výšku tónu (basy desítky Hz, výšky tisíce Hz), **amplituda** hlasitost. Hlasitost se udává v **decibelech (dB)** – logaritmická stupnice, +10 dB vnímáme zhruba jako dvojnásobnou hlasitost.
+- **Analogový** signál se mění plynule (napětí z mikrofonu přesně kopíruje tlak vzduchu), **digitální** je řada čísel naměřených v jednotlivých okamžicích.
+
+> **Analogie:** Digitalizace zvuku je jako natáčení filmu: kamera nezachytí pohyb plynule, ale nafotí 24 snímků za sekundu, a když se rychle promítnou, vypadá to plynule. Vzorkovací frekvence je „počet snímků“ zvuku za sekundu (44 100), bitová hloubka určuje, jak jemně se změří hodnota v každém snímku.
 - **Digitalizace** (pulzně kódová modulace, **PCM**):
   1. **Vzorkování** – hodnota signálu se měří v pravidelných intervalech (vzorkovací frekvence)
   2. **Kvantování** – každý vzorek se zaokrouhlí na jednu z 2ⁿ úrovní (bitová hloubka)
   3. **Kódování** – zápis vzorků jako binárních čísel
 - **Shannonův–Nyquistův teorém**: vzorkovací frekvence musí být **větší než dvojnásobek** nejvyšší frekvence signálu → **44,1 kHz** zachytí až 22 kHz; jinak vzniká **aliasing**
+  - **Aliasing** – příliš vysoký tón, který se vzorkuje málo často, se po převodu ozve jako jiný, nižší (falešný) tón. Stejný jev je vidět ve filmu, kde se kola rozjíždějícího se auta zdánlivě točí pozpátku. Proto je před A/D převodníkem filtr, který příliš vysoké frekvence odstraní.
 
 | Parametr | CD | Studio / video | Hi-Res |
 |---|---|---|---|
@@ -3101,7 +3343,7 @@ Hra pošle grafické kartě seznam objektů (postava, budovy, terén) složenýc
 |---|---|
 | **A/D převodník (ADC)** | analogový signál z mikrofonu/linky → digitální |
 | **D/A převodník (DAC)** | digitální → analogový pro reproduktory / sluchátka |
-| **DSP** (signálový procesor) | efekty, ekvalizér, prostorový zvuk, potlačení šumu |
+| **DSP** (signálový procesor) | efekty, ekvalizér, prostorový zvuk, potlačení šumu (čip specializovaný na rychlé matematické úpravy signálu) |
 | **Zesilovač** | **sluchátkový** zesilovač, předzesilovač mikrofonu |
 | **Kodek** | integrovaný čip s ADC + DAC (Realtek ALC) |
 | **Rozhraní** | k počítači – PCIe, USB, HD Audio (na desce) |
@@ -3139,11 +3381,13 @@ Hra pošle grafické kartě seznam objektů (postava, budovy, terén) složenýc
 | **TRRS jack 3,5 mm** | 4 kontakty | headset (sluchátka + mikrofon) |
 
 ## Parametry kvality
-- **SNR** (odstup signálu od šumu) – dB, čím víc, tím lépe (> 100 dB kvalitní)
+- **SNR** (odstup signálu od šumu) – dB, čím víc, tím lépe (> 100 dB kvalitní); udává, o kolik je užitečný zvuk silnější než šum, který karta přidává sama
 - **THD+N** (harmonické zkreslení + šum) – %, čím méně, tím lépe
 - **Frekvenční rozsah** – 20 Hz – 20 kHz s minimálním zvlněním
 - **Dynamický rozsah**, přeslech mezi kanály
-- **Latence** – zpoždění mezi vstupem a výstupem (důležité pro nahrávání – ovladače **ASIO**)
+- **Latence** – zpoždění mezi vstupem a výstupem (důležité pro nahrávání – ovladače **ASIO**). Zpěvák, který se slyší ve sluchátkách se zpožděním 50 ms, začne být rozhozený; ASIO obchází část zvukového systému Windows a zpoždění snižuje na jednotky ms.
+- **Symetrické (balanced) vedení** u XLR – signál jde dvěma vodiči v opačné fázi; rušení se do obou naindukuje stejně a na vstupu se odečte. Proto lze vést mikrofonní kabel desítky metrů bez brumu.
+- **Phantomové napájení 48 V** – napětí posílané po mikrofonním kabelu; potřebují ho kondenzátorové mikrofony, které mají uvnitř elektroniku.
 - **Výstupní impedance** a výkon pro sluchátka (vysokoimpedanční sluchátka potřebují zesilovač)
 
 ## Prostorový zvuk
@@ -3160,6 +3404,9 @@ Hra pošle grafické kartě seznam objektů (postava, budovy, terén) složenýc
 | **AAC, Opus, Ogg Vorbis** | ztrátová | streamování, lepší kvalita při stejném toku |
 
 **Ztrátová komprese** odstraní složky, které člověk neslyší (maskování), **bezeztrátová** zachová původní data.
+
+- **Maskování** – hlasitý zvuk „přehluší“ tišší zvuk o podobné frekvenci, který znějí současně nebo těsně po něm; ucho ho stejně nevnímá, takže ho kodér nemusí ukládat. Na tomto **psychoakustickém modelu** stojí MP3 i AAC.
+- **Bezeztrátová** komprese funguje jako ZIP – po rozbalení jsou data bit po bitu stejná jako originál, jen se ušetří méně místa.
 
 ## Historie zvuku v PC
 - **1981** – IBM PC měl jen **PC speaker** (jednoduché pípání).
@@ -3236,9 +3483,10 @@ Mikrofon s konektorem XLR se připojí do externího **USB audio rozhraní**, kt
 ~~~text
 [podsvícení LED] → [polarizátor] → [tekuté krystaly + TFT tranzistory] → [barevné filtry RGB] → [polarizátor] → oko
 ~~~
+- **Polarizace** – světlo kmitá v různých směrech; polarizační filtr propustí jen kmity v jednom směru (podobně jako plot ze svislých latěk propustí jen švihadlo kmitající nahoru a dolů). Dva filtry otočené o 90° světlo zastaví úplně.
 - Krystaly samy nesvítí – **natáčejí polarizaci** podle napětí → propustí víc nebo méně světla
-- Každý subpixel řídí **tranzistor TFT** (aktivní matice)
-- Podsvícení: **Edge-lit** (LED po okraji), **Direct-lit**, **Mini-LED** s **lokálním stmíváním (FALD)**
+- Každý subpixel řídí **tranzistor TFT** (aktivní matice) – tenkovrstvý tranzistor přímo na skle, který drží napětí subpixelu po celou dobu snímku; Full HD panel jich má přes 6 milionů
+- Podsvícení: **Edge-lit** (LED po okraji), **Direct-lit**, **Mini-LED** s **lokálním stmíváním (FALD)** – podsvícení je rozdělené na stovky až tisíce zón a v tmavých částech obrazu se zóny ztlumí, takže černá je tmavší
 - Černá nikdy není úplně černá – podsvícení prosvítá (**blooming**, **backlight bleeding**)
 
 ### Zjednodušeně
@@ -3251,11 +3499,15 @@ LCD funguje jako **okenice před lampou**: podsvícení svítí stále a tekuté
 | **VA** (Vertical Alignment) | střední (smazávání v tmavých scénách) | **vysoký (3000–5000:1)** | dobré barvy | střední | filmy, zakřivené monitory |
 | **IPS** (In-Plane Switching) | rychlá (moderní 1 ms) | střední (1000:1), **IPS glow** | **nejlepší barvy a úhly (178°)** | střední–vyšší | grafika, kancelář, hry |
 
+- Panely se liší tím, **jak se krystaly natáčejí**: u TN se šroubovitě zkrucují, u VA stojí svisle a sklápějí se, u IPS se otáčejí v rovině displeje. Natáčení v rovině (IPS) způsobuje, že se barvy při pohledu ze strany téměř nemění.
+- **IPS glow** – slabé světlé zabarvení rohů tmavého obrazu při pohledu z blízka nebo ze strany.
+
 ## OLED
 - Každý subpixel je samostatná organická LED → **dokonalá černá** (pixel zhasne), **nekonečný kontrast**
 - **Odezva ~0,03 ms**, široké úhly, tenké a ohebné displeje
 - Varianty: **WOLED** (LG – bílé subpixely + filtry), **QD-OLED** (Samsung – kvantové tečky, sytější barvy)
 - Nevýhody: **vypalování (burn-in)** statických prvků, nižší jas na celé ploše, cena
+  - **Burn-in** – organický materiál stárne tím rychleji, čím víc svítí. Když je na obrazovce dlouho stále stejný prvek (logo stanice, hlavní panel), jeho subpixely zestárnou víc a obrys zůstane slabě vidět. Monitory se brání posouváním obrazu o pár pixelů a údržbou panelu ve vypnutém stavu.
 - Mobily (AMOLED), televize, herní monitory
 
 ### LCD × OLED – shrnutí
@@ -3284,6 +3536,10 @@ LCD funguje jako **okenice před lampou**: podsvícení svítí stále a tekuté
 | **Pozorovací úhly** | změna obrazu při pohledu ze strany | 178° IPS |
 | Input lag | zpoždění vstupu | ms |
 
+- **cd/m² (nit)** – jednotka jasu, tedy kolik světla vyzařuje plocha; v kanceláři stačí 250–350 nitů, HDR potřebuje výrazně víc.
+- **Gamut** – „paleta“ barev, kterou monitor umí zobrazit; **sRGB** je základ pro web a kancelář, **DCI-P3** pro filmy a HDR, **Adobe RGB** pro tiskovou grafiku. Údaj „100 % sRGB“ znamená, že monitor pokryje celou tuto paletu.
+- **GtG (gray-to-gray)** – doba, za kterou pixel přejde z jednoho odstínu šedi na jiný.
+
 ### Na co parametry v praxi mají vliv
 - **Úhlopříčka a rozlišení** spolu souvisí: 27" Full HD má viditelné pixely a neostrý text, 27" QHD je ostrý. U 4K na malém monitoru je nutné **škálování** (125–150 %).
 - **Obnovovací frekvence** – kolikrát za sekundu se obraz překreslí. 144 Hz je oproti 60 Hz znát i při běžném pohybu myší, ve hrách je obraz plynulejší.
@@ -3292,8 +3548,10 @@ LCD funguje jako **okenice před lampou**: podsvícení svítí stále a tekuté
 
 ## Technologie a funkce
 - **Adaptivní synchronizace** – **G-Sync** (NVIDIA), **FreeSync** (AMD), VESA AdaptiveSync → frekvence monitoru se přizpůsobí FPS grafické karty → **bez trhání obrazu (tearing)** a zasekávání
+  - **Tearing** vzniká, když grafika pošle nový snímek v době, kdy monitor ještě vykresluje předchozí – horní část obrazu je ze starého snímku, dolní z nového a na rozhraní je vidět „trhlina“. Adaptivní synchronizace nechá monitor počkat na hotový snímek.
 - **HDR** (High Dynamic Range) – vyšší jas a kontrast; certifikace **VESA DisplayHDR 400–1400**, HDR10, Dolby Vision
 - **Flicker-free** (bez blikání PWM podsvícení), **filtr modrého světla**
+  - Levnější monitory snižují jas podsvícení rychlým blikáním (PWM, viz SPI 10); oko ho vědomě nevidí, ale může způsobovat únavu a bolest hlavy. Flicker-free monitory regulují jas plynulou změnou proudu.
 - **Kalibrace** barev (kolorimetr) – profesionální grafika
 - **Matný × lesklý** povrch
 - **Ergonomie** – nastavení výšky, náklonu, otočení (pivot), **VESA** úchyt (75/100 mm)
@@ -3316,7 +3574,7 @@ LCD funguje jako **okenice před lampou**: podsvícení svítí stále a tekuté
 | **USB-C / Thunderbolt** | DP Alt Mode | notebooky |
 
 ## Výpočet a výběr
-- Datový tok roste s rozlišením × frekvencí × barevnou hloubkou → 4K@144 Hz potřebuje HDMI 2.1 nebo DP 1.4 s DSC
+- Datový tok roste s rozlišením × frekvencí × barevnou hloubkou → 4K@144 Hz potřebuje HDMI 2.1 nebo DP 1.4 s DSC (**Display Stream Compression** – vizuálně bezeztrátová komprese obrazu v kabelu)
 - **Kancelář**: 24–27" IPS, Full HD/QHD, 60–100 Hz, ergonomický stojan
 - **Hry**: 27" QHD, 144–240 Hz, IPS/OLED, adaptivní synchronizace
 - **Grafika / foto**: IPS 4K, pokrytí Adobe RGB/DCI-P3, kalibrace, 10 bit
@@ -3385,6 +3643,8 @@ LCD funguje jako **okenice před lampou**: podsvícení svítí stále a tekuté
 - **Formát**: plná (100 %), TKL (bez numerické části), 75 %, 60 %
 - **Princip snímání**: **matice** řádků a sloupců, řadič zjistí stisknutou klávesu a pošle **scan kód**
 - **Anti-ghosting, N-key rollover** – správné rozpoznání více kláves současně
+  - **Ghosting** – při stisku tří kláves v rozích „obdélníku“ matice proud proteče oklikou a řadič uvidí i čtvrtou, nestisknutou klávesu. Klávesnice to řeší diodou u každého spínače nebo zablokováním podezřelé kombinace. **N-key rollover** = správně se rozpozná libovolný počet současně stisknutých kláves.
+- **Debouncing** – kontakt spínače při stisku několikrát „zakmitá“; řadič proto stav chvíli ověřuje, aby jeden stisk nenapsal více znaků
 - **Polling rate** – jak často posílá stav (125 Hz – 8000 Hz)
 - Ergonomické klávesnice (dělené), podsvícení
 
@@ -3409,9 +3669,9 @@ Proto stejná klávesa může napsat „z“ nebo „y“ podle nastaveného jaz
 Optický senzor pořizuje **tisíce snímků za sekundu** a z posunu textury povrchu vypočítá pohyb.
 
 ### Parametry myši
-- **DPI / CPI** – citlivost: počet bodů na palec pohybu (800–30 000)
-- **Polling rate** – frekvence hlášení PC (125 / 1000 / 8000 Hz)
-- **IPS a zrychlení** – max. rychlost sledování
+- **DPI / CPI** – citlivost: počet bodů na palec pohybu (800–30 000); při 1600 DPI se kurzor po posunu myši o 2,54 cm posune o 1600 pixelů. Vyšší DPI neznamená automaticky lepší myš – většina hráčů používá 400–1600.
+- **Polling rate** – frekvence hlášení PC (125 / 1000 / 8000 Hz); při 1000 Hz posílá myš polohu každou milisekundu
+- **IPS a zrychlení** – max. rychlost sledování (IPS zde znamená *inches per second*, tedy palce za sekundu, nesouvisí s IPS panely monitorů)
 - Hmotnost, ergonomie (pro praváky, symetrická), počet tlačítek, **kolečko** (rolování)
 - Připojení: USB kabel, **2,4 GHz přijímač** (nízká latence – hry), **Bluetooth** (bez přijímače)
 
@@ -3448,6 +3708,10 @@ Pod myší je **LED** nebo **laser**, který osvětluje povrch, a malá **kamera
 | Použití | starší průmyslové panely, terminály | **mobily, tablety, notebooky** |
 | Odolnost a citlivost | levná, méně citlivá | citlivá, kvalitní sklo |
 
+- **Kapacitní dotyk – zjednodušeně**: pod sklem je mřížka průhledných vodičů s malým elektrickým polem. Lidské tělo je vodivé, takže prst pole v místě dotyku „odsaje“ a řadič podle změny v řádcích a sloupcích spočítá polohu – i více prstů najednou. Rukavice prst izoluje, proto nefunguje.
+- **Hallova sonda** – snímač magnetického pole; v joysticku nebo klávesnici měří polohu magnetu bez kontaktu, takže se neopotřebovává (na rozdíl od potenciometru, jehož jezdec se časem otře a joystick „ujíždí“).
+- **Grafický tablet** – mřížka cívek v tabletu vysílá elektromagnetické pole, které pero bez baterie napájí a pero odpoví signálem s informací o tlaku a poloze.
+
 ## Ostatní vstupní zařízení
 - **Skener** – plochý (CCD/CIS snímač), dokumentový s podavačem (ADF), 3D skener; **OCR** převede obraz na text; rozlišení v **DPI** (300–1200)
 - **Čtečky kódů** – **čárový kód** (EAN), **QR kód**, **RFID / NFC** čipy
@@ -3458,7 +3722,7 @@ Pod myší je **LED** nebo **laser**, který osvětluje povrch, a malá **kamera
 - **Senzory** – akcelerometr, gyroskop, GPS (mobily)
 
 ## Rozhraní pro připojení
-- **USB** – třída **HID** (Human Interface Device) – funguje bez speciálních ovladačů
+- **USB** – třída **HID** (Human Interface Device) – funguje bez speciálních ovladačů. Standard přesně popisuje, jak zařízení oznámí „jsem klávesnice“ a v jakém tvaru posílá data, takže operační systém má jeden univerzální ovladač pro všechny klávesnice a myši.
 - Historicky **PS/2** (fialová klávesnice, zelená myš), sériový port
 - **Bluetooth** (HID profil), **2,4 GHz** proprietární přijímače (Logitech Unifying/Bolt)
 
@@ -3520,6 +3784,7 @@ Pod myší je **LED** nebo **laser**, který osvětluje povrch, a malá **kamera
 - **Bezdotykové (nonimpact)** – inkoustové, laserové, termální, sublimační
 - **Úhozové (impact)** – jehličkové; tisknou úderem přes pásku → umí **průpisy**
 - **Podle barev**: černobílé × barevné (**CMYK** – azurová, purpurová, žlutá, černá; subtraktivní míchání)
+- Odstíny a šedé tóny tiskárna vytváří **rastrováním** – barva je buď nanesená, nebo není, a světlejší místo vznikne z řidších teček (stejně jako novinová fotka pod lupou).
 - **Multifunkční zařízení (MFP)** – tisk + sken + kopírování (+ fax)
 
 ### RGB × CMYK
@@ -3541,6 +3806,8 @@ Pod myší je **LED** nebo **laser**, který osvětluje povrch, a malá **kamera
 Levná inkoustová tiskárna za 1 500 Kč má cartridge na ~200 stran za 500 Kč, tedy **2–3 Kč za stránku**. Laserová tiskárna za 4 000 Kč má toner na ~3 000 stran za 1 500 Kč, tedy **asi 50 haléřů za stránku**. Kdo tiskne 300 stran měsíčně, laserová tiskárna se mu vyplatí za několik měsíců. Kdo tiskne pár fotek ročně, vystačí s inkoustovou nebo tankovou – u inkoustové ale hrozí **zaschnutí trysek**, když se dlouho netiskne.
 
 ## Laserová tiskárna – fáze tisku
+> **Analogie:** Princip je podobný, jako když se nabitým balonkem přitahují papírky: válec se elektricky nabije, laser „nakreslí“ obraz změnou náboje a jemný prášek (toner) se přichytí jen tam, kam má. Pak se prášek přenese na papír a teplem se do něj zažehlí.
+
 1. **Nabití** – válec (fotoválec) se nabije
 2. **Osvit** – **laser** vybije místa podle obrazu → vznikne elektrostatický obraz
 3. **Vyvolání** – **toner** (prášek) ulpí na vybitých místech
@@ -3555,7 +3822,8 @@ Levná inkoustová tiskárna za 1 500 Kč má cartridge na ~200 stran za 500 Kč
 - **Měsíční zatížení (duty cycle)**
 - **Formát** – A4, A3; **oboustranný tisk (duplex)**
 - **Připojení** – USB, **Ethernet**, **Wi-Fi**, Wi-Fi Direct, AirPrint, cloudový tisk
-- Jazyk tiskárny: **PCL**, **PostScript**, PDF
+- Jazyk tiskárny: **PCL**, **PostScript**, PDF – popis stránky, který ovladač tiskárně posílá (kde je jaký text, písmo, obrázek); tiskárna si podle něj stránku sama „vykreslí“
+- **Tiskový server a fronta** – počítače posílají úlohy na server, ten je řadí do fronty a postupně předává tiskárně; správce vidí, kdo co tiskne, a může úlohy rušit
 - Síťová tiskárna – tiskový server, fronta, správa (PSS 9 – rezervace IP)
 
 ### Instalace síťové tiskárny – postup
@@ -3586,6 +3854,8 @@ Levná inkoustová tiskárna za 1 500 Kč má cartridge na ~200 stran za 500 Kč
 | **DMLS / SLM** | spékání kovového prášku | kovy | letectví, medicína |
 
 - Postup: **3D model (CAD, STL/3MF)** → **slicer** (PrusaSlicer, Cura) rozřeže na vrstvy → **G-code** → tisk
+  - **STL** popisuje povrch tělesa sítí trojúhelníků; **slicer** („kráječ“) model rozřeže na tenké vodorovné vrstvy a spočítá dráhu trysky; **G-code** je textový seznam příkazů typu „jeď na souřadnici X, Y rychlostí… a vytlač tolik plastu“ – stejný jazyk používají CNC frézky.
+- **Podpory** – pomocné sloupky pod převisy, protože plast nelze tisknout „do vzduchu“; po tisku se odlomí. **Výplň (infill)** – vnitřek výtisku není plný, ale vyplněný mřížkou (např. 20 %), což šetří materiál i čas.
 - Parametry: výška vrstvy (0,1–0,3 mm), výplň (infill), podpory, teplota trysky a podložky
 - Mechanika: **krokové motory** (SPI 7), řízení mikrořadičem (SPI 8)
 
@@ -3615,6 +3885,10 @@ Levná inkoustová tiskárna za 1 500 Kč má cartridge na ~200 stran za 500 Kč
 |---|---|---|
 | **LCD** | 3 LCD panely (R, G, B) | dobré barvy, levnější |
 | **DLP** | čip **DMD s mikrozrcátky**, barevný kotouč | vysoký kontrast, ostrost, efekt duhy |
+
+- **DMD** – čip s miliony mikroskopických zrcátek (jedno na pixel), která se tisíckrát za sekundu naklápějí a odrážejí světlo do objektivu nebo mimo něj. Barvy vznikají rychle se točícím barevným kotoučem; citlivější lidé mohou při pohybu očí vidět barevné záblesky (**efekt duhy**).
+- **ANSI lumen** – měřený světelný tok projektoru; do zatemněné třídy stačí ~2500 lm, do světlé místnosti 4000 lm a víc.
+- **Projekční poměr** – vzdálenost od plátna / šířka obrazu; poměr 0,5 znamená, že z 1 m vznikne obraz široký 2 m.
 | **LCoS** | tekuté krystaly na křemíku | vysoká kvalita, drahé |
 
 - Zdroj světla: výbojka (životnost ~5 000 h) × **LED** / **laser** (20 000 h+)
@@ -3624,6 +3898,7 @@ Levná inkoustová tiskárna za 1 500 Kč má cartridge na ~200 stran za 500 Kč
 ## Zvukové výstupy
 - **Reproduktory** – pasivní / aktivní (vlastní zesilovač), soustavy 2.0, 2.1, 5.1
 - **Sluchátka** – uzavřená / otevřená, **ANC** (aktivní potlačení hluku), bezdrátová Bluetooth
+  - **ANC** – mikrofony snímají okolní hluk a sluchátka k němu přehrávají stejný zvuk s opačnou fází; vlny se navzájem odečtou. Nejlépe to funguje u stálého hluku (motor letadla, vlak).
 - Princip reproduktoru: cívka v magnetickém poli rozkmitá **membránu**
 
 ## Ekologie a provoz
@@ -3652,6 +3927,8 @@ Levná inkoustová tiskárna za 1 500 Kč má cartridge na ~200 stran za 500 Kč
 - Technik IT řeší hlavně **webkamery**, **IP kamery** pro kamerové systémy, přenos a ukládání fotek a videí a **formáty souborů**.
 - Princip je stejný jako u každého snímání: světlo → elektrický signál → **A/D převod** → čísla → zpracování a komprese.
 
+> **Analogie:** Fotoaparát je podobný oku: **objektiv** je čočka, **clona** je zornice (zúží se na světle), **závěrka** je víčko, **snímač** je sítnice a **obrazový procesor** je mozek, který z vjemů složí výsledný obraz.
+
 ## Cesta obrazu
 ~~~text
 scéna → [OBJEKTIV] → [CLONA] → [ZÁVĚRKA] → [SNÍMAČ CMOS + Bayerova maska]
@@ -3674,6 +3951,8 @@ scéna → [OBJEKTIV] → [CLONA] → [ZÁVĚRKA] → [SNÍMAČ CMOS + Bayerova 
 - Pixel (fotodioda) měří jen **intenzitu** světla → barvu dodá **Bayerova maska** (filtry R-G-G-B, 50 % zelených), chybějící barvy se dopočítají (**demozaikování**)
 - **BSI** (podsvícený) a **stacked** (vrstvený) CMOS → více světla, rychlejší čtení
 - **Rolling shutter** – čtení po řádcích → deformace rychle se pohybujících objektů; **global shutter** čte vše najednou
+  - Příklad: vrtule letadla nebo projíždějící auto vyfocené mobilem vypadá zakřiveně, protože horní řádky se přečetly o několik milisekund dřív než dolní.
+- **Fotodioda** – polovodičová součástka, ve které dopadající světlo uvolní elektrony; čím víc světla, tím větší náboj se během expozice nasbírá.
 
 ### Velikost snímače
 | Formát | Rozměr | Crop faktor | Použití |
@@ -3695,6 +3974,11 @@ Jednotlivý pixel snímače měří jen **množství světla**, ne jeho barvu. P
 | **Clona (f-číslo)** – f/1,8 … f/16 | velikost otvoru → množství světla | **hloubka ostrosti**: malé f-číslo = **rozmazané pozadí** |
 | **Čas závěrky** – 1/4000 s … 30 s | doba osvitu | **pohybová neostrost**: krátký čas zmrazí pohyb, dlouhý rozmaže |
 | **ISO** – 100 … 25 600+ | **citlivost** (zesílení signálu) | vyšší ISO = **víc šumu** |
+
+> **Analogie:** Expozice je jako napouštění kbelíku vodou. **Clona** je šířka kohoutku, **čas** je doba, po kterou voda teče, a **ISO** je jako dodatečné „dolití“ – kbelík se naplní, ale přimíchá se nečistota (šum). Stejného výsledku lze dosáhnout širokým kohoutkem nakrátko nebo úzkým nadlouho.
+
+- **Hloubka ostrosti** – jak velká část scény před a za zaostřeným místem je ostrá; portréty s rozmazaným pozadím mají malou hloubku ostrosti, krajinky velkou.
+- **Šum** – náhodné barevné a jasové tečky, vzniklé zesílením slabého signálu snímače spolu s jeho elektrickým „šuměním“.
 
 - Menší f-číslo = **větší** otvor (f/2 propustí 4× víc světla než f/4)
 - **1 EV** (stupeň expozice) = dvojnásobek / polovina světla
@@ -3730,7 +4014,7 @@ Fotograf chce ostrého běžce. Zvolí **krátký čas** (1/500 s), aby pohyb ne
 | **TIFF, PNG** | bezeztrátové | tisk, archivace |
 
 - **EXIF** – metadata snímku: čas, clona, ISO, objektiv, **GPS poloha** (pozor na soukromí)
-- **Vyvážení bílé (WB)** – korekce barevné teploty světla (K)
+- **Vyvážení bílé (WB)** – korekce barevné teploty světla (K); žárovka svítí do oranžova (~2700 K), denní světlo ~5500 K, stín do modra (~7000 K). Oko si barvy přizpůsobí samo, fotoaparát musí přepočítat barvy tak, aby bílá vyšla bílá.
 
 ### JPEG × RAW v praxi
 - **JPEG** – fotoaparát fotku sám upraví (barvy, ostrost, šum) a **ztrátově zkomprimuje**. Soubor je malý a hned použitelný.
@@ -3742,6 +4026,7 @@ Fotograf chce ostrého běžce. Zvolí **krátký čas** (1/500 s), aby pohyb ne
 - **Snímková frekvence (fps)**: 24 (film), 25/30, 50/60, 120+ (zpomalené záběry)
 - **Kodeky**: **H.264 (AVC)**, **H.265 (HEVC)** – poloviční velikost, **AV1**; profesionální ProRes, RAW video
 - **Kontejnery**: MP4, MOV, MKV
+- **Kodek × kontejner**: kodek určuje, *jak* je obraz a zvuk zkomprimovaný; kontejner je „obálka“ (soubor), která obsahuje video, zvuk, titulky a metadata pohromadě. Soubor .mp4 tak může obsahovat video H.264 i H.265.
 - **Datový tok** (Mb/s), **bitová hloubka** 8/10 bit, **barevné profily** (Log pro střih)
 - Typy: videokamery, **webkamery** (USB, UVC), **IP kamery** (dohled – PoE, RTSP, NVR), akční kamery, drony
 
@@ -3774,6 +4059,7 @@ Každý snímek Full HD má přes 2 miliony pixelů, každý pixel 3 bajty barvy
 
 ## IP kamery a kamerové systémy
 - **IP kamera** posílá video po síti; napájí se přes **PoE** a jedním kabelem tak dostane data i proud.
+- **UVC** (USB Video Class) u webkamer – podobně jako HID u klávesnic: standardní třída USB, díky které webkamera funguje bez instalace ovladačů.
 - Záznam ukládá **NVR** (síťový videorekordér) na HDD – vhodné jsou disky pro nepřetržitý zápis (SPI 20).
 - Obraz se přenáší protokolem **RTSP**, kamery se často dodávají s výchozím heslem – nutné ho změnit a kamery oddělit do **vlastní VLAN** (PSS 21), aby nebyly přístupné z internetu.
 - Funkce: noční vidění (IR přisvícení), detekce pohybu, rozpoznání osob a SPZ.

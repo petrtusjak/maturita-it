@@ -1,6 +1,6 @@
 # Zdroje obrázků
 
-Obrázky ve složce `img/` pocházejí z [Wikimedia Commons](https://commons.wikimedia.org/) a jsou pod svobodnými licencemi (volné dílo, CC0, CC BY, CC BY-SA, GFDL). Obrázky pod CC BY-SA a GFDL lze dál šířit jen pod stejnou licencí. Fotky byly zmenšeny na šířku 1280 px, jinak jsou obrázky beze změny. Čtyři schémata s českými popisky (označená „vlastní dílo“) byla nakreslena přímo pro tento web a jsou pod CC0.
+Obrázky ve složce `img/` pocházejí z [Wikimedia Commons](https://commons.wikimedia.org/) a jsou pod svobodnými licencemi (volné dílo, CC0, CC BY, CC BY-SA, GFDL). Obrázky pod CC BY-SA a GFDL lze dál šířit jen pod stejnou licencí. Fotky byly zmenšeny na šířku 1280 px, jinak jsou obrázky beze změny. Šest schémat a grafů s českými popisky (označená „vlastní dílo“) byla nakreslena přímo pro tento web a jsou pod CC0.
 
 | Soubor | Otázka | Původní soubor | Autor | Licence |
 |---|---|---|---|---|
@@ -56,6 +56,8 @@ Obrázky ve složce `img/` pocházejí z [Wikimedia Commons](https://commons.wik
 | `spi/10-pwm.png` | SPI 10 | [Duty Cycle Examples.png](https://commons.wikimedia.org/wiki/File:Duty_Cycle_Examples.png) | Thewrightstuff | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) |
 | `spi/11-iiot.png` | SPI 11 | [IIoT Architecture.png](https://commons.wikimedia.org/wiki/File:IIoT_Architecture.png) | Paul McLaughlin, Rohan McAdam | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) |
 | `spi/12-smycka.svg` | SPI 12 | [Feedback loop with descriptions.svg](https://commons.wikimedia.org/wiki/File:Feedback_loop_with_descriptions.svg) | Orzetto | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) |
+| `spi/12-prechod.svg` | SPI 12 | – | vlastní dílo | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| `spi/12-stabilita.svg` | SPI 12 | – | vlastní dílo | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) |
 | `spi/13-vonneumann.svg` | SPI 13 | [Von Neumann Architecture.svg](https://commons.wikimedia.org/wiki/File:Von_Neumann_Architecture.svg) | Kapooht | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0) |
 | `spi/14-zdroj.jpg` | SPI 14 | [ATX Computer power supply unit.jpg](https://commons.wikimedia.org/wiki/File:ATX_Computer_power_supply_unit.jpg) | Dmitry Makeev | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) |
 | `spi/15-deska.svg` | SPI 15 | [ASRock K7VT4A Pro Mainboard Labeled English.svg](https://commons.wikimedia.org/wiki/File:ASRock_K7VT4A_Pro_Mainboard_Labeled_English.svg) | user:Moxfyre | [CC BY-SA 2.5](https://creativecommons.org/licenses/by-sa/2.5) |
