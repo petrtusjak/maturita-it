@@ -1607,20 +1607,6 @@ Platí kompromis: **čím větší dosah a menší spotřeba, tím méně dat**.
 | **Sensor** | **snímač** | teploměr, který teplotu měří |
 | **Measured output** | **naměřená hodnota** | údaj ze snímače, který jde zpět do porovnávacího členu |
 
-~~~text
- w ──►(+)── e ──►[REGULÁTOR]── u ──►[AKČNÍ ČLEN]──►[REGULOVANÁ SOUSTAVA]──┬──► y
-       ▲ −                                               ▲ z (porucha)     │
-       └────────────────────[SNÍMAČ (měřicí člen)]◄──────────────────────┘
-~~~
-
-| Značka | Veličina | Co znamená | Příklad (vytápění) |
-|---|---|---|---|
-| **w** | **žádaná hodnota** (setpoint) | hodnota, které chceme dosáhnout | 21 °C nastavených na termostatu |
-| **y** | **regulovaná veličina** | skutečná hodnota, kterou regulujeme a měříme | teplota v místnosti |
-| **e = w − y** | **regulační odchylka** | rozdíl mezi přáním a skutečností; regulátor se ji snaží srazit na nulu | 21 − 19 = 2 °C (je zima, topit) |
-| **u** | **akční veličina** | výstup regulátoru – jak silně zasahuje do soustavy | výkon kotle, otevření ventilu |
-| **z** | **porucha** | vnější vliv, který regulovanou veličinu mění bez našeho přání | otevřené okno, mráz venku |
-
 ### Bloky smyčky
 - **Regulátor** – „mozek“: z odchylky vypočítá zásah (termostat, PLC, mikrořadič).
 - **Akční člen** – „ruka“: zásah fyzicky provede (ventil, stykač topení, motor, frekvenční měnič).
