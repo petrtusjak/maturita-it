@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="cs" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Maturitní otázky z IT – SPŠ Ostrov 2026/2027</title>
+  <meta name="description" content="Neoficiální studentské zápisky k maturitním tématům PSS (25) a SPI (26), obor 18-20-M/01 Informační technologie, SPŠ Ostrov, školní rok 2026/2027.">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <script>
+    /* Nastaví téma před vykreslením, aby stránka neblikla */
+    (function () {
+      var t = null;
+      try { t = localStorage.getItem("maturita:theme"); } catch (e) {}
+      if (!t) t = window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      document.documentElement.setAttribute("data-theme", t);
+    })();
+  </script>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#content">Přeskočit na obsah</a>
+
+  <header class="topbar">
+    <button type="button" class="icon-btn menu-btn" id="menu-toggle" aria-controls="sidebar" aria-expanded="false" aria-label="Otevřít seznam otázek">
+      <svg class="icon icon-open" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/></svg>
+      <svg class="icon icon-close" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+    </button>
+
+    <a class="brand" href="#/">
+      <span class="brand-name">Maturita IT</span>
+      <span class="brand-meta">SPŠ Ostrov · 2026/27</span>
+    </a>
+
+    <nav class="set-tabs" id="set-tabs" aria-label="Okruhy otázek"></nav>
+
+    <div class="search-slot-top" id="search-slot-top">
+      <div class="search-box" id="search-box" role="search">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input type="search" id="search" placeholder="Hledat číslo, název nebo pojem" aria-label="Hledat v otázkách" autocomplete="off" spellcheck="false">
+      </div>
+    </div>
+
+    <div class="topbar-actions">
+      <button type="button" class="icon-btn search-open" id="search-open" aria-label="Hledat v otázkách">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      </button>
+      <button type="button" class="icon-btn" id="theme-toggle" aria-label="Přepnout na tmavý režim">
+        <svg class="icon icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>
+        <svg class="icon icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.9 4.9 1.4 1.4"/><path d="m17.7 17.7 1.4 1.4"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m4.9 19.1 1.4-1.4"/><path d="m17.7 6.3 1.4-1.4"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" id="sidebar" aria-label="Seznam otázek">
+      <div class="search-slot-side" id="search-slot-side"></div>
+      <div id="sidebar-list"></div>
+    </aside>
+    <div class="scrim" id="scrim" aria-hidden="true"></div>
+
+    <main class="main" id="content" tabindex="-1"></main>
+
+    <aside class="toc" id="toc" aria-label="Obsah otázky"></aside>
+  </div>
+
+  <noscript><p class="noscript">Pro zobrazení otázek je potřeba zapnutý JavaScript.</p></noscript>
+
+  <!-- Data otázek (upravuj tyto soubory) -->
+  <script src="data/pss.js"></script>
+  <script src="data/spi.js"></script>
+  <script src="data/zdroje.js"></script>
+  <!-- Logika webu -->
+  <script src="js/markdown.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

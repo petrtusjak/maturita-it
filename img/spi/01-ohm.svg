@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 400" width="520" height="400" font-family="DejaVu Sans, Arial, sans-serif">
+<rect width="520" height="400" fill="#fff"/>
+<polygon points="260,20 470,330 50,330" fill="#eef4fb" stroke="#1a1a1a" stroke-width="4" stroke-linejoin="round"/>
+<line x1="152" y1="180" x2="368" y2="180" stroke="#1a1a1a" stroke-width="3"/>
+<line x1="260" y1="180" x2="260" y2="330" stroke="#1a1a1a" stroke-width="3"/>
+<text x="260" y="150" font-size="84" text-anchor="middle" fill="#0b3d91" font-weight="bold">U</text>
+<text x="190" y="290" font-size="84" text-anchor="middle" fill="#0b3d91" font-weight="bold">I</text>
+<text x="330" y="290" font-size="84" text-anchor="middle" fill="#0b3d91" font-weight="bold">R</text>
+<text x="110" y="372" font-size="24" text-anchor="middle">U = R · I</text><text x="260" y="372" font-size="24" text-anchor="middle">I = U / R</text><text x="410" y="372" font-size="24" text-anchor="middle">R = U / I</text>
+</svg>

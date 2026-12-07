@@ -1,0 +1,21 @@
+# Systémové soubory
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editory
+.vscode/
+.idea/
+*.swp
+*~
+
+# Lokální pracovní soubory nástrojů
+.claude/
+.impeccable/
+CLAUDE.md
+CLAUDE.local.md
+PRODUCT.md
+DESIGN.md
+
+# Výstup workflow při lokálním testu
+_site/
