@@ -2440,24 +2440,26 @@ V praxi se kombinují: **optika** pro páteř mezi rozvaděči a budovami, **met
 > **Shrnutí:** **Firewall** je zařízení nebo software, který odděluje sítě s různou úrovní důvěry a podle **pravidel** propouští nebo blokuje provoz. Firewally se liší tím, jak hluboko paket zkoumají – od jednoduchého **paketového filtru** přes **stavový firewall** po **NGFW** s kontrolou aplikací. Funkčnost sítě a firewallu se ověřuje diagnostickými nástroji (ping, traceroute, nmap, Wireshark, logy).
 
 ## Proč firewall potřebujeme
+> **Analogie:** firewall je jako vrátnice firmy. Vrátný má seznam pravidel (kdo smí dovnitř, kam a kdy), kontroluje každého příchozího i odcházejícího a nepovolané nepustí. Stavový firewall si navíc pamatuje, kdo odešel ven, a pustí ho zpátky.
+
 - Síť připojená k internetu je neustále **skenována** a napadána automatickými nástroji (hledání otevřených portů, zkoušení hesel, zneužití zranitelností).
 - Firewall vytváří **hranici** mezi sítěmi s různou důvěrou a povolí jen provoz, který odpovídá bezpečnostní politice.
-- Chrání i **zevnitř ven** – zabrání malwaru v komunikaci s řídicím serverem, zaměstnancům v přístupu na nebezpečné weby a únikům dat.
-- Firewall je jen **jedna vrstva** ochrany (**defense in depth**) – nechrání před phishingem, slabými hesly ani útokem povoleným portem; doplňuje ho antivirus, aktualizace, zálohy a školení uživatelů.
+- Chrání i **zevnitř ven** – zabrání malwaru (škodlivému programu) v komunikaci s řídicím serverem útočníka, zaměstnancům v přístupu na nebezpečné weby a únikům dat.
+- Firewall je jen **jedna vrstva** ochrany (**defense in depth** – ochrana do hloubky, více vrstev za sebou jako hradby hradu) – nechrání před phishingem, slabými hesly ani útokem povoleným portem; doplňuje ho antivirus, aktualizace, zálohy a školení uživatelů.
 
 ### Vývoj firewallů
 1. **Konec 80. let** – první **paketové filtry** na routerech (ACL), posuzovaly jen hlavičky paketů.
 2. **90. léta** – **stavové firewally** (Check Point FireWall-1) a aplikační proxy.
-3. **2000+** – **UTM** zařízení, která spojila firewall, VPN, antivirus a filtrování webu.
-4. **Kolem 2010** – **NGFW** rozpoznává aplikace (nejen porty), uživatele a umí dešifrovat TLS.
-5. **Dnes** – cloudové firewally, **Zero Trust** (nedůvěřovat nikomu ani uvnitř sítě, ověřovat každý přístup) a mikrosegmentace v datových centrech.
+3. **2000+** – **UTM** zařízení (*Unified Threat Management*), která spojila firewall, VPN, antivirus a filtrování webu.
+4. **Kolem 2010** – **NGFW** (*Next-Generation Firewall*) rozpoznává aplikace (nejen porty), uživatele a umí dešifrovat TLS (šifrování HTTPS).
+5. **Dnes** – cloudové firewally, **Zero Trust** (nedůvěřovat nikomu ani uvnitř sítě, ověřovat každý přístup) a **mikrosegmentace** v datových centrech (pravidla až mezi jednotlivými servery, ne jen mezi sítěmi).
 
 Důvod vývoje: aplikace přestaly mít jednoznačné porty (vše běží přes **HTTPS 443**), takže filtr jen podle portu už nestačí.
 
 ## Princip
-- Pro každý paket se postupně procházejí **pravidla (ACL, policy)** shora dolů, použije se **první vyhovující**
+- Pro každý paket se postupně procházejí **pravidla (ACL, policy)** shora dolů, použije se **první vyhovující** – proto záleží na pořadí pravidel
 - Kritéria pravidla: **zdrojová a cílová IP**, **protokol** (TCP/UDP/ICMP), **zdrojový a cílový port**, rozhraní/zóna, směr, čas, uživatel, aplikace
-- Akce: **allow / permit**, **deny / drop** (tiše zahodit), **reject** (zahodit a oznámit), log
+- Akce: **allow / permit** (povolit), **deny / drop** (tiše zahodit – odesílatel neví, co se stalo), **reject** (zahodit a oznámit odesílateli), log (zapsat do záznamu)
 - Na konci je **implicitní zákaz (implicit deny)** – co není povoleno, je zakázáno
 - Zásada: **default deny** a povolit jen nezbytné (**princip nejmenších oprávnění**)
 
@@ -2475,7 +2477,7 @@ Důvod vývoje: aplikace přestaly mít jednoznačné porty (vše běží přes 
 
 - **Vnitřní síť (LAN, trusted)** – nejvyšší důvěra
 - **Vnější síť (WAN, internet, untrusted)**
-- **DMZ (demilitarizovaná zóna)** – servery přístupné z internetu (web, mail); z DMZ nesmí být volný přístup do LAN
+- **DMZ (demilitarizovaná zóna)** – „nárazníkové pásmo“ pro servery přístupné z internetu (web, mail); z DMZ nesmí být volný přístup do LAN
 - Další segmenty: síť pro hosty, IoT, správa (management)
 
 Typický provoz mezi zónami:
@@ -2496,8 +2498,8 @@ Když útočník ovládne server v DMZ, firewall mu stále brání v přístupu 
 | **Paketový filtr (stateless)** | 3–4 | každý paket posuzuje samostatně podle hlavičky | rychlý, jednoduchý, nezná souvislosti; např. ACL na routeru |
 | **Stavový (stateful inspection)** | 3–4 | sleduje **stav spojení** v tabulce; odpovědi na povolená spojení pustí automaticky | dnešní standard, bezpečnější |
 | **Aplikační brána (proxy)** | 7 | firewall se spojí s cílem za klienta, rozumí protokolu | detailní kontrola, pomalejší |
-| **NGFW (next-generation)** | 3–7 | stavový + **DPI** (hloubková inspekce), rozpoznání aplikací, IPS, uživatelé, TLS inspekce | moderní firemní řešení |
-| **WAF** | 7 | chrání webové aplikace (SQL injection, XSS) | před webovým serverem |
+| **NGFW (next-generation)** | 3–7 | stavový + **DPI** (*Deep Packet Inspection* – kontroluje i obsah paketů, nejen hlavičky), rozpoznání aplikací, IPS, uživatelé, TLS inspekce | moderní firemní řešení |
+| **WAF** (*Web Application Firewall*) | 7 | chrání webové aplikace před útoky vloženými do formulářů a adres (SQL injection – podvržený příkaz do databáze, XSS – podvržený skript do stránky) | před webovým serverem |
 
 **UTM** (Unified Threat Management) – jedno zařízení s firewallem, VPN, IPS, antivirem, filtrováním webu (menší firmy).
 
@@ -2511,17 +2513,17 @@ U bezstavového filtru by bylo nutné ručně povolit všechny příchozí paket
 ## Druhy podle umístění a formy
 - **Síťový (hardwarový) firewall** – chrání celou síť (FortiGate, Palo Alto, Cisco ASA/Firepower, pfSense, MikroTik)
 - **Osobní / hostitelský (software)** – na počítači: **Windows Defender Firewall**, Linux **iptables / nftables**, **ufw**, firewalld
-- **Cloudový** – security groups v AWS/Azure, FWaaS
+- **Cloudový** – security groups v AWS/Azure (pravidla přímo u virtuálních serverů), FWaaS (*Firewall as a Service* – firewall jako služba v cloudu)
 - **Virtuální** – jako VM v datovém centru
 
 - Síťový firewall chrání **celou síť na hranici**, ale nevidí provoz mezi počítači uvnitř stejné sítě. Osobní firewall chrání **konkrétní počítač** i uvnitř sítě (např. notebook ve veřejné Wi-Fi). V praxi se používají **oba**.
 - Ve Windows má firewall profily **Doména / Soukromá / Veřejná** síť s různou přísností.
 
 ## Související funkce
-- **NAT/PAT** a **port forwarding** – zpřístupnění vnitřního serveru
-- **VPN** – site-to-site (IPsec) a vzdálený přístup (SSL VPN)
-- **IDS / IPS** – detekce / blokování útoků podle signatur a anomálií
-- Filtrování webu podle kategorií, **geoblokace**, ochrana před DoS
+- **NAT/PAT** (překlad adres) a **port forwarding** – zpřístupnění vnitřního serveru zvenku
+- **VPN** – šifrovaný tunel přes internet: site-to-site (propojení poboček, IPsec) a vzdálený přístup (zaměstnanec z domova, SSL VPN)
+- **IDS / IPS** – detekce / blokování útoků podle **signatur** (známých vzorů útoků, podobně jako antivirus) a **anomálií** (neobvyklého chování)
+- Filtrování webu podle kategorií (hazard, malware…), **geoblokace** (blokování provozu z určitých zemí), ochrana před DoS (zahlcení služby obrovským množstvím požadavků)
 - **Logování a reporty**
 
 ### Je NAT firewall?
@@ -2529,7 +2531,7 @@ U bezstavového filtru by bylo nutné ručně povolit všechny příchozí paket
 
 ### Port forwarding – příklad
 Firma má kameru nebo webový server na adrese **192.168.1.20** a chce ho zpřístupnit z internetu:
-- na firewallu se nastaví **DNAT**: veřejná adresa 203.0.113.5, port **443** → 192.168.1.20:443,
+- na firewallu se nastaví **DNAT** (*Destination NAT* – přepis cílové adresy): veřejná adresa 203.0.113.5, port **443** → 192.168.1.20:443,
 - zároveň se vytvoří **pravidlo**, které tento provoz povolí, ideálně jen z určitých adres,
 - lepší řešení je server umístit do **DMZ** nebo přístup řešit přes **VPN**, aby nebyl vystaven celému internetu.
 
@@ -2543,7 +2545,7 @@ Firma má kameru nebo webový server na adrese **192.168.1.20** a chce ho zpří
 | | šifrovaný provoz, pokud nedělá TLS inspekci |
 
 ## Příklady konfigurace
-Cisco – rozšířený ACL (povolí web z LAN, zbytek zakáže):
+Cisco – rozšířený ACL (povolí HTTPS a DNS z LAN, zbytek zakáže a zaloguje). Zápis 0.0.0.255 je **wildcard maska** (obrácená maska, odpovídá /24), \`eq 443\` znamená „port rovná se 443“, \`in\` = kontrola paketů vstupujících do rozhraní:
 ~~~cisco
 access-list 110 permit tcp 192.168.1.0 0.0.0.255 any eq 443
 access-list 110 permit udp 192.168.1.0 0.0.0.255 any eq 53
@@ -2552,7 +2554,7 @@ interface g0/0
  ip access-group 110 in
 ~~~
 
-Linux – ufw:
+Linux – ufw (*Uncomplicated Firewall*, zjednodušené ovládání linuxového firewallu); zakáže vše příchozí kromě SSH a HTTPS:
 ~~~bash
 ufw default deny incoming
 ufw allow 22/tcp
@@ -2565,7 +2567,7 @@ ufw enable
 |---|---|
 | **ping** | dostupnost hosta – pozor, ICMP bývá na firewallu blokované |
 | **tracert / traceroute** | na kterém hopu se provoz zastaví |
-| **Test-NetConnection -Port**, **telnet**, **nc -zv** | je konkrétní port dostupný přes firewall? |
+| **Test-NetConnection -Port** (PowerShell), **telnet**, **nc -zv** (Linux) | je konkrétní port dostupný přes firewall? |
 | **nmap** | sken otevřených portů a služeb (z pohledu útočníka) |
 | **netstat / ss** | které služby naslouchají na serveru |
 | **Wireshark / tcpdump** | zachycení a rozbor paketů (SYN bez odpovědi = filtrováno) |
@@ -2582,15 +2584,16 @@ PORT     STATE     SERVICE
 443/tcp  open      https
 3389/tcp filtered  ms-wbt-server
 ~~~
-- **open** – služba naslouchá a firewall ji propouští (odpověď SYN/ACK).
-- **closed** – přišla odpověď RST: na portu nic neběží (nebo RST poslal firewall s akcí reject).
+Nmap posílá na porty první paket TCP spojení (SYN) a podle odpovědi pozná stav:
+- **open** – služba naslouchá a firewall ji propouští (odpověď SYN/ACK – „ano, spojme se“).
+- **closed** – přišla odpověď RST („reset, nechci“): na portu nic neběží (nebo RST poslal firewall s akcí reject).
 - **filtered** – nepřišla žádná odpověď nebo přišlo ICMP unreachable, paket **zahodil/odmítl firewall**.
 
 Skenovat se smí jen vlastní síť nebo síť, kde k tomu máme **písemné povolení** – skenování cizích systémů může být trestné.
 
 ### Postup při problému „služba nefunguje“
 1. Funguje síť obecně? (ping na bránu, DNS)
-2. Běží služba a naslouchá? (**ss -tulpn**)
+2. Běží služba a naslouchá? (**ss -tulpn** na Linuxu, **netstat -ano** ve Windows – vypíše porty, na kterých server čeká na spojení)
 3. Je port dostupný z klienta? (**Test-NetConnection**)
 4. Neblokuje firewall – lokální i síťový? (logy, dočasné povolení)
 5. Je správně NAT / port forwarding?
@@ -2598,7 +2601,7 @@ Skenovat se smí jen vlastní síť nebo síť, kde k tomu máme **písemné pov
 ## Zásady správy firewallu
 - Pravidla **dokumentovat** a pravidelně revidovat, odstranit nepoužívaná
 - Konkrétní pravidla **nad** obecnými
-- Omezit přístup ke správě firewallu (jen z management sítě, MFA)
+- Omezit přístup ke správě firewallu (jen z management sítě, **MFA** – vícefaktorové ověření, např. heslo + kód z telefonu)
 - Zálohovat konfiguraci, aktualizovat firmware a signatury
 `
     },
@@ -2613,11 +2616,11 @@ Skenovat se smí jen vlastní síť nebo síť, kde k tomu máme **písemné pov
 |---|---|---|
 | Provoz | 24/7, roky bez vypnutí | pracovní doba |
 | Procesor | Intel **Xeon**, AMD **EPYC**, často **více socketů** | Core / Ryzen, 1 socket |
-| Paměť | **ECC Registered (RDIMM)**, stovky GB až TB | non-ECC, jednotky až desítky GB |
-| Disky | **SAS / NVMe U.2**, hot-swap, RAID řadič | SATA / M.2 |
+| Paměť | **ECC Registered (RDIMM)** – s opravou chyb, stovky GB až TB | non-ECC, jednotky až desítky GB |
+| Disky | **SAS / NVMe U.2** (serverová rozhraní), hot-swap, RAID řadič | SATA / M.2 |
 | Napájení | **redundantní zdroje** (1+1), hot-swap | 1 zdroj |
 | Síť | 2–4 porty, **10/25 Gb/s**, SFP+ | 1 port 1 Gb/s |
-| Správa | **vzdálená správa (BMC)** nezávislá na OS | ne |
+| Správa | **vzdálená správa (BMC)** nezávislá na OS – server lze zapnout a ovládat přes síť | ne |
 | Forma | rack 1U/2U, blade, tower | skříň desktop |
 
 Proč nestačí výkonné PC: server běží **nepřetržitě** a na jeho dostupnosti závisí práce celé firmy. Hodina výpadku e-shopu nebo účetního systému může stát víc než celý server. Serverový hardware proto obsahuje **redundanci** (zdvojené součásti), **kontrolu chyb** (ECC), díly vyměnitelné za chodu (**hot-swap**) a **vzdálenou správu**. Výrobci (Dell, HPE, Lenovo, Supermicro) poskytují dlouhou podporu, servis s výměnou dílu do druhého dne nebo do 4 hodin a certifikace pro serverové systémy.
@@ -2631,30 +2634,30 @@ Podle služby, kterou poskytují: **souborový, doménový řadič (Active Direc
 
 - **Tower** – samostatně stojící, malé firmy, tichý
 - **Rack** – do 19" rozvaděče, výška **1U, 2U, 4U**; nejběžnější
-- **Blade** – úzké „čepele“ v šasi (chassis), které sdílí napájení, chlazení a síť → vysoká hustota
-- **Hyperkonvergované (HCI)** – výpočet, úložiště a síť v jednom clusteru uzlů
+- **Blade** – úzké „čepele“ zasunuté do společné skříně (šasi, *chassis*), které sdílejí napájení, chlazení a síť → hodně serverů na malém prostoru
+- **Hyperkonvergované (HCI)** – několik stejných serverů (uzlů) tvoří jeden celek: každý má procesory i disky a software z nich vytvoří společný výpočetní výkon i společné úložiště; rozšíření = přidání dalšího uzlu
 - **Mikro / edge servery** – pobočky, průmysl
 
 ## Procesor
 - Serverové řady **Intel Xeon** a **AMD EPYC**, desítky až stovky jader
-- **Víceprocesorové desky** (2 a více socketů) – architektura **NUMA** (každý CPU má „svou“ paměť)
-- Podpora **virtualizace** (VT-x/AMD-V, VT-d), velké množství **PCIe linek**, ECC
+- **Víceprocesorové desky** (2 a více **socketů** – patic pro procesor) – architektura **NUMA** (každý CPU má „svou“ paměť; k paměti druhého procesoru se dostane taky, ale pomaleji)
+- Podpora **virtualizace** (VT-x/AMD-V, VT-d – hardwarová podpora pro běh virtuálních strojů), velké množství **PCIe linek** (pro připojení mnoha NVMe disků, síťových karet a GPU), ECC
 - Alternativa: **ARM** servery (Ampere, AWS Graviton) – vysoký výkon na watt
 
 ## Paměť
 - **ECC** (Error Correcting Code) – opravuje jednobitové chyby, detekuje dvoubitové → zabrání pádům a poškození dat
-- **Registered / Buffered (RDIMM)**, **LRDIMM** – registr mezi řadičem a čipy umožní víc modulů a větší kapacitu
-- Vícekanálové zapojení (8–12 kanálů na CPU), **DDR5**
-- Pokročilé funkce: memory mirroring, **memory sparing** (záložní modul)
+- **Registered / Buffered (RDIMM)**, **LRDIMM** – na modulu je navíc **registr** (vyrovnávací čip) mezi řadičem a paměťovými čipy; sníží elektrickou zátěž, takže lze osadit víc modulů a větší kapacitu
+- Vícekanálové zapojení (8–12 kanálů na CPU, PC mívá 2) – procesor čte z více modulů současně, **DDR5**
+- Pokročilé funkce: **memory mirroring** (data se zapisují do dvou modulů jako u RAID 1), **memory sparing** (záložní modul, který převezme práci vadného)
 
 Proč ECC: v paměti s mnoha GB občas dojde k samovolnému převrácení bitu (kosmické záření, elektrické rušení). Na PC to způsobí nanejvýš pád programu, na serveru může jedna chyba tiše poškodit databázi. ECC ukládá ke každým 64 bitům 8 kontrolních bitů a chybu opraví dřív, než se projeví.
 
 ## Úložiště
 - **Hot-swap** šachty – výměna disku za chodu
-- **RAID řadič** (hardwarový) s cache a baterií/kondenzátorem (BBU) – viz PSS 18
-- Rozhraní: **SAS** (spolehlivost, dual-port), **NVMe** (U.2/U.3, E1.S – nejvyšší výkon), SATA (levná kapacita)
-- Systémový disk často zrcadlený na dvou **M.2 SSD** (BOSS karta)
-- Externí úložiště: **NAS, SAN** (Fibre Channel, iSCSI)
+- **RAID řadič** (hardwarový) s cache a baterií/kondenzátorem (BBU – při výpadku proudu udrží data v cache, než se zapíšou na disk) – viz PSS 18
+- Rozhraní: **SAS** (*Serial Attached SCSI* – serverové rozhraní, spolehlivost, dual-port = disk připojený ke dvěma řadičům naráz), **NVMe** (SSD připojené přímo na PCIe; formáty U.2/U.3, E1.S – nejvyšší výkon), SATA (levná kapacita)
+- Systémový disk často zrcadlený na dvou **M.2 SSD** (např. Dell BOSS karta), aby data na velkých discích byla oddělena od systému
+- Externí úložiště: **NAS** (síťové úložiště poskytující soubory přes síť), **SAN** (samostatná síť pro úložiště, server vidí disky jako vlastní; Fibre Channel, iSCSI)
 
 ### Typy disků v serverech
 | Typ | Rychlost | Kapacita | Použití |
@@ -2669,34 +2672,34 @@ Výkon úložiště se u serverů měří hlavně v **IOPS** (operace za sekundu
 ## Grafické karty a akcelerátory v serverech
 - Klasický server grafiku nepotřebuje, obraz zajišťuje jednoduchý čip v BMC.
 - **GPU akcelerátory** (NVIDIA H100/H200, AMD Instinct) se ale dnes montují do serverů pro **umělou inteligenci**, vědecké výpočty a vykreslování. Jeden takový server má 4–8 GPU, spotřebu přes 5 kW a vyžaduje speciální chlazení.
-- **DPU / SmartNIC** – síťová karta s vlastním procesorem, která přebírá šifrování, virtuální sítě a úložiště a ulehčí CPU.
-- **Grafika pro VDI** – sdílené GPU pro virtuální desktopy (CAD, grafici).
+- **DPU / SmartNIC** (*Data Processing Unit*) – síťová karta s vlastním procesorem, která přebírá šifrování, virtuální sítě a úložiště a ulehčí CPU.
+- **Grafika pro VDI** (*Virtual Desktop Infrastructure* – uživatelé pracují na virtuálních počítačích běžících na serveru) – sdílené GPU pro virtuální desktopy (CAD, grafici).
 
 ## Napájení a chlazení
-- **Redundantní zdroje** (1+1, 2+2) s výměnou za chodu, napájené ze dvou okruhů (A + B)
-- Certifikace účinnosti **80 PLUS Platinum / Titanium**
+- **Redundantní zdroje** (1+1 = jeden pracuje, druhý je záloha; 2+2) s výměnou za chodu, napájené ze dvou nezávislých okruhů (A + B) – server přežije výpadek zdroje i celého okruhu
+- Certifikace účinnosti **80 PLUS Platinum / Titanium** (zdroj přemění na teplo jen asi 5–8 % energie; u stovek serverů to znamená velkou úsporu)
 - **UPS** (záložní zdroj) – krátkodobé výpadky, bezpečné vypnutí; **diesel agregát** pro delší výpadky
-- Chlazení: redundantní hot-swap ventilátory, **studená a teplá ulička** v serverovně, klimatizace, ve výkonných systémech **kapalinové chlazení**
+- Chlazení: redundantní hot-swap ventilátory, **studená a teplá ulička** v serverovně (racky jsou otočené čely k sobě, studený vzduch se fouká do uličky před čely, teplý odchází zezadu do druhé uličky a nemíchá se), klimatizace, ve výkonných systémech **kapalinové chlazení**
 
 ## Síťové karty
 - 2–4 porty, **10 / 25 / 100 Gb/s**, optika přes **SFP+ / SFP28 / QSFP**
-- **Teaming / bonding** (LACP) – spojení portů pro výkon a redundanci
-- Funkce pro virtualizaci (SR-IOV), **RDMA**, offload (TCP, iSCSI)
-- **HBA** karty pro Fibre Channel
+- **Teaming / bonding** (LACP) – spojení více portů do jednoho logického pro vyšší výkon a zálohu při výpadku kabelu nebo switche
+- Funkce pro virtualizaci (**SR-IOV** – jedna fyzická karta se rozdělí na více virtuálních pro jednotlivé VM), **RDMA** (přímý přenos dat do paměti jiného serveru bez zatížení CPU), **offload** (karta sama počítá kontrolní součty TCP nebo zpracovává iSCSI a ulehčí procesoru)
+- **HBA** (*Host Bus Adapter*) karty pro připojení k SAN přes Fibre Channel
 
 ## Vzdálená správa
 **BMC** (Baseboard Management Controller) – samostatný čip s vlastním síťovým portem, funguje i při vypnutém nebo zamrzlém OS:
 - **Dell iDRAC, HPE iLO, Lenovo XClarity, Supermicro IPMI**
-- Vzdálené zapnutí/vypnutí, **vzdálená konzole** (KVM přes web), připojení ISO obrazu, instalace OS
+- Vzdálené zapnutí/vypnutí, **vzdálená konzole** (KVM přes web – obraz, klávesnice a myš serveru v prohlížeči, i během startu BIOSu), připojení ISO obrazu, instalace OS – správce nemusí do serverovny
 - Monitoring teplot, ventilátorů, zdrojů, logy hardwarových událostí
-- Protokoly **IPMI** a **Redfish**
-- Musí být v oddělené **management síti**
+- Protokoly **IPMI** (starší) a **Redfish** (moderní, REST API) pro automatizovanou správu
+- Musí být v oddělené **management síti** – kdo ovládne BMC, ovládne celý server
 
 ## Spolehlivost – RAS
 - **Reliability** (spolehlivost), **Availability** (dostupnost), **Serviceability** (snadný servis)
-- Dostupnost v „devítkách“: **99,9 %** = cca 8,8 h výpadku ročně, **99,99 %** = 53 min, **99,999 %** = 5 min
-- **Redundance** všech kritických částí – odstranění **SPOF** (single point of failure)
-- **Cluster** a **failover** – při výpadku serveru převezme služby jiný
+- Dostupnost se udává v „devítkách“ – procento času, kdy služba funguje: **99,9 %** = cca 8,8 h výpadku ročně, **99,99 %** = 53 min, **99,999 %** = 5 min
+- **Redundance** všech kritických částí – odstranění **SPOF** (*single point of failure* – jediná součást, jejíž porucha zastaví celý systém)
+- **Cluster** (skupina serverů, které spolupracují) a **failover** (automatické převzetí) – při výpadku serveru převezme služby jiný
 
 ## Serverovna
 - Rozvaděče, **klimatizace** (18–27 °C), kontrola vlhkosti
@@ -2715,7 +2718,7 @@ Výkon úložiště se u serverů měří hlavně v **IOPS** (operace za sekundu
 Server se většinou spravuje **vzdáleně** (RDP, SSH, PowerShell, webová konzole), monitor a klávesnice se připojují jen výjimečně.
 
 ## Virtualizace a cloud
-Dnes běží na jednom fyzickém serveru desítky **virtuálních strojů** – hypervisor **VMware ESXi, Microsoft Hyper-V, Proxmox VE (KVM)**. Výhody: lepší využití HW, snadné zálohy, migrace za běhu, vysoká dostupnost. Alternativou vlastního HW je **cloud** (IaaS – AWS, Azure).
+Dnes běží na jednom fyzickém serveru desítky **virtuálních strojů** (VM – „počítač v počítači“ s vlastním operačním systémem) – **hypervisor** je software, který hardware mezi VM rozděluje: **VMware ESXi, Microsoft Hyper-V, Proxmox VE (KVM)**. Výhody: lepší využití HW, snadné zálohy, migrace za běhu, vysoká dostupnost. Alternativou vlastního HW je **cloud** (IaaS – *Infrastructure as a Service*, pronájem virtuálních serverů u AWS, Azure; platí se za využití).
 
 ## Jak postupovat při výběru serveru
 1. **Zjistit požadavky** – jaké služby poběží, kolik uživatelů, jaké objemy dat a jejich růst za 3–5 let.
@@ -2723,7 +2726,7 @@ Dnes běží na jednom fyzickém serveru desítky **virtuálních strojů** – 
 3. **Dimenzovat CPU, RAM a disky** s rezervou 30–50 %, u disků zvolit vhodný RAID.
 4. **Zajistit dostupnost** – redundantní zdroje, UPS, případně druhý server (cluster).
 5. **Počítat s provozními náklady** – licence (Windows Server se licencuje podle počtu jader, k tomu klientské licence CAL), elektřina, chlazení, servisní smlouva.
-6. **Zálohy a monitoring** – zálohovací řešení, sledování teplot, disků (SMART) a výkonu, upozornění e-mailem.
+6. **Zálohy a monitoring** – zálohovací řešení, sledování teplot, disků (**SMART** – disk sám hlásí svůj zdravotní stav) a výkonu, upozornění e-mailem.
 
 ### Údržba a monitoring
 - Pravidelně aktualizovat **firmware** (BIOS/UEFI, BMC, řadiče, disky) a operační systém.
@@ -2737,7 +2740,7 @@ Dnes běží na jednom fyzickém serveru desítky **virtuálních strojů** – 
 - 2 redundantní zdroje 800 W, napájení z **UPS**
 - 2× 10 Gb/s SFP+ (LACP), 1 port pro **iDRAC/iLO** v management VLAN
 - Hypervisor (Hyper-V nebo Proxmox) s VM: doménový řadič, souborový server, účetní systém, tiskový server
-- Zálohy na samostatný **NAS** a kopie mimo firmu (pravidlo 3-2-1)
+- Zálohy na samostatný **NAS** a kopie mimo firmu (pravidlo **3-2-1**: 3 kopie dat, na 2 různých typech médií, 1 mimo budovu)
 `
     },
     {
@@ -2761,30 +2764,32 @@ Dnes běží na jednom fyzickém serveru desítky **virtuálních strojů** – 
 Způsoby rozložení dat:
 - **Striping (prokládání)** – data se dělí na bloky a zapisují střídavě na více disků → rychlost
 - **Mirroring (zrcadlení)** – stejná data na dvou discích → redundance
-- **Parita** – kontrolní informace (XOR), ze které lze dopočítat data vadného disku
+- **Parita** – kontrolní informace spočítaná z dat ostatních disků (operací XOR), ze které lze dopočítat data vadného disku
 
 ### Úrovně RAID
 | RAID | Princip | Min. disků | Využitá kapacita | Odolnost | Výkon |
 |---|---|---|---|---|---|
 | **0** | striping | 2 | 100 % | **žádná** – výpadek 1 disku = ztráta všeho | nejvyšší čtení i zápis |
 | **1** | mirroring | 2 | 50 % | 1 disk | rychlé čtení, zápis jako 1 disk |
-| **5** | striping + distribuovaná parita | 3 | (n−1)/n | 1 disk | dobré čtení, pomalejší zápis |
-| **6** | striping + dvojitá parita | 4 | (n−2)/n | **2 disky** | čtení dobré, zápis pomalejší |
+| **5** | striping + distribuovaná parita | 3 | všechny disky kromě jednoho | 1 disk | dobré čtení, pomalejší zápis |
+| **6** | striping + dvojitá parita | 4 | všechny disky kromě dvou | **2 disky** | čtení dobré, zápis pomalejší |
 | **10 (1+0)** | zrcadlené páry prokládané | 4 | 50 % | 1 disk v každém páru | vysoký výkon i odolnost |
-| 50 / 60 | RAID 5/6 prokládané | 6 / 8 | – | – | velká pole |
+| 50 / 60 | několik polí RAID 5/6 spojených prokládáním | 6 / 8 | – | – | velká pole |
+
+> **Analogie:** RAID 0 je jako když dva lidé přepisují knihu – každý polovinu stránek, takže jsou hotovi dvakrát rychleji, ale když jeden ztratí své stránky, kniha je nekompletní. RAID 1 je jako dvě úplné kopie knihy. RAID 5 je jako kontrolní součet na konci každého řádku tabulky – když jedno číslo zmizí, dá se dopočítat.
 
 Příklad: 4 disky po 4 TB → RAID 0 = 16 TB, RAID 10 = 8 TB (RAID 1 ze 2 disků = 4 TB), RAID 5 = 12 TB, RAID 6 = 8 TB.
 
 ### Pojmy
-- **Hot spare** – záložní disk, který se při výpadku automaticky zapojí a začne **rebuild** (obnova)
+- **Hot spare** – záložní disk, který je v poli připravený bez dat a při výpadku jiného disku se automaticky zapojí a začne **rebuild** (obnova – dopočítání a zápis chybějících dat na nový disk)
 - **Rebuild** u velkých disků trvá hodiny až dny a disky jsou zatíženy → proto u velkých polí raději **RAID 6 / 10**
-- **Hardwarový RAID** (řadič s cache a baterií) vs. **softwarový** (Windows Storage Spaces, Linux mdadm, **ZFS**) vs. **fake RAID** (v BIOSu desky)
+- **Hardwarový RAID** (samostatná karta – řadič s vlastním procesorem, cache a baterií; operační systém vidí jen jeden disk) vs. **softwarový** (RAID řídí operační systém: Windows Storage Spaces, Linux mdadm, **ZFS**) vs. **fake RAID** (v BIOSu desky, ve skutečnosti softwarový s ovladačem; nejméně doporučovaný)
 - **JBOD** – disky jen spojené za sebou bez redundance
 
-> **RAID není záloha!** Nechrání proti smazání, ransomwaru, požáru ani chybě řadiče.
+> **RAID není záloha!** Nechrání proti smazání, ransomwaru (vyděračský malware, který data zašifruje), požáru ani chybě řadiče – RAID smazání nebo zašifrování okamžitě provede na všech discích.
 
 ### Jak funguje parita – zjednodušeně
-Parita je výsledek operace **XOR** dat z ostatních disků. Když jeden disk selže, jeho obsah se dopočítá z dat zbývajících disků a parity. Příklad na jednom bitu: disk 1 = 1, disk 2 = 0 → parita = 1. Pokud selže disk 2, dopočítá se: 1 XOR 1 = 0. U RAID 5 je parita rozložená střídavě na všech discích, aby žádný disk nebyl přetížený. Každý zápis ale vyžaduje i přepočet a zápis parity – proto je zápis pomalejší (**write penalty**).
+Parita je výsledek operace **XOR** dat z ostatních disků. XOR („buď, anebo“) dává 1, když se dva bity liší, a 0, když jsou stejné; má tu vlastnost, že z výsledku a jednoho vstupu jde dopočítat druhý vstup. Když jeden disk selže, jeho obsah se dopočítá z dat zbývajících disků a parity. Příklad na jednom bitu: disk 1 = 1, disk 2 = 0 → parita = 1. Pokud selže disk 2, dopočítá se: 1 XOR 1 = 0. U RAID 5 je parita rozložená střídavě na všech discích, aby žádný disk nebyl přetížený. Každý zápis ale vyžaduje i přepočet a zápis parity – proto je zápis pomalejší (**write penalty**).
 
 ### Volba úrovně RAID
 - **RAID 1** – systémový disk serveru, malé servery se dvěma disky
@@ -2816,24 +2821,24 @@ Parita je výsledek operace **XOR** dat z ostatních disků. Když jeden disk se
 
 ## SAN
 - Samostatná vysokorychlostní síť propojující servery s **diskovými poli**
-- Server vidí přidělený prostor jako **lokální disk** – **LUN** (Logical Unit Number)
-- Vysoký výkon, nízká latence, redundantní cesty (**multipath**)
-- Zabezpečení přístupu: **zoning** (na FC switchích), **LUN masking** (na poli)
-- Základ pro **virtualizační clustery** (sdílený datastore, živá migrace VM)
+- Server vidí přidělený prostor jako **lokální disk** – **LUN** (*Logical Unit Number*; „kus“ diskového pole přidělený jednomu serveru nebo clusteru)
+- Vysoký výkon, nízká latence, redundantní cesty (**multipath** – server je k poli připojen dvěma nezávislými cestami přes dva switche; výpadek kabelu nebo switche nevadí)
+- Zabezpečení přístupu: **zoning** (na FC switchích se určí, které servery vidí které pole – obdoba VLAN), **LUN masking** (pole ukáže každému serveru jen jeho LUN)
+- Základ pro **virtualizační clustery** (sdílený datastore – úložiště VM, které vidí všechny servery; živá migrace – přesun běžícího VM na jiný server bez výpadku)
 
 Rozdíl souborového a blokového přístupu: u **NAS** klient říká „dej mi soubor zprava.docx ze sdílené složky Dokumenty“ a souborový systém spravuje NAS. U **SAN** server dostane „holý disk“, sám si ho naformátuje (NTFS, VMFS, ext4) a pracuje s bloky dat – jako by byl disk v něm. Proto SAN vyhovuje databázím a virtualizaci, které potřebují nízkou latenci a přímou práci s disky.
 
 ## Fibre Channel (FC)
-- Protokol a síťová technologie určená pro SAN, rychlosti **8 / 16 / 32 / 64 Gb/s**
-- Komponenty: **HBA** karta v serveru, **FC switch** (fabric), diskové pole; zařízení identifikuje **WWN** (World Wide Name)
+- Protokol a síťová technologie určená jen pro SAN (není to Ethernet ani IP), rychlosti **8 / 16 / 32 / 64 Gb/s**; „Fibre“ v názvu neznamená, že musí běžet jen po optice
+- Komponenty: **HBA** karta v serveru, **FC switch** (fabric), diskové pole; zařízení identifikuje **WWN** (*World Wide Name* – jedinečná adresa, obdoba MAC adresy)
 - Topologie: **point-to-point, arbitrated loop (zastaralá), switched fabric**
-- Výhody: bezztrátový přenos, výkon, spolehlivost; nevýhody: **cena**, vlastní infrastruktura a odborníci
+- Výhody: bezztrátový přenos (síť nezahazuje rámce, na rozdíl od Ethernetu), výkon, spolehlivost; nevýhody: **cena**, vlastní infrastruktura a odborníci
 - **FCoE** – Fibre Channel přenášený po Ethernetu (10 Gb/s+)
 
 ## iSCSI
-- Přenos příkazů **SCSI** zabalených v **TCP/IP** (port **3260**) → SAN po **běžném Ethernetu**
+- Přenos příkazů **SCSI** (standardní příkazy pro práci s diskem – „čti blok“, „zapiš blok“) zabalených v **TCP/IP** (port **3260**) → SAN po **běžném Ethernetu**
 - **Initiator** (klient – server, software ve Windows/Linuxu nebo HW karta) se připojuje k **target** (úložiště), které nabízí LUN
-- Identifikace **IQN** (iSCSI Qualified Name), ověření **CHAP**
+- Identifikace **IQN** (*iSCSI Qualified Name*, např. iqn.2024-01.cz.skola:server1), ověření **CHAP** (heslo, které se po síti neposílá v čitelné podobě)
 - Doporučení: oddělená síť / VLAN, **jumbo rámce**, 10 Gb/s+, multipath
 - Výhody: levnější, využívá známé síťové prvky; nevýhody: vyšší latence a zatížení CPU než FC
 
@@ -2855,18 +2860,18 @@ Rozdíl souborového a blokového přístupu: u **NAS** klient říká „dej mi
 - **Kvóty** – omezení místa pro uživatele nebo složky na NAS.
 
 ### ZFS – příklad moderního softwarového RAID
-Souborový systém **ZFS** (TrueNAS, Proxmox) spojuje správu disků a souborový systém: má vlastní RAID úrovně (**RAID-Z1, Z2, Z3** jako obdobu RAID 5/6 s 1–3 paritami), ke každému bloku ukládá **kontrolní součet** a dokáže odhalit i tiché poškození dat (bit rot) a opravit ho z redundantní kopie. Snapshoty jsou okamžité a lze je posílat na jiný server jako zálohu.
+Souborový systém **ZFS** (TrueNAS, Proxmox) spojuje správu disků a souborový systém: má vlastní RAID úrovně (**RAID-Z1, Z2, Z3** jako obdobu RAID 5/6 s 1–3 paritami), ke každému bloku ukládá **kontrolní součet** a dokáže odhalit i tiché poškození dat (**bit rot** – samovolná změna bitů na disku, kterou disk sám nenahlásí) a opravit ho z redundantní kopie. Snapshoty jsou okamžité a lze je posílat na jiný server jako zálohu.
 
 ## Moderní trendy
-- **NVMe-oF** (NVMe over Fabrics) – extrémně nízká latence přes RDMA/TCP/FC
-- **Softwarově definované úložiště (SDS)** – Ceph, VMware vSAN, Storage Spaces Direct
-- **Objektová úložiště** (S3) – cloud, zálohy
+- **NVMe-oF** (*NVMe over Fabrics*) – rychlé NVMe disky dostupné přes síť s latencí skoro jako u lokálního disku
+- **Softwarově definované úložiště (SDS)** – místo drahého diskového pole se použijí disky v běžných serverech a software z nich vytvoří společné odolné úložiště (Ceph, VMware vSAN, Storage Spaces Direct)
+- **Objektová úložiště** (S3) – data se ukládají jako objekty s identifikátorem a metadaty místo složek a souborů; přístup přes HTTP, téměř neomezená kapacita – cloud, zálohy, fotky
 
 ## Sledování stavu disků a výměna
 - Disky hlásí svůj stav technologií **S.M.A.R.T.** (přemapované sektory, chyby čtení, opotřebení SSD, teplota). Řadič nebo NAS upozorní na blížící se poruchu.
 - Při výpadku disku pole přejde do stavu **degraded** – data jsou dostupná, ale bez rezervy. Vadný disk se co nejdřív **vymění za chodu** (hot-swap) a spustí se rebuild.
 - Doporučuje se kupovat disky **z různých výrobních sérií** – disky ze stejné šarže často selhávají ve stejnou dobu.
-- Do NAS a polí se používají disky určené pro nepřetržitý provoz (**NAS/enterprise** řady), ne běžné desktopové disky (zejména ne disky s technologií **SMR**, které při rebuildu zpomalí na zlomek výkonu).
+- Do NAS a polí se používají disky určené pro nepřetržitý provoz (**NAS/enterprise** řady), ne běžné desktopové disky (zejména ne disky s technologií **SMR** – stopy se částečně překrývají jako tašky na střeše, což zvyšuje kapacitu, ale při velkém zápisu, např. rebuildu, disk zpomalí na zlomek výkonu).
 
 ## Výhody a nevýhody centralizovaného úložiště
 | Výhody | Nevýhody |
@@ -2893,7 +2898,9 @@ Souborový systém **ZFS** (TrueNAS, Proxmox) spojuje správu disků a souborov�
 ![Porty switche Cisco s připojenými kabely a svítícími LED linky](img/pss/19-2960.jpg)
 : Detail předního panelu switche v šeru: do portů jsou zapojené žluté patch kabely a nad každým portem svítí zelená **LED linky**. Zelená znamená, že je spojení navázané; blikání znamená provoz. Oranžová LED by znamenala problém nebo port blokovaný protokolem STP.
 
-1. **Učení (learning)** – ze **zdrojové MAC** příchozího rámce zapíše do **tabulky MAC adres** dvojici MAC ↔ port (záznam stárne, výchozí 300 s)
+> **Analogie:** switch je jako vrátný v paneláku, který si zapisuje, kdo bydlí ve kterém bytě. Když přijde dopis pro neznámého nájemníka, dá ho do všech schránek (flooding). Jakmile se nájemník ozve, vrátný si ho zapíše a příště doručí jen do správné schránky.
+
+1. **Učení (learning)** – ze **zdrojové MAC** příchozího rámce zapíše do **tabulky MAC adres** dvojici MAC ↔ port (záznam stárne – když zařízení 300 s nic nepošle, záznam se smaže)
 2. **Předávání (forwarding)** – podle **cílové MAC** pošle rámec jen na příslušný port
 3. **Filtrování** – rámec pro zařízení na stejném portu nepřepošle
 4. **Flooding (zaplavení)** – neznámou cílovou MAC, **broadcast** a multicast pošle na všechny porty (kromě příchozího) ve stejné VLAN
@@ -2908,7 +2915,7 @@ Souborový systém **ZFS** (TrueNAS, Proxmox) spojuje správu disků a souborov�
 ### Další vlastnosti
 - Každý port = **samostatná kolizní doména**, **full-duplex**
 - Bez VLAN je celý switch **jedna broadcastová doména**
-- Pokročilé funkce: **VLAN** (PSS 21), **STP** (PSS 20), **EtherChannel** (PSS 22), **port security** (PSS 23), QoS, PoE, SNMP, port mirroring (SPAN)
+- Pokročilé funkce: **VLAN** (PSS 21), **STP** (PSS 20), **EtherChannel** (PSS 22), **port security** (PSS 23), QoS, PoE, SNMP, port mirroring (SPAN – kopie provozu na jiný port)
 
 ### Příklad tabulky MAC adres
 ~~~cisco
@@ -2921,7 +2928,7 @@ Vlan    Mac Address       Type        Ports
   20    0050.7966.6802    DYNAMIC     Fa0/5
    1    000c.85cc.1da7    DYNAMIC     Gi0/1
 ~~~
-Na uplinkovém portu (Gi0/1) může být vidět mnoho MAC adres – všechna zařízení za dalším switchem nebo routerem. Tabulka má omezenou velikost; útok **MAC flooding** ji zaplní falešnými adresami a switch pak začne rozesílat rámce všude jako hub (ochrana: port security).
+Sloupec **Type DYNAMIC** znamená, že se switch adresu naučil sám (opak je STATIC – zadaná ručně). Na **uplinkovém** portu (Gi0/1 – port vedoucí k dalšímu switchi nebo routeru) může být vidět mnoho MAC adres – všechna zařízení za dalším switchem nebo routerem. Tabulka má omezenou velikost; útok **MAC flooding** ji zaplní falešnými adresami a switch pak začne rozesílat rámce všude jako hub (ochrana: port security).
 
 ## Typy switchů
 - **Nespravovaný** – plug and play
@@ -2932,14 +2939,15 @@ Na uplinkovém portu (Gi0/1) může být vidět mnoho MAC adres – všechna za�
 
 ### Parametry switche
 - počet a rychlost portů (24/48 × 1 Gb/s, uplinky 10 Gb/s SFP+)
-- **přepínací kapacita** (backplane) – musí zvládnout všechny porty naplno (**non-blocking**)
+- **přepínací kapacita** (backplane – vnitřní „sběrnice“ switche) – musí zvládnout všechny porty naplno současně (**non-blocking**, např. 48 × 1 Gb/s oběma směry = 96 Gb/s)
 - velikost MAC tabulky, počet VLAN
 - **PoE** a celkový PoE rozpočet
 - stohování (**stack** – více switchů se spravuje jako jeden)
 - správa (CLI, web, SNMP, cloud) a bezpečnostní funkce
 
 ## Paměti a soubory Cisco IOS
-- **running-config** – aktuální konfigurace v **RAM** (ztratí se po restartu)
+- Cisco **IOS** (*Internetwork Operating System*) je operační systém switchů a routerů Cisco.
+- **running-config** – aktuální konfigurace v **RAM**; každý zadaný příkaz platí okamžitě, ale po restartu se ztratí
 - **startup-config** – uložená konfigurace v **NVRAM**
 - **Flash** – obraz operačního systému IOS
 - Uložení: **copy running-config startup-config** (nebo **write memory**)
@@ -2959,12 +2967,14 @@ Průběh startu je vidět na konzoli a trvá několik minut. Pokud se IOS nenač
 | Privilegovaný (privileged EXEC) | Switch# | **enable** |
 | Globální konfigurace | Switch(config)# | **configure terminal** |
 | Konfigurace rozhraní | Switch(config-if)# | **interface f0/1** |
-| Konfigurace linky | Switch(config-line)# | **line console 0**, **line vty 0 15** |
+| Konfigurace linky | Switch(config-line)# | **line console 0** (konzolový port), **line vty 0 15** (vzdálená připojení – 16 virtuálních terminálů pro SSH/Telnet) |
+
+Režimy jsou postupně hlubší: v uživatelském lze jen prohlížet základní informace, v privilegovaném vše zobrazit a ukládat, v konfiguračních měnit nastavení. Výzva (prompt) vždy ukazuje, kde se právě nacházíme.
 
 Užitečné: **?** (nápověda), **Tab** (doplnění), **exit**, **end** / Ctrl+Z, **no** (zrušení příkazu), **do** (příkaz EXEC z konfiguračního režimu).
 
 ## Základní nastavení
-První připojení přes **konzolový kabel** (RJ-45/USB) a emulátor terminálu (PuTTY, 9600 b/s).
+První připojení přes **konzolový kabel** (RJ-45/USB) a emulátor terminálu (PuTTY, rychlost 9600 b/s) – nový switch nemá IP adresu, takže přes síť se k němu zatím připojit nelze.
 
 ~~~cisco
 enable
@@ -2986,9 +2996,12 @@ interface vlan 1
 ip default-gateway 192.168.1.1
 ~~~
 
-- **enable secret** – heslo do privilegovaného režimu (hash), přednost před enable password
-- **service password-encryption** – zašifruje hesla v konfiguraci (slabě)
-- **SVI (interface vlan 1)** – virtuální rozhraní pro **správu switche** přes síť; switch potřebuje i **výchozí bránu**
+- **no ip domain-lookup** – překlep v příkazu se nebude zkoušet přeložit jako jméno počítače přes DNS (jinak se konzole na desítky sekund „zasekne“)
+- **banner motd** – zpráva zobrazená před přihlášením (*message of the day*), obvykle právní varování
+- **enable secret** – heslo do privilegovaného režimu, uložené jako **hash** (otisk, ze kterého nelze heslo zpětně přečíst); má přednost před starším enable password
+- **service password-encryption** – zašifruje ostatní hesla v konfiguraci (slabě – chrání jen proti přečtení přes rameno, dá se snadno rozluštit)
+- **login** a **logging synchronous** – vyžadovat heslo na konzoli; hlášky systému nebudou rozbíjet rozepsaný příkaz
+- **SVI (interface vlan 1)** – *Switch Virtual Interface*, virtuální rozhraní, přes které má switch sám IP adresu pro **správu přes síť** (L2 switch na fyzických portech IP adresy nemá); aby byl dostupný i z jiných sítí, potřebuje **výchozí bránu**
 
 ## Vzdálená správa přes SSH
 ~~~cisco
@@ -3000,7 +3013,7 @@ line vty 0 15
  login local
  transport input ssh
 ~~~
-Telnet je nešifrovaný – povolit jen SSH.
+Význam: SSH potřebuje jméno domény a vygenerované šifrovací klíče RSA (2048 bitů), vytvoří se lokální uživatel, na vzdálených linkách (vty) se přihlašuje tímto účtem a povolí se jen SSH. Telnet je nešifrovaný (heslo jde po síti čitelně) – povolit jen SSH.
 
 ## Nastavení portů
 ~~~cisco
@@ -3013,6 +3026,7 @@ interface range f0/20 - 24
  shutdown
 ~~~
 - Nepoužívané porty **vypnout** (shutdown) a přesunout do nepoužívané VLAN
+- **interface range** – nastavení více portů najednou
 - **Auto-MDIX** – automatické rozpoznání přímého/kříženého kabelu
 
 ### Access a trunk port
@@ -3035,7 +3049,7 @@ interface range f0/20 - 24
 | Problém | Zjištění | Řešení |
 |---|---|---|
 | Port nefunguje, LED nesvítí | \`show ip interface brief\` – administratively down | \`no shutdown\` |
-| Port ve stavu err-disabled | \`show interfaces status\` | odstranit příčinu (port security), \`shutdown\` + \`no shutdown\` |
+| Port ve stavu **err-disabled** (switch port sám vypnul kvůli bezpečnostnímu porušení) | \`show interfaces status\` | odstranit příčinu (port security), \`shutdown\` + \`no shutdown\` |
 | Pomalé spojení, chyby | \`show interfaces\` – CRC, late collisions | kabel, duplex mismatch |
 | Switch není dostupný přes síť | ping na SVI | IP na SVI, \`no shutdown\` na VLAN, výchozí brána |
 | PC v jiné VLAN, než má být | \`show vlan brief\` | \`switchport access vlan\` |
@@ -3067,13 +3081,13 @@ monitor session 1 destination interface f0/24
 8. **Uložit** konfiguraci a **zálohovat** ji, aktualizovat dokumentaci.
 
 ## Obnova a údržba
-- **erase startup-config** + **reload** – smazání konfigurace (u VLAN i **delete vlan.dat**)
-- Záloha konfigurace na **TFTP** server: **copy running-config tftp**
-- **Obnova hesla** – přerušení startu (tlačítko Mode), přejmenování konfigurace
+- **erase startup-config** + **reload** (restart) – smazání konfigurace, uvedení do továrního stavu (VLAN jsou v samostatném souboru, proto i **delete vlan.dat**)
+- Záloha konfigurace na **TFTP** server (jednoduchý protokol pro přenos souborů bez přihlášení): **copy running-config tftp**
+- **Obnova hesla** – při startu se drží tlačítko Mode, switch skončí v bootloaderu, konfigurační soubor se přejmenuje, aby se nenačetl, a po startu se heslo změní (vyžaduje fyzický přístup – proto se switche zamykají do racku)
 
 ## Doporučené zabezpečení switche (shrnutí)
 - silná hesla, **enable secret**, lokální uživatelé, SSH místo Telnetu
-- **banner** s varováním, timeout relací (\`exec-timeout\`)
+- **banner** s varováním, timeout relací (\`exec-timeout\` – nečinná relace se po čase sama odhlásí)
 - správa v oddělené **management VLAN**, ne ve VLAN 1
 - vypnout nepoužívané porty, **port security**, **DHCP snooping**, **BPDU Guard** (PSS 23)
 - aktualizovat IOS, zálohovat konfiguraci, logovat na syslog
@@ -3089,30 +3103,34 @@ monitor session 1 destination interface f0/24
 ![Redundantní topologie, ve které STP blokuje vybrané porty](img/pss/20-stp.png)
 : Redundantní síť pěti switchů (ID-1 až ID-5). **ID-1 – Root-Bridge** je kořenový most, od kterého se počítá strom. Legenda je německy: **RP** = Root-Port (kořenový port, nejlevnější cesta ke kořeni), **DP** = Designated-Port (určený port pro daný segment), **BL** = Blocked Port (blokovaný port, fialově), **Pfadkosten** = cena cesty (modrá čísla u linek). Blokované porty přeruší smyčky a při výpadku linky se znovu otevřou.
 
-Redundantní propoje zvyšují odolnost, ale na 2. vrstvě způsobí smyčku. Ethernetový rámec **nemá TTL**, proto by obíhal donekonečna:
+**Redundantní** (zdvojené) propoje zvyšují odolnost – když jeden kabel nebo switch vypadne, provoz jde druhou cestou. Na 2. vrstvě ale způsobí smyčku. Ethernetový rámec **nemá TTL** (počítadlo, které by ho po čase zahodilo, jako má IP paket), proto by obíhal donekonečna:
 - **Broadcastová bouře (broadcast storm)** – broadcasty se násobí, zahltí linky i CPU switchů → síť přestane fungovat během sekund
-- **Nestabilita MAC tabulky** – stejná MAC se objevuje na různých portech
+- **Nestabilita MAC tabulky** – stejná MAC se objevuje střídavě na různých portech a switch neví, kam doručovat
 - **Duplicitní rámce** u příjemce
 
 STP logicky vypne nadbytečné linky, ale **ponechá je jako zálohu**.
+
+> **Analogie:** město má mezi čtvrtěmi několik mostů. Aby auta nekroužila dokola, správce nechá otevřené jen tolik mostů, aby se dalo dojet všude jedinou cestou, a ostatní uzavře závorou. Když se otevřený most poškodí, závoru na náhradním mostě zvedne.
 
 ### Jak smyčka vznikne – příklad
 Tři switche SW1, SW2 a SW3 jsou propojeny do trojúhelníku. PC pošle broadcast (např. ARP dotaz). SW1 ho pošle na SW2 i SW3, ty ho pošlou dál sobě navzájem a zpět na SW1, který ho znovu rozešle… Každý průchod rámec zkopíruje, takže počet rámců roste, dokud linky a procesory switchů nejsou na 100 %. Síť „zamrzne“ a nepomůže nic kromě odpojení kabelu. Stejně snadno vznikne smyčka, když uživatel zapojí kabel z jedné zásuvky do druhé nebo připojí malý switch dvěma kabely.
 
 ### Historie
-STP navrhla **Radia Perlman** v roce **1985** ve firmě DEC. Úkolem bylo, aby mosty (bridge) mohly být zapojeny redundantně bez rizika smyčky. Protokol se stal standardem **IEEE 802.1D** (1990). Kvůli pomalé konvergenci vzniklo v roce 2001 **RSTP (802.1w)** a pro velké sítě s mnoha VLAN **MSTP (802.1s)**. Dnes jsou RSTP i MSTP součástí normy 802.1Q.
+STP navrhla **Radia Perlman** v roce **1985** ve firmě DEC. Název *spanning tree* (kostra grafu) pochází z matematiky – strom, který propojuje všechny uzly bez jediné smyčky. Úkolem bylo, aby mosty (bridge) mohly být zapojeny redundantně bez rizika smyčky. Protokol se stal standardem **IEEE 802.1D** (1990). Kvůli pomalé konvergenci vzniklo v roce 2001 **RSTP (802.1w)** a pro velké sítě s mnoha VLAN **MSTP (802.1s)**. Dnes jsou RSTP i MSTP součástí normy 802.1Q.
 
 ## Pojmy
-- **Bridge ID (BID)** = **priorita** (výchozí **32768**, nastavuje se po 4096) + **MAC adresa** switche; u PVST+ se k prioritě přičítá číslo VLAN (extended system ID)
-- **BPDU** (Bridge Protocol Data Unit) – zprávy STP, posílají se každé **2 s** (hello time)
-- **Cena cesty (path cost)** – podle rychlosti linky
+- **Bridge ID (BID)** – identifikátor switche = **priorita** (výchozí **32768**, nastavuje se po krocích 4096; nižší = „důležitější“) + **MAC adresa** switche; u PVST+ se k prioritě přičítá číslo VLAN
+- **BPDU** (*Bridge Protocol Data Unit*) – zprávy, které si switche posílají kvůli STP („kdo je podle mě root a jak daleko k němu mám“); posílají se každé **2 s** (hello time)
+- **Cena cesty (path cost)** – podle rychlosti linky; rychlejší linka = nižší cena. Ceny se po cestě ke kořeni sčítají.
 
-| Rychlost | Cena (802.1D, krátká) | Cena (dlouhá, 802.1D-2004) |
-|---|---|---|
-| 10 Mb/s | 100 | 2 000 000 |
-| 100 Mb/s | 19 | 200 000 |
-| 1 Gb/s | 4 | 20 000 |
-| 10 Gb/s | 2 | 2 000 |
+| Rychlost | Cena (výchozí u Cisco) |
+|---|---|
+| 10 Mb/s | 100 |
+| 100 Mb/s | 19 |
+| 1 Gb/s | 4 |
+| 10 Gb/s | 2 |
+
+Novější varianta normy používá „dlouhé“ ceny (např. 20 000 pro 1 Gb/s), aby šlo rozlišit i rychlosti nad 10 Gb/s; princip je stejný.
 
 ## Algoritmus STP – krok za krokem
 1. **Volba root bridge** – vyhrává switch s **nejnižším Bridge ID** (nejnižší priorita, při shodě nejnižší MAC). Všechny jeho porty jsou designated.
@@ -3132,8 +3150,8 @@ STP navrhla **Radia Perlman** v roce **1985** ve firmě DEC. Úkolem bylo, aby m
 ## Role portů
 | Role | Význam |
 |---|---|
-| **Root port** | nejlepší cesta k root bridge (1 na switch, root ho nemá) |
-| **Designated port** | předává provoz do segmentu (1 na segment) |
+| **Root port** | nejlepší cesta k root bridge (1 na switch, root ho nemá) – „můj port směrem ke kořeni“ |
+| **Designated port** | předává provoz do segmentu (1 na segment; **segment** = jedna linka mezi dvěma switchi nebo ke koncovému zařízení) – „port směrem od kořene“ |
 | **Alternate (blocked) port** | záložní cesta, neposílá data |
 | **Backup port** | záloha na stejném segmentu (RSTP) |
 | **Disabled** | administrativně vypnutý |
@@ -3141,9 +3159,9 @@ STP navrhla **Radia Perlman** v roce **1985** ve firmě DEC. Úkolem bylo, aby m
 ## Stavy portů (802.1D)
 | Stav | Přijímá BPDU | Učí MAC | Předává data | Doba |
 |---|---|---|---|---|
-| **Blocking** | ano | ne | ne | max age 20 s |
-| **Listening** | ano | ne | ne | forward delay 15 s |
-| **Learning** | ano | ano | ne | forward delay 15 s |
+| **Blocking** | ano | ne | ne | max age 20 s (jak dlouho se čeká, než se zapomene poslední BPDU) |
+| **Listening** | ano | ne | ne | forward delay 15 s (switch zjišťuje, jakou roli má port mít) |
+| **Learning** | ano | ano | ne | forward delay 15 s (plní MAC tabulku, aby pak nemusel zaplavovat) |
 | **Forwarding** | ano | ano | **ano** | – |
 | **Disabled** | ne | ne | ne | – |
 
@@ -3153,10 +3171,10 @@ Konvergence klasického STP trvá **30–50 sekund** → proto vzniklo RSTP.
 | Protokol | Standard | Instancí | Konvergence | Poznámka |
 |---|---|---|---|---|
 | **STP** | 802.1D | 1 pro všechny VLAN | 30–50 s | původní |
-| **PVST+** | Cisco | 1 **pro každou VLAN** | 30–50 s | rozložení zátěže mezi VLAN |
+| **PVST+** (*Per-VLAN Spanning Tree*) | Cisco | 1 **pro každou VLAN** | 30–50 s | rozložení zátěže mezi VLAN |
 | **RSTP** | **802.1w** | 1 | **< 1–2 s** | stavy discarding, learning, forwarding |
 | **Rapid PVST+** | Cisco | pro každou VLAN | rychlá | výchozí na novějších Cisco |
-| **MSTP** | 802.1s | skupiny VLAN | rychlá | velké sítě |
+| **MSTP** (*Multiple STP*) | 802.1s | skupiny VLAN | rychlá | velké sítě se stovkami VLAN |
 
 RSTP má jen tři stavy: **discarding, learning, forwarding** a typy portů **edge** (ke koncovému zařízení) a **point-to-point** (mezi switchi).
 
@@ -3177,8 +3195,8 @@ U klasického STP s jednou instancí by jedna z linek stála nevyužitá.
 ## Doplňkové funkce
 - **PortFast** – port ke koncovému zařízení přejde **okamžitě do forwarding** (PC nečeká 30 s na síť)
 - **BPDU Guard** – port s PortFast, na který přijde BPDU, se vypne (**err-disabled**) → ochrana proti připojení cizího switche
-- **Root Guard** – zabrání, aby se kořenem stal switch připojený na daný port
-- **Loop Guard**, **BPDU Filter**, **UplinkFast / BackboneFast** (Cisco, starší)
+- **Root Guard** – zabrání, aby se kořenem stal switch připojený na daný port (např. switch, který si někdo přinesl a má nízkou prioritu)
+- **Loop Guard** (zabrání otevření blokovaného portu, když jen přestanou chodit BPDU kvůli chybě linky), **BPDU Filter** (port BPDU neposílá ani nepřijímá – nebezpečné), **UplinkFast / BackboneFast** (starší Cisco zrychlení, dnes nahrazené RSTP)
 
 ### Jak BPDU fungují
 Root bridge každé 2 s posílá BPDU, ostatní switche je přeposílají dál s připočtenou cenou své linky. Když BPDU přestanou chodit (po **max age 20 s**) switche přepočítají strom. Když přijde **TCN** (Topology Change Notification), strom se nepřepočítává – switche jen zkrátí dobu uchování MAC adres v tabulce (na 15 s), aby se rychle naučily nové cesty.
@@ -3208,7 +3226,7 @@ interface g0/1
 ## Použití v praxi
 - Každá síť s **redundantními propoji switchů** – kampusové a firemní LAN
 - Ochrana proti **nechtěné smyčce** (uživatel propojí dvě zásuvky kabelem)
-- V datových centrech se STP nahrazuje **EtherChannelem**, stohováním (stack), **MLAG/vPC** nebo směrováním na 3. vrstvě, kde jsou aktivní všechny linky
+- V datových centrech se STP nahrazuje **EtherChannelem**, stohováním (stack), **MLAG/vPC** (dva switche se navenek tváří jako jeden, takže linky k oběma mohou být aktivní) nebo směrováním na 3. vrstvě, kde jsou aktivní všechny linky
 
 ### Jak poznat smyčku v praxi
 - LED diody všech portů blikají současně a velmi rychle, síť je extrémně pomalá nebo nefunguje vůbec.
