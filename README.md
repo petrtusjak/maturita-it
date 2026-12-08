@@ -59,6 +59,7 @@ Otevři `data/pss.js` nebo `data/spi.js` a najdi otázku podle čísla `n`:
 | `[text](https://…)` | odkaz |
 | `![Popis](img/pss/01-nazev.svg)` | obrázek s popiskem (na samostatném řádku, jen soubory ze složky `img/`) |
 | `: Vysvětlení…` | řádek hned pod obrázkem – zobrazí se v rámečku jako „Co je na obrázku“ |
+| `\| Dioda \| ![Dioda](img/spi/02-zn-dioda.svg) \|` | malý obrázek uvnitř buňky tabulky nebo textu (např. schematická značka) |
 
 Tabulka:
 

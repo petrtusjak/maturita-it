@@ -687,6 +687,19 @@ mark {
   border-radius: 0 0.375rem 0.375rem 0;
 }
 
+/* Malé obrázky v textu a tabulkách (schematické značky) – bílý podklad kvůli tmavému režimu */
+.prose .inline-img {
+  display: block;
+  height: 3.25rem;
+  width: auto;
+  max-width: none;
+  padding: 0.25rem;
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 0.375rem;
+}
+.prose td:has(> .inline-img) { vertical-align: middle; }
+
 /* Stránka Zdroje obrázků */
 .sources-thumb {
   display: block;

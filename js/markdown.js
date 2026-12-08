@@ -3,7 +3,8 @@
  * Podporuje: ## a ### nadpisy, odstavce, odrážky (- / *), číslované seznamy (1.),
  * vnořené seznamy (odsazení 2 mezerami), **tučně**, *kurzívu*, `kód`, [odkaz](url),
  * tabulky (| a | b |), kódové bloky ~~~ (nebo ```), poznámky (> text), čáru (---)
- * a obrázky na samostatném řádku: ![Popis](img/pss/01-nazev.svg).
+ * obrázky na samostatném řádku: ![Popis](img/pss/01-nazev.svg)
+ * a malé obrázky (značky) uvnitř textu nebo buňky tabulky stejným zápisem.
  */
 (function () {
   "use strict";
@@ -27,6 +28,10 @@
         return "<code>" + escapeHtml(part.slice(1, -1)) + "</code>";
       }
       var t = escapeHtml(part);
+      /* malý obrázek uvnitř řádku (např. značka v tabulce) – jen soubory ze složky img/ */
+      t = t.replace(/!\[([^\]]*)\]\((img\/[\w.\/-]+)\)/g, function (_, alt, src) {
+        return '<img class="inline-img" src="' + src + '" alt="' + alt + '" title="' + alt + '" loading="lazy" decoding="async">';
+      });
       t = t.replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>");
       t = t.replace(/(^|[^*\w])\*([^*\s](?:[^*]*?[^*\s])?)\*(?!\w)/g, "$1<em>$2</em>");
       t = t.replace(/\[([^\]]+)\]\(((?:https?:\/\/|#)[^)\s]+)\)/g, function (_, label, url) {

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="120" height="64" viewBox="0 0 120 64">
+<title>Transil (obousměrný)</title>
+<rect width="120" height="64" fill="#fff"/>
+<line x1="8" y1="42" x2="32" y2="42" stroke="#000" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><line x1="88" y1="42" x2="112" y2="42" stroke="#000" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><polygon points="32,28 32,56 60,42" fill="#000" stroke="#000" stroke-width="2" stroke-linejoin="round"/><polygon points="88,28 88,56 60,42" fill="#000" stroke="#000" stroke-width="2" stroke-linejoin="round"/><polyline points="54,24 60,28 60,56 66,60" stroke="#000" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

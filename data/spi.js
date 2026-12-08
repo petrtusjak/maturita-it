@@ -289,6 +289,25 @@ LED nemá sama žádné omezení proudu – nad prahovým napětím by proud vys
 
 V praxi se ochrany **kombinují kaskádově** – hrubou ochranu (bleskojistka, varistor) doplní jemná ochrana (transil) přímo u citlivé součástky.
 
+## Schematické značky diod a tranzistorů
+Ve schématech se součástky kreslí značkami. U diod je vlevo **anoda (A)**, vpravo **katoda (K)** a trojúhelník ukazuje směr, kterým teče proud. U tranzistorů šipka na emitoru (u MOSFETu na substrátu) ukazuje směr proudu přes PN přechod – podle ní se pozná **NPN / PNP** nebo **kanál N / P**. Tranzistory podrobně rozebírá SPI 3.
+
+| Součástka | Značka | Čím se značka liší |
+|---|---|---|
+| **Usměrňovací dioda** | ![Usměrňovací dioda](img/spi/02-zn-dioda.svg) | základní značka: trojúhelník (anoda) a čárka (katoda) |
+| **Zenerova dioda** | ![Zenerova dioda](img/spi/02-zn-zener.svg) | čárka katody má zalomené konce (tvar písmene Z) |
+| **Schottkyho dioda** | ![Schottkyho dioda](img/spi/02-zn-schottky.svg) | čárka katody má konce stočené do tvaru písmene S |
+| **LED** | ![LED](img/spi/02-zn-led.svg) | dvě šipky **ven** – dioda světlo vyzařuje |
+| **Fotodioda** | ![Fotodioda](img/spi/02-zn-foto.svg) | dvě šipky **dovnitř** – dioda světlo přijímá |
+| **Varikap** | ![Varikap](img/spi/02-zn-varikap.svg) | za katodou je druhá deska jako u kondenzátoru |
+| **Transil (obousměrný)** | ![Transil obousměrný](img/spi/02-zn-transil.svg) | dva protilehlé trojúhelníky se zalomenou čárkou – omezuje přepětí obou polarit |
+| **Tranzistor NPN** | ![Bipolární tranzistor NPN](img/spi/02-zn-npn.svg) | báze (B), kolektor (C), emitor (E); šipka na emitoru míří **ven** |
+| **Tranzistor PNP** | ![Bipolární tranzistor PNP](img/spi/02-zn-pnp.svg) | šipka na emitoru míří **dovnitř** k bázi |
+| **Fototranzistor** | ![Fototranzistor](img/spi/02-zn-fototranzistor.svg) | NPN bez vývodu báze, místo proudu báze ho otevírá světlo (šipky dovnitř) |
+| **MOSFET s kanálem N** | ![MOSFET s kanálem N](img/spi/02-zn-nmos.svg) | gate (G) je oddělený od kanálu mezerou (izolant), přerušovaný kanál = obohacovací typ; šipka **dovnitř** |
+| **MOSFET s kanálem P** | ![MOSFET s kanálem P](img/spi/02-zn-pmos.svg) | stejná značka, šipka míří **ven** |
+| **IGBT** | ![IGBT](img/spi/02-zn-igbt.svg) | vstup jako MOSFET (izolovaný gate), výstup jako bipolární tranzistor (kolektor a emitor) |
+
 ## Výhody a nevýhody polovodičových součástek
 - **Výhody:** malé rozměry, nízká cena, žádné pohyblivé části, dlouhá životnost, rychlost, malá spotřeba (LED proti žárovce).
 - **Nevýhody:** citlivost na **teplotu** a **přepětí/ESD**, omezené závěrné napětí, nutnost chlazení u výkonových součástek, úbytek napětí v propustném směru (ztráty).

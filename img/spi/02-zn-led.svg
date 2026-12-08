@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="120" height="64" viewBox="0 0 120 64">
+<title>LED</title>
+<rect width="120" height="64" fill="#fff"/>
+<line x1="8" y1="42" x2="46" y2="42" stroke="#000" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><line x1="74" y1="42" x2="112" y2="42" stroke="#000" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><polygon points="46,28 46,56 74,42" fill="#000" stroke="#000" stroke-width="2" stroke-linejoin="round"/><line x1="74" y1="28" x2="74" y2="56" stroke="#000" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><line x1="62" y1="24" x2="70.5" y2="15.5" stroke="#000" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><polygon points="74.0,12.0 71.9,18.4 67.6,14.1" fill="#000"/><line x1="70" y1="28" x2="78.5" y2="19.5" stroke="#000" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><polygon points="82.0,16.0 79.9,22.4 75.6,18.1" fill="#000"/><text x="14" y="34" font-family="Arial,Helvetica,sans-serif" font-size="11" fill="#000" text-anchor="middle">A</text><text x="106" y="34" font-family="Arial,Helvetica,sans-serif" font-size="11" fill="#000" text-anchor="middle">K</text>
+</svg>
