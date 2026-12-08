@@ -1,6 +1,6 @@
 # Zdroje obrázků
 
-Obrázky ve složce `img/` pocházejí z [Wikimedia Commons](https://commons.wikimedia.org/) a jsou pod svobodnými licencemi (volné dílo, CC0, CC BY, CC BY-SA, GFDL). Obrázky pod CC BY-SA a GFDL lze dál šířit jen pod stejnou licencí. Fotky byly zmenšeny na šířku 1280 px, jinak jsou obrázky beze změny. Šest schémat a grafů s českými popisky (označená „vlastní dílo“) byla nakreslena přímo pro tento web a jsou pod CC0.
+Obrázky ve složce `img/` pocházejí z [Wikimedia Commons](https://commons.wikimedia.org/) a jsou pod svobodnými licencemi (volné dílo, CC0, CC BY, CC BY-SA, GFDL). Obrázky pod CC BY-SA a GFDL lze dál šířit jen pod stejnou licencí. Fotky byly zmenšeny na šířku 1280 px, jinak jsou obrázky beze změny. Schémata, grafy a schematické značky označené „vlastní dílo“ byly nakresleny přímo pro tento web a jsou pod CC0.
 
 | Soubor | Otázka | Původní soubor | Autor | Licence |
 |---|---|---|---|---|
@@ -42,6 +42,19 @@ Obrázky ve složce `img/` pocházejí z [Wikimedia Commons](https://commons.wik
 | `spi/01-sinus.svg` | SPI 1 | – | vlastní dílo | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) |
 | `spi/02-pn.svg` | SPI 2 | [PN diode with electrical symbol.svg](https://commons.wikimedia.org/wiki/File:PN_diode_with_electrical_symbol.svg) | Raffamaiden | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0) |
 | `spi/02-opto.svg` | SPI 2 | [Optocoupler Circuit.svg](https://commons.wikimedia.org/wiki/File:Optocoupler_Circuit.svg) | Inductiveload | Public domain |
+| `spi/02-zn-dioda.svg` | SPI 2 | – | vlastní dílo | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| `spi/02-zn-zener.svg` | SPI 2 | – | vlastní dílo | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| `spi/02-zn-schottky.svg` | SPI 2 | – | vlastní dílo | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| `spi/02-zn-led.svg` | SPI 2 | – | vlastní dílo | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| `spi/02-zn-foto.svg` | SPI 2 | – | vlastní dílo | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| `spi/02-zn-varikap.svg` | SPI 2 | – | vlastní dílo | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| `spi/02-zn-transil.svg` | SPI 2 | – | vlastní dílo | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| `spi/02-zn-npn.svg` | SPI 2 | – | vlastní dílo | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| `spi/02-zn-pnp.svg` | SPI 2 | – | vlastní dílo | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| `spi/02-zn-fototranzistor.svg` | SPI 2 | – | vlastní dílo | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| `spi/02-zn-nmos.svg` | SPI 2 | – | vlastní dílo | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| `spi/02-zn-pmos.svg` | SPI 2 | – | vlastní dílo | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| `spi/02-zn-igbt.svg` | SPI 2 | – | vlastní dílo | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) |
 | `spi/03-mosfet.svg` | SPI 3 | [N-channel mosfet.svg](https://commons.wikimedia.org/wiki/File:N-channel_mosfet.svg) | N-channel_mosfet.JPG: Hermitage17 derivative work: Fred the Oyster (talk) | Public domain |
 | `spi/03-ku208.jpg` | SPI 3 | [KU208B.JPG](https://commons.wikimedia.org/wiki/File:KU208B.JPG) | Dmitry G | Public domain |
 | `spi/04-hradla.png` | SPI 4 | [Logic-gate-index.png](https://commons.wikimedia.org/wiki/File:Logic-gate-index.png) | Stefan506 (Wikimedia Commons) | [CC BY-SA 3.0](http://creativecommons.org/licenses/by-sa/3.0/) |

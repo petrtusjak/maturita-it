@@ -346,6 +346,123 @@ window.MATURITA_IMAGES = [
     "used": "spi/2"
   },
   {
+    "file": "img/spi/02-zn-dioda.svg",
+    "title": "Schematická značka usměrňovací diody",
+    "author": "vlastní dílo",
+    "license": "CC0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "source": "",
+    "used": "spi/2"
+  },
+  {
+    "file": "img/spi/02-zn-zener.svg",
+    "title": "Schematická značka Zenerovy diody",
+    "author": "vlastní dílo",
+    "license": "CC0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "source": "",
+    "used": "spi/2"
+  },
+  {
+    "file": "img/spi/02-zn-schottky.svg",
+    "title": "Schematická značka Schottkyho diody",
+    "author": "vlastní dílo",
+    "license": "CC0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "source": "",
+    "used": "spi/2"
+  },
+  {
+    "file": "img/spi/02-zn-led.svg",
+    "title": "Schematická značka LED",
+    "author": "vlastní dílo",
+    "license": "CC0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "source": "",
+    "used": "spi/2"
+  },
+  {
+    "file": "img/spi/02-zn-foto.svg",
+    "title": "Schematická značka fotodiody",
+    "author": "vlastní dílo",
+    "license": "CC0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "source": "",
+    "used": "spi/2"
+  },
+  {
+    "file": "img/spi/02-zn-varikap.svg",
+    "title": "Schematická značka varikapu",
+    "author": "vlastní dílo",
+    "license": "CC0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "source": "",
+    "used": "spi/2"
+  },
+  {
+    "file": "img/spi/02-zn-transil.svg",
+    "title": "Schematická značka obousměrného transilu",
+    "author": "vlastní dílo",
+    "license": "CC0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "source": "",
+    "used": "spi/2"
+  },
+  {
+    "file": "img/spi/02-zn-npn.svg",
+    "title": "Schematická značka bipolárního tranzistoru NPN",
+    "author": "vlastní dílo",
+    "license": "CC0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "source": "",
+    "used": "spi/2"
+  },
+  {
+    "file": "img/spi/02-zn-pnp.svg",
+    "title": "Schematická značka bipolárního tranzistoru PNP",
+    "author": "vlastní dílo",
+    "license": "CC0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "source": "",
+    "used": "spi/2"
+  },
+  {
+    "file": "img/spi/02-zn-fototranzistor.svg",
+    "title": "Schematická značka fototranzistoru",
+    "author": "vlastní dílo",
+    "license": "CC0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "source": "",
+    "used": "spi/2"
+  },
+  {
+    "file": "img/spi/02-zn-nmos.svg",
+    "title": "Schematická značka MOSFETu s kanálem N",
+    "author": "vlastní dílo",
+    "license": "CC0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "source": "",
+    "used": "spi/2"
+  },
+  {
+    "file": "img/spi/02-zn-pmos.svg",
+    "title": "Schematická značka MOSFETu s kanálem P",
+    "author": "vlastní dílo",
+    "license": "CC0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "source": "",
+    "used": "spi/2"
+  },
+  {
+    "file": "img/spi/02-zn-igbt.svg",
+    "title": "Schematická značka IGBT",
+    "author": "vlastní dílo",
+    "license": "CC0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "source": "",
+    "used": "spi/2"
+  },
+  {
     "file": "img/spi/03-mosfet.svg",
     "title": "Struktura MOSFET s kanálem N",
     "author": "N-channel_mosfet.JPG: Hermitage17 derivative work: Fred the Oyster (talk)",
